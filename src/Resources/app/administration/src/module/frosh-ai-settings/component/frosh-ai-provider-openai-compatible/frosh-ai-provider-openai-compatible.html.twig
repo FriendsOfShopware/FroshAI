@@ -1,0 +1,89 @@
+{% block frosh_ai_provider_openai_compatible %}
+<div class="frosh-ai-provider-openai-compatible">
+    <mt-card
+        position-identifier="frosh-ai-provider-openai-compatible-config"
+        :title="$tc('frosh-ai-settings.compatible.cardTitle')"
+        :subtitle="$tc('frosh-ai-settings.compatible.cardSubtitle')"
+    >
+        <mt-switch
+            v-model="enabled"
+            class="frosh-ai-provider-openai-compatible__field"
+            :label="$tc('frosh-ai-settings.compatible.enabled')"
+            :disabled="!canEdit"
+        />
+
+        <mt-text-field
+            v-model="name"
+            class="frosh-ai-provider-openai-compatible__field"
+            :label="$tc('frosh-ai-settings.compatible.name')"
+            :disabled="!canEdit"
+        />
+
+        <mt-text-field
+            v-model="baseUrl"
+            class="frosh-ai-provider-openai-compatible__field"
+            :label="$tc('frosh-ai-settings.compatible.baseUrl')"
+            :help-text="$tc('frosh-ai-settings.compatible.baseUrlHelp')"
+            :disabled="!canEdit"
+            placeholder="http://127.0.0.1:11434/v1"
+        />
+
+        <mt-password-field
+            v-model="apiKey"
+            class="frosh-ai-provider-openai-compatible__field"
+            autocomplete="new-password"
+            :label="$tc('frosh-ai-settings.compatible.apiKey')"
+            :placeholder="hasApiKey
+                ? $tc('frosh-ai-settings.openai.apiKeyKeepPlaceholder')
+                : $tc('frosh-ai-settings.compatible.apiKeyPlaceholder')"
+            :help-text="$tc('frosh-ai-settings.compatible.apiKeyHelp')"
+            :disabled="!canEdit"
+        />
+
+        <mt-text-field
+            v-model="organization"
+            class="frosh-ai-provider-openai-compatible__field"
+            :label="$tc('frosh-ai-settings.openai.organization')"
+            :disabled="!canEdit"
+        />
+
+        <sw-single-select
+            class="frosh-ai-provider-openai-compatible__field"
+            v-model:value="defaultModel"
+            :options="modelOptions"
+            :label="$tc('frosh-ai-settings.openai.defaultModel')"
+            :is-loading="isRefreshingModels"
+            :disabled="!canEdit"
+            show-clearable-button
+        />
+
+        <div class="frosh-ai-provider-openai-compatible__actions">
+            <mt-button
+                variant="secondary"
+                size="default"
+                :is-loading="isRefreshingModels"
+                @click="onRefreshModels"
+            >
+                {{ $tc('frosh-ai-settings.actions.refreshModels') }}
+            </mt-button>
+
+            <mt-button
+                variant="critical"
+                size="default"
+                :is-loading="isDeleting"
+                :disabled="!canEdit"
+                @click="onDelete"
+            >
+                {{ $tc('frosh-ai-settings.compatible.delete') }}
+            </mt-button>
+        </div>
+
+        <sw-alert
+            variant="info"
+            :closable="false"
+        >
+            {{ $tc('frosh-ai-settings.compatible.help') }}
+        </sw-alert>
+    </mt-card>
+</div>
+{% endblock %}

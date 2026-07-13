@@ -1,0 +1,7 @@
+.phpunit.cache/
+/vendor/
+/src/Resources/app/administration/.tmp/
+/src/Resources/public/
+/src/Resources/app/administration/node_modules/
+*.log
+.DS_Store

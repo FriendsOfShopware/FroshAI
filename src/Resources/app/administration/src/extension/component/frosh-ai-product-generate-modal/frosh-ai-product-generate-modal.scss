@@ -1,0 +1,84 @@
+.frosh-ai-product-generate-modal {
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    &__intro {
+        margin: 0 0 6px;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--color-text-primary-default, #2b3640);
+    }
+
+    &__language {
+        margin: 0 0 16px;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--color-text-secondary-default, #758CA3);
+    }
+
+    &__section {
+        margin-bottom: 12px;
+    }
+
+    &__section-title {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-text-secondary-default, #758CA3);
+    }
+
+    &__fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 8px 12px;
+    }
+
+    &__fill-empty {
+        margin: 4px 0 12px;
+    }
+
+    &__tone {
+        margin-bottom: 12px;
+    }
+
+    &__extra {
+        margin-bottom: 8px;
+    }
+
+    &__progress-text {
+        margin: 12px 0 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--color-text-brand-default, #0b6bcb);
+    }
+
+    &__empty,
+    &__warning,
+    &__hint,
+    &__error {
+        margin: 0 0 8px;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    &__warning {
+        color: var(--color-text-attention-default, #b8860b);
+    }
+
+    &__hint {
+        color: var(--color-text-secondary-default, #758CA3);
+        font-size: 12px;
+    }
+
+    &__error {
+        color: var(--color-text-critical-default, #b02020);
+    }
+
+    &__empty {
+        color: var(--color-text-secondary-default, #758CA3);
+    }
+}

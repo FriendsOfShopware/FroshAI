@@ -1,0 +1,68 @@
+.frosh-ai-settings-product {
+    .sw-card-view {
+        position: initial;
+        height: initial;
+        width: initial;
+
+        .sw-card-view__content {
+            padding: 0;
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    &__help {
+        margin: 0 0 16px;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--color-text-secondary-default, #758CA3);
+    }
+
+    &__field {
+        margin-bottom: 16px;
+    }
+
+    &__tone-row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 16px;
+        padding: 14px 16px;
+        border: 1px solid var(--color-border-primary-default, #d1d9e0);
+        border-radius: 10px;
+        background: var(--color-elevation-surface-default, #fff);
+    }
+
+    &__tone-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    &__tone-label,
+    &__tone-id,
+    &__tone-instruction {
+        margin-bottom: 0;
+    }
+
+    &__tone-remove {
+        align-self: flex-start;
+    }
+
+    &__tone-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 4px;
+    }
+
+    @media (max-width: 700px) {
+        &__tone-fields {
+            grid-template-columns: 1fr;
+        }
+    }
+}

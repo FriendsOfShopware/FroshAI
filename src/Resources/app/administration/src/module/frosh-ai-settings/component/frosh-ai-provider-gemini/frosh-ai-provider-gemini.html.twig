@@ -1,0 +1,83 @@
+{% block frosh_ai_provider_gemini %}
+<div class="frosh-ai-provider-gemini">
+    <mt-card
+        position-identifier="frosh-ai-provider-gemini-config"
+        :title="$tc('frosh-ai-settings.gemini.cardTitle')"
+        :subtitle="$tc('frosh-ai-settings.gemini.cardSubtitle')"
+    >
+        <p class="frosh-ai-provider-gemini__hint frosh-ai-provider-gemini__field">
+            {{ $tc('frosh-ai-settings.gemini.help') }}
+        </p>
+
+        <mt-password-field
+            class="frosh-ai-provider-gemini__field"
+            v-model="geminiApiKey"
+            autocomplete="new-password"
+            :label="$tc('frosh-ai-settings.gemini.apiKey')"
+            :placeholder="geminiApiKeySet
+                ? $tc('frosh-ai-settings.gemini.apiKeySet')
+                : $tc('frosh-ai-settings.gemini.apiKeyPlaceholder')"
+            :disabled="!canEdit"
+        />
+
+        <mt-text-field
+            class="frosh-ai-provider-gemini__field"
+            v-model="geminiBaseUrl"
+            :label="$tc('frosh-ai-settings.gemini.baseUrl')"
+            :help-text="$tc('frosh-ai-settings.gemini.baseUrlHelp')"
+            :disabled="!canEdit"
+        />
+
+        <sw-single-select
+            class="frosh-ai-provider-gemini__field"
+            v-model:value="geminiDefaultModel"
+            :options="textModelOptions"
+            :label="$tc('frosh-ai-settings.gemini.defaultModel')"
+            :helpText="$tc('frosh-ai-settings.gemini.defaultModelHelp')"
+            :is-loading="isRefreshingModels"
+            :disabled="!canEdit"
+            show-clearable-button
+        />
+
+        <sw-single-select
+            class="frosh-ai-provider-gemini__field"
+            v-model:value="geminiDefaultImageModel"
+            :options="imageModelOptions"
+            :label="$tc('frosh-ai-settings.gemini.defaultImageModel')"
+            :helpText="$tc('frosh-ai-settings.gemini.defaultImageModelHelp')"
+            :is-loading="isRefreshingModels"
+            :disabled="!canEdit"
+            show-clearable-button
+        />
+
+        <div class="frosh-ai-provider-gemini__actions">
+            <mt-button
+                variant="secondary"
+                size="default"
+                :is-loading="isRefreshingModels"
+                @click="loadModels"
+            >
+                {{ $tc('frosh-ai-settings.gemini.refreshModels') }}
+            </mt-button>
+            <mt-button
+                variant="secondary"
+                size="default"
+                :is-loading="isTesting"
+                :disabled="!canEdit && !geminiApiKeySet"
+                @click="onTest"
+            >
+                {{ $tc('frosh-ai-settings.actions.testConnection') }}
+            </mt-button>
+            <mt-button
+                variant="primary"
+                size="default"
+                :is-loading="isSaving"
+                :disabled="!canEdit"
+                @click="onSave"
+            >
+                {{ $tc('frosh-ai-settings.actions.save') }}
+            </mt-button>
+        </div>
+    </mt-card>
+</div>
+{% endblock %}

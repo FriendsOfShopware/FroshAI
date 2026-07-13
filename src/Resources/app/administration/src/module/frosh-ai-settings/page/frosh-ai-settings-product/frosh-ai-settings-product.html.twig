@@ -1,0 +1,136 @@
+{% block frosh_ai_settings_product %}
+<sw-page class="frosh-ai-settings-product">
+    {% block frosh_ai_settings_product_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>
+            {{ $tc('sw-settings.index.title') }}
+            <mt-icon
+                name="regular-chevron-right-xs"
+                size="12px"
+            />
+            {{ $tc('frosh-ai-settings.general.mainMenuItemGeneral') }}
+            <mt-icon
+                name="regular-chevron-right-xs"
+                size="12px"
+            />
+            {{ $tc('frosh-ai-settings.tabs.product') }}
+        </h2>
+    </template>
+    {% endblock %}
+
+    {% block frosh_ai_settings_product_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            variant="secondary"
+            size="default"
+            :is-loading="isResettingTones"
+            :disabled="!canEdit || isSavingTones || isLoading"
+            @click="onResetProductTones"
+        >
+            {{ $tc('frosh-ai-settings.tones.reset') }}
+        </mt-button>
+        <mt-button
+            variant="primary"
+            size="default"
+            :is-loading="isSavingTones"
+            :disabled="!canEdit || isResettingTones || isLoading"
+            @click="onSaveProductTones"
+        >
+            {{ $tc('frosh-ai-settings.tones.save') }}
+        </mt-button>
+    </template>
+    {% endblock %}
+
+    {% block frosh_ai_settings_product_content %}
+    <template #content>
+        <frosh-ai-settings-tabs />
+
+        <sw-card-view>
+            <template v-if="isLoading">
+                <sw-skeleton />
+            </template>
+
+            <div
+                v-else
+                class="frosh-ai-settings-product__content"
+            >
+                {% block frosh_ai_settings_product_tones %}
+                <mt-card
+                    position-identifier="frosh-ai-settings-tones"
+                    :title="$tc('frosh-ai-settings.tones.cardTitle')"
+                    :subtitle="$tc('frosh-ai-settings.tones.cardSubtitle')"
+                >
+                    <p class="frosh-ai-settings-product__help">
+                        {{ $tc('frosh-ai-settings.tones.help') }}
+                    </p>
+
+                    <sw-single-select
+                        class="frosh-ai-settings-product__field"
+                        v-model:value="productDefaultTone"
+                        :options="productDefaultToneOptions"
+                        :label="$tc('frosh-ai-settings.tones.defaultTone')"
+                        :helpText="$tc('frosh-ai-settings.tones.defaultToneHelp')"
+                        :disabled="!canEdit || !productDefaultToneOptions.length"
+                        :showSearch="false"
+                    />
+
+                    <div
+                        v-for="(tone, index) in productTones"
+                        :key="'tone-' + index"
+                        class="frosh-ai-settings-product__tone-row"
+                    >
+                        <div class="frosh-ai-settings-product__tone-fields">
+                            <mt-text-field
+                                v-model="tone.label"
+                                class="frosh-ai-settings-product__tone-label"
+                                :label="$tc('frosh-ai-settings.tones.label')"
+                                :placeholder="$tc('frosh-ai-settings.tones.labelPlaceholder')"
+                                :disabled="!canEdit"
+                            />
+                            <mt-text-field
+                                v-model="tone.id"
+                                class="frosh-ai-settings-product__tone-id"
+                                :label="$tc('frosh-ai-settings.tones.id')"
+                                :help-text="$tc('frosh-ai-settings.tones.idHelp')"
+                                :placeholder="$tc('frosh-ai-settings.tones.idPlaceholder')"
+                                :disabled="!canEdit"
+                            />
+                        </div>
+                        <mt-textarea
+                            v-model="tone.instruction"
+                            class="frosh-ai-settings-product__tone-instruction"
+                            :label="$tc('frosh-ai-settings.tones.instruction')"
+                            :help-text="$tc('frosh-ai-settings.tones.instructionHelp')"
+                            :placeholder="$tc('frosh-ai-settings.tones.instructionPlaceholder')"
+                            :disabled="!canEdit"
+                        />
+                        <mt-button
+                            class="frosh-ai-settings-product__tone-remove"
+                            variant="critical"
+                            size="small"
+                            ghost
+                            :disabled="!canEdit || productTones.length <= 1"
+                            @click="onRemoveProductTone(index)"
+                        >
+                            {{ $tc('frosh-ai-settings.tones.remove') }}
+                        </mt-button>
+                    </div>
+
+                    <div class="frosh-ai-settings-product__tone-actions">
+                        <mt-button
+                            variant="secondary"
+                            size="default"
+                            :disabled="!canEdit"
+                            @click="onAddProductTone"
+                        >
+                            {{ $tc('frosh-ai-settings.tones.add') }}
+                        </mt-button>
+                    </div>
+                </mt-card>
+                {% endblock %}
+            </div>
+        </sw-card-view>
+    </template>
+    {% endblock %}
+</sw-page>
+{% endblock %}

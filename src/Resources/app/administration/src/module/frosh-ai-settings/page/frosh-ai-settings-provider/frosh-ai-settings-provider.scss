@@ -1,0 +1,29 @@
+.frosh-ai-settings-provider {
+    .sw-card-view {
+        position: initial;
+        height: initial;
+        width: initial;
+
+        .sw-card-view__content {
+            padding: 0;
+        }
+    }
+
+    &__header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__summary,
+    &__models {
+        color: var(--color-text-secondary-default, #758CA3);
+        font-size: 13px;
+    }
+
+    &__docs {
+        margin-left: auto;
+        font-size: 13px;
+    }
+}

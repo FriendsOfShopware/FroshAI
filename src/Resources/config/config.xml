@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+
+    <card>
+        <title>General</title>
+        <title lang="de-DE">Allgemein</title>
+
+        <input-field type="bool">
+            <name>featuresEnabled</name>
+            <label>Enable AI features</label>
+            <label lang="de-DE">AI-Features aktivieren</label>
+            <helpText>Master switch for all Frosh AI features.</helpText>
+            <helpText lang="de-DE">Hauptschalter f\u00fcr alle Frosh AI Features.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>featureProductDescription</name>
+            <label>Product description generation</label>
+            <label lang="de-DE">Produktbeschreibung generieren</label>
+            <helpText>Catalog product form: Generate with AI. Requires master switch on.</helpText>
+            <helpText lang="de-DE">Produktformular: Mit KI generieren. Ben\u00f6tigt aktivierten Hauptschalter.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>featureProductTitle</name>
+            <label>Product title generation</label>
+            <label lang="de-DE">Produkttitel generieren</label>
+            <helpText>Catalog product form: generate / rewrite product name. Requires master switch on.</helpText>
+            <helpText lang="de-DE">Produktformular: Produktname generieren/umschreiben. Ben\u00f6tigt aktivierten Hauptschalter.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>featureProductSeo</name>
+            <label>Product SEO generation</label>
+            <label lang="de-DE">Produkt-SEO generieren</label>
+            <helpText>Catalog product SEO tab: meta title/description, keywords, Open Graph text. Requires master switch on.</helpText>
+            <helpText lang="de-DE">Produkt-SEO-Tab: Meta-Titel/-Beschreibung, Keywords, Open-Graph-Text. Ben\u00f6tigt aktivierten Hauptschalter.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>featureImageGeneration</name>
+            <label>Image generation</label>
+            <label lang="de-DE">Bildgenerierung</label>
+            <helpText>Playground image mode and AiClient::generateImage(). Requires master switch on.</helpText>
+            <helpText lang="de-DE">Playground-Bildmodus und AiClient::generateImage(). Ben\u00f6tigt aktivierten Hauptschalter.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>featureImageEdit</name>
+            <label>Image editing</label>
+            <label lang="de-DE">Bildbearbeitung</label>
+            <helpText>Edit existing images with a text instruction (playground + AiClient). Requires master switch on.</helpText>
+            <helpText lang="de-DE">Vorhandene Bilder per Textanweisung bearbeiten (Playground + AiClient). Ben\u00f6tigt aktivierten Hauptschalter.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Usage log</title>
+        <title lang="de-DE">Nutzungsprotokoll</title>
+
+        <input-field type="int">
+            <name>usageRetentionDays</name>
+            <label>Retention (days)</label>
+            <label lang="de-DE">Aufbewahrung (Tage)</label>
+            <helpText>Automatically delete usage log rows older than this many days (daily scheduled task). 0 = keep forever.</helpText>
+            <helpText lang="de-DE">L\u00f6scht t\u00e4glich Nutzungseintr\u00e4ge \u00e4lter als diese Anzahl Tage (geplante Aufgabe). 0 = unbegrenzt behalten.</helpText>
+            <defaultValue>90</defaultValue>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Product description</title>
+        <title lang="de-DE">Produktbeschreibung</title>
+
+        <input-field type="text">
+            <name>productDescriptionDefaultTone</name>
+            <label>Default tone id</label>
+            <label lang="de-DE">Standard-Tonalit\u00e4t (ID)</label>
+            <helpText>Technical id of the default tone. Prefer editing tones in Settings \u2192 Frosh AI \u2192 Product description tones.</helpText>
+            <helpText lang="de-DE">Technische ID der Standard-Tonalit\u00e4t. Bevorzugt \u00fcber Einstellungen \u2192 Frosh AI \u2192 Tonalit\u00e4ten pflegen.</helpText>
+            <defaultValue>professional</defaultValue>
+            <placeholder>professional</placeholder>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Default models</title>
+        <title lang="de-DE">Standard-Modelle</title>
+
+        <input-field type="text">
+            <name>defaultTextProvider</name>
+            <label>Default text provider</label>
+            <label lang="de-DE">Standard-Textanbieter</label>
+            <helpText>Provider id used for text_generation when a request does not call prefer() (e.g. openai, compat.ollama).</helpText>
+            <helpText lang="de-DE">Anbieter-ID f\u00fcr text_generation ohne prefer() (z.\u00a0B. openai, compat.ollama).</helpText>
+            <placeholder>openai</placeholder>
+        </input-field>
+
+        <input-field type="text">
+            <name>defaultTextModel</name>
+            <label>Default text model</label>
+            <label lang="de-DE">Standard-Textmodell</label>
+            <helpText>Model for chat / text features. Prefer the Frosh AI admin UI to pick from live or catalog lists.</helpText>
+            <helpText lang="de-DE">Modell f\u00fcr Chat/Text. Auswahl am besten \u00fcber das Frosh-AI-Adminmodul.</helpText>
+            <placeholder>gpt-4o</placeholder>
+        </input-field>
+
+        <input-field type="text">
+            <name>defaultImageProvider</name>
+            <label>Default image provider</label>
+            <label lang="de-DE">Standard-Bildanbieter</label>
+            <helpText>Provider id for image_generation features.</helpText>
+            <helpText lang="de-DE">Anbieter-ID f\u00fcr image_generation-Features.</helpText>
+            <placeholder>openai</placeholder>
+        </input-field>
+
+        <input-field type="text">
+            <name>defaultImageModel</name>
+            <label>Default image model</label>
+            <label lang="de-DE">Standard-Bildmodell</label>
+            <helpText>Model for image generation. Filtered by image_generation capability in the admin UI.</helpText>
+            <helpText lang="de-DE">Modell f\u00fcr Bildgenerierung. Im Admin nach image_generation gefiltert.</helpText>
+            <placeholder>gpt-image-1</placeholder>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Google Gemini</title>
+        <title lang="de-DE">Google Gemini</title>
+
+        <input-field type="password">
+            <name>geminiApiKey</name>
+            <label>API key</label>
+            <label lang="de-DE">API-Schl\u00fcssel</label>
+            <helpText>Google AI Studio API key (https://aistudio.google.com/apikey).</helpText>
+            <helpText lang="de-DE">Google AI Studio API-Schl\u00fcssel (https://aistudio.google.com/apikey).</helpText>
+        </input-field>
+
+        <input-field type="text">
+            <name>geminiBaseUrl</name>
+            <label>Base URL</label>
+            <label lang="de-DE">Base-URL</label>
+            <helpText>Defaults to https://generativelanguage.googleapis.com/v1beta</helpText>
+            <helpText lang="de-DE">Standard: https://generativelanguage.googleapis.com/v1beta</helpText>
+            <defaultValue>https://generativelanguage.googleapis.com/v1beta</defaultValue>
+            <placeholder>https://generativelanguage.googleapis.com/v1beta</placeholder>
+        </input-field>
+
+        <input-field type="text">
+            <name>geminiDefaultModel</name>
+            <label>Default text model</label>
+            <label lang="de-DE">Standard-Textmodell</label>
+            <helpText>Used when a request targets Gemini without a model. Prefer shop Default models → text when set.</helpText>
+            <helpText lang="de-DE">Wenn ein Request Gemini ohne Modell nutzt. Bevorzugt Shop-Standard-Modelle \u2192 Text.</helpText>
+            <defaultValue>gemini-2.5-flash</defaultValue>
+            <placeholder>gemini-2.5-flash</placeholder>
+        </input-field>
+
+        <input-field type="text">
+            <name>geminiDefaultImageModel</name>
+            <label>Default image model</label>
+            <label lang="de-DE">Standard-Bildmodell</label>
+            <helpText>Native Gemini image model (e.g. gemini-2.5-flash-image) or Imagen id (imagen-*).</helpText>
+            <helpText lang="de-DE">Natives Gemini-Bildmodell (z.\u00a0B. gemini-2.5-flash-image) oder Imagen-ID (imagen-*).</helpText>
+            <defaultValue>gemini-2.5-flash-image</defaultValue>
+            <placeholder>gemini-2.5-flash-image</placeholder>
+        </input-field>
+    </card>
+
+    <card>
+        <title>OpenAI</title>
+        <title lang="de-DE">OpenAI</title>
+
+        <input-field type="password">
+            <name>openAiApiKey</name>
+            <label>API key</label>
+            <label lang="de-DE">API-Schl\u00fcssel</label>
+            <helpText>OpenAI API key (or any OpenAI-compatible provider when base URL is overridden).</helpText>
+            <helpText lang="de-DE">OpenAI API-Schl\u00fcssel (oder kompatibler Anbieter bei ge\u00e4nderter Base-URL).</helpText>
+        </input-field>
+
+        <input-field type="text">
+            <name>openAiBaseUrl</name>
+            <label>Base URL</label>
+            <label lang="de-DE">Base-URL</label>
+            <helpText>Defaults to https://api.openai.com/v1. Point this at Azure OpenAI, OpenRouter, Ollama, etc. for compatible APIs.</helpText>
+            <helpText lang="de-DE">Standard: https://api.openai.com/v1. F\u00fcr kompatible APIs (Azure, OpenRouter, Ollama, \u2026) anpassen.</helpText>
+            <defaultValue>https://api.openai.com/v1</defaultValue>
+            <placeholder>https://api.openai.com/v1</placeholder>
+        </input-field>
+
+        <input-field type="text">
+            <name>openAiOrganization</name>
+            <label>Organization ID (optional)</label>
+            <label lang="de-DE">Organisations-ID (optional)</label>
+        </input-field>
+
+        <input-field type="text">
+            <name>openAiDefaultModel</name>
+            <label>Default text model (provider fallback)</label>
+            <label lang="de-DE">Standard-Textmodell (Anbieter-Fallback)</label>
+            <helpText>OpenAI-only fallback for text when shop default text model is empty or the request targets openai without a model. Prefer Default models → text above.</helpText>
+            <helpText lang="de-DE">OpenAI-Fallback f\u00fcr Text, wenn kein Shop-Standard gesetzt ist oder der Request openai ohne Modell nutzt. Bevorzugt: Standard-Modelle \u2192 Text.</helpText>
+            <defaultValue>gpt-4o</defaultValue>
+            <placeholder>gpt-4o</placeholder>
+        </input-field>
+
+        <input-field type="single-select">
+            <name>openAiAuthMode</name>
+            <label>Auth mode</label>
+            <label lang="de-DE">Auth-Modus</label>
+            <helpText>auto: prefer ChatGPT device login when connected, otherwise API key. Prefer the Frosh AI admin module for device login.</helpText>
+            <helpText lang="de-DE">auto: ChatGPT Device-Login bevorzugen, sonst API-Key. Device-Login \u00fcber das Frosh-AI-Adminmodul.</helpText>
+            <defaultValue>auto</defaultValue>
+            <options>
+                <option>
+                    <id>auto</id>
+                    <name>Auto (ChatGPT device, then API key)</name>
+                    <name lang="de-DE">Auto (ChatGPT Device, dann API-Key)</name>
+                </option>
+                <option>
+                    <id>device</id>
+                    <name>ChatGPT subscription (device auth)</name>
+                    <name lang="de-DE">ChatGPT-Abo (Device Auth)</name>
+                </option>
+                <option>
+                    <id>api_key</id>
+                    <name>API key only</name>
+                    <name lang="de-DE">Nur API-Key</name>
+                </option>
+            </options>
+        </input-field>
+    </card>
+</config>

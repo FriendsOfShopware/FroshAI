@@ -1,0 +1,358 @@
+{% block frosh_ai_settings_index %}
+<sw-page class="frosh-ai-settings-index">
+    {% block frosh_ai_settings_index_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>
+            {{ $tc('sw-settings.index.title') }}
+            <mt-icon
+                name="regular-chevron-right-xs"
+                size="12px"
+            />
+            {{ $tc('frosh-ai-settings.general.mainMenuItemGeneral') }}
+        </h2>
+    </template>
+    {% endblock %}
+
+    {% block frosh_ai_settings_index_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            variant="secondary"
+            size="default"
+            :is-loading="isRefreshingModels"
+            @click="onRefreshModels"
+        >
+            {{ $tc('frosh-ai-settings.actions.refreshModels') }}
+        </mt-button>
+
+        <mt-button
+            variant="primary"
+            size="default"
+            :is-loading="isSaving"
+            :disabled="!canEdit || isLoading"
+            @click="onSaveGeneral"
+        >
+            {{ $tc('global.default.save') }}
+        </mt-button>
+    </template>
+    {% endblock %}
+
+    {% block frosh_ai_settings_index_content %}
+    <template #content>
+        <frosh-ai-settings-tabs />
+
+        <sw-card-view>
+            <template v-if="isLoading">
+                <sw-skeleton />
+                <sw-skeleton />
+            </template>
+
+            <div
+                v-else
+                class="frosh-ai-settings-index__content"
+            >
+                {% block frosh_ai_settings_index_general %}
+                <mt-card
+                    class="frosh-ai-settings-index__card--compact"
+                    position-identifier="frosh-ai-settings-general"
+                    :title="$tc('frosh-ai-settings.general.cardTitle')"
+                    :subtitle="$tc('frosh-ai-settings.general.cardSubtitle')"
+                >
+                    <mt-switch
+                        class="frosh-ai-settings-index__features-switch"
+                        v-model="featuresEnabled"
+                        bordered
+                        remove-top-margin
+                        :label="$tc('frosh-ai-settings.general.featuresEnabled')"
+                        :help-text="$tc('frosh-ai-settings.general.featuresEnabledHelp')"
+                        :disabled="!canEdit"
+                    />
+
+                    <div
+                        class="frosh-ai-settings-index__feature-flags"
+                        :class="{ 'is--disabled': !featuresEnabled }"
+                    >
+                        <p class="frosh-ai-settings-index__feature-flags-help">
+                            {{ $tc('frosh-ai-settings.general.featureFlagsHelp') }}
+                        </p>
+
+                        <mt-switch
+                            v-for="feature in featureFlags"
+                            :key="feature.id"
+                            class="frosh-ai-settings-index__features-switch"
+                            v-model="feature.enabled"
+                            bordered
+                            remove-top-margin
+                            :label="featureFlagLabel(feature)"
+                            :help-text="featureFlagHelp(feature)"
+                            :disabled="!canEdit || !featuresEnabled"
+                        />
+                    </div>
+                </mt-card>
+                {% endblock %}
+
+                {% block frosh_ai_settings_index_defaults %}
+                <mt-card
+                    position-identifier="frosh-ai-settings-defaults"
+                    :title="$tc('frosh-ai-settings.defaults.cardTitle')"
+                    :subtitle="$tc('frosh-ai-settings.defaults.cardSubtitle')"
+                >
+                    <p class="frosh-ai-settings-index__defaults-help">
+                        {{ $tc('frosh-ai-settings.defaults.help') }}
+                    </p>
+
+                    <div class="frosh-ai-settings-index__defaults-grid">
+                        <div class="frosh-ai-settings-index__defaults-block">
+                            <h3 class="frosh-ai-settings-index__defaults-heading">
+                                {{ $tc('frosh-ai-settings.defaults.textTitle') }}
+                            </h3>
+                            <sw-single-select
+                                class="frosh-ai-settings-index__defaults-field"
+                                v-model:value="defaults.text_generation.provider"
+                                :options="textProviderOptions"
+                                :label="$tc('frosh-ai-settings.defaults.provider')"
+                                :placeholder="$tc('frosh-ai-settings.defaults.providerPlaceholder')"
+                                :disabled="!canEdit || !textProviderOptions.length"
+                                show-clearable-button
+                            />
+                            <sw-single-select
+                                class="frosh-ai-settings-index__defaults-field"
+                                v-model:value="defaults.text_generation.model"
+                                :options="textModelOptions"
+                                :label="$tc('frosh-ai-settings.defaults.textModel')"
+                                :helpText="$tc('frosh-ai-settings.defaults.textModelHelp')"
+                                :placeholder="$tc('frosh-ai-settings.defaults.modelPlaceholder')"
+                                :is-loading="isLoadingTextModels"
+                                :disabled="!canEdit || !defaults.text_generation.provider"
+                                show-clearable-button
+                            />
+                        </div>
+
+                        <div class="frosh-ai-settings-index__defaults-block">
+                            <h3 class="frosh-ai-settings-index__defaults-heading">
+                                {{ $tc('frosh-ai-settings.defaults.imageTitle') }}
+                            </h3>
+                            <sw-single-select
+                                class="frosh-ai-settings-index__defaults-field"
+                                v-model:value="defaults.image_generation.provider"
+                                :options="imageProviderOptions"
+                                :label="$tc('frosh-ai-settings.defaults.provider')"
+                                :placeholder="$tc('frosh-ai-settings.defaults.providerPlaceholder')"
+                                :disabled="!canEdit || !imageProviderOptions.length"
+                                show-clearable-button
+                            />
+                            <sw-single-select
+                                class="frosh-ai-settings-index__defaults-field"
+                                v-model:value="defaults.image_generation.model"
+                                :options="imageModelOptions"
+                                :label="$tc('frosh-ai-settings.defaults.imageModel')"
+                                :helpText="$tc('frosh-ai-settings.defaults.imageModelHelp')"
+                                :placeholder="$tc('frosh-ai-settings.defaults.modelPlaceholder')"
+                                :is-loading="isLoadingImageModels"
+                                :disabled="!canEdit || !defaults.image_generation.provider"
+                                show-clearable-button
+                            />
+                            <p
+                                v-if="!imageProviderOptions.length"
+                                class="frosh-ai-settings-index__defaults-empty"
+                            >
+                                {{ $tc('frosh-ai-settings.defaults.imageEmpty') }}
+                            </p>
+                        </div>
+                    </div>
+                </mt-card>
+                {% endblock %}
+
+                {% block frosh_ai_settings_index_providers %}
+                <mt-card
+                    position-identifier="frosh-ai-settings-providers"
+                    :title="$tc('frosh-ai-settings.list.cardTitle')"
+                    :subtitle="providersSubtitle"
+                >
+                    <div class="frosh-ai-settings-index__toolbar">
+                        <mt-text-field
+                            v-model="term"
+                            class="frosh-ai-settings-index__search"
+                            :placeholder="$tc('frosh-ai-settings.list.searchPlaceholder')"
+                        />
+
+                        <sw-single-select
+                            class="frosh-ai-settings-index__filter"
+                            v-model:value="filter"
+                            :options="filterOptions"
+                            :placeholder="$tc('frosh-ai-settings.list.filterLabel')"
+                            :showSearch="false"
+                        />
+
+                        <mt-button
+                            class="frosh-ai-settings-index__add-compatible"
+                            variant="secondary"
+                            size="default"
+                            :disabled="!canEdit || isLoading"
+                            @click="onAddCompatible"
+                        >
+                            {{ $tc('frosh-ai-settings.compatible.add') }}
+                        </mt-button>
+                    </div>
+
+                    <sw-empty-state
+                        v-if="!filteredProviders.length"
+                        class="frosh-ai-settings-index__empty"
+                        :title="$tc('frosh-ai-settings.list.emptyTitle')"
+                        :subline="$tc('frosh-ai-settings.list.emptySubline')"
+                        icon="regular-plug"
+                    />
+
+                    <div
+                        v-else
+                        class="frosh-ai-settings-index__provider-list"
+                    >
+                        <router-link
+                            v-for="provider in filteredProviders"
+                            :key="provider.id"
+                            class="frosh-ai-settings-index__provider-row"
+                            :to="providerRoute(provider.id)"
+                        >
+                            <div class="frosh-ai-settings-index__provider-icon">
+                                <mt-icon
+                                    :name="provider.icon || 'regular-plug'"
+                                    size="20px"
+                                />
+                            </div>
+
+                            <div class="frosh-ai-settings-index__provider-main">
+                                <div class="frosh-ai-settings-index__provider-title">
+                                    <strong>{{ provider.name }}</strong>
+                                    <code class="frosh-ai-settings-index__provider-id">{{ provider.id }}</code>
+                                    <sw-label
+                                        :variant="statusVariant(provider)"
+                                        appearance="pill"
+                                        size="small"
+                                    >
+                                        {{ statusLabel(provider) }}
+                                    </sw-label>
+                                </div>
+                                <p class="frosh-ai-settings-index__provider-desc">
+                                    {{ provider.description }}
+                                </p>
+                                <p class="frosh-ai-settings-index__provider-summary">
+                                    {{ provider.summary }}
+                                    <span v-if="provider.modelCount">
+                                        · {{ $tc('frosh-ai-settings.list.modelCount', provider.modelCount, { count: provider.modelCount }) }}
+                                    </span>
+                                </p>
+                            </div>
+
+                            <div class="frosh-ai-settings-index__provider-meta">
+                                <span
+                                    v-for="method in provider.authMethods"
+                                    :key="method"
+                                    class="frosh-ai-settings-index__auth-pill"
+                                >
+                                    {{ authMethodLabel(method) }}
+                                </span>
+                            </div>
+
+                            <mt-icon
+                                name="regular-chevron-right-xs"
+                                size="12px"
+                                class="frosh-ai-settings-index__provider-chevron"
+                            />
+                        </router-link>
+                    </div>
+                </mt-card>
+                {% endblock %}
+            </div>
+
+            {% block frosh_ai_settings_index_create_modal %}
+            <sw-modal
+                v-if="showCreateModal"
+                class="frosh-ai-settings-index__create-modal"
+                :title="$tc('frosh-ai-settings.compatible.addTitle')"
+                @modal-close="onCloseCreateModal"
+            >
+                <mt-text-field
+                    v-model="createForm.name"
+                    :label="$tc('frosh-ai-settings.compatible.name')"
+                    :placeholder="$tc('frosh-ai-settings.compatible.namePlaceholder')"
+                />
+
+                <mt-text-field
+                    v-model="createForm.id"
+                    :label="$tc('frosh-ai-settings.compatible.id')"
+                    :help-text="$tc('frosh-ai-settings.compatible.idHelp')"
+                    :placeholder="$tc('frosh-ai-settings.compatible.idPlaceholder')"
+                />
+
+                <mt-text-field
+                    v-model="createForm.baseUrl"
+                    :label="$tc('frosh-ai-settings.compatible.baseUrl')"
+                    :help-text="$tc('frosh-ai-settings.compatible.baseUrlHelp')"
+                    placeholder="http://127.0.0.1:11434/v1"
+                    @blur="onCreateConnectionFieldsBlur"
+                />
+
+                <mt-password-field
+                    v-model="createForm.apiKey"
+                    autocomplete="new-password"
+                    :label="$tc('frosh-ai-settings.compatible.apiKey')"
+                    :placeholder="$tc('frosh-ai-settings.compatible.apiKeyPlaceholder')"
+                    @blur="onCreateConnectionFieldsBlur"
+                />
+
+                <sw-single-select
+                    class="frosh-ai-settings-index__create-model"
+                    v-model:value="createForm.defaultModel"
+                    :options="createModelOptions"
+                    :label="$tc('frosh-ai-settings.openai.defaultModel')"
+                    :helpText="$tc('frosh-ai-settings.compatible.defaultModelHelp')"
+                    :placeholder="$tc('frosh-ai-settings.compatible.defaultModelPlaceholder')"
+                    :is-loading="isLoadingCreateModels || isTestingCreate"
+                    :disabled="!createForm.baseUrl"
+                    show-clearable-button
+                />
+
+                <p
+                    v-if="createTestMessage"
+                    class="frosh-ai-settings-index__create-test-result"
+                    :class="{
+                        'is--success': createTestOk === true,
+                        'is--error': createTestOk === false,
+                    }"
+                >
+                    {{ createTestMessage }}
+                </p>
+
+                <template #modal-footer>
+                    <mt-button
+                        variant="secondary"
+                        size="default"
+                        @click="onCloseCreateModal"
+                    >
+                        {{ $tc('global.default.cancel') }}
+                    </mt-button>
+                    <mt-button
+                        variant="secondary"
+                        size="default"
+                        :is-loading="isTestingCreate"
+                        :disabled="!createForm.baseUrl || isCreating"
+                        @click="onTestCreateCompatible"
+                    >
+                        {{ $tc('frosh-ai-settings.actions.testConnection') }}
+                    </mt-button>
+                    <mt-button
+                        variant="primary"
+                        size="default"
+                        :is-loading="isCreating"
+                        :disabled="!createForm.baseUrl || isTestingCreate"
+                        @click="onCreateCompatible"
+                    >
+                        {{ $tc('frosh-ai-settings.compatible.create') }}
+                    </mt-button>
+                </template>
+            </sw-modal>
+            {% endblock %}
+        </sw-card-view>
+    </template>
+    {% endblock %}
+</sw-page>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% block frosh_ai_settings_provider %}
+<sw-page class="frosh-ai-settings-provider">
+    {% block frosh_ai_settings_provider_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>
+            {{ $tc('frosh-ai-settings.general.mainMenuItemGeneral') }}
+            <mt-icon
+                name="regular-chevron-right-xs"
+                size="12px"
+            />
+            <template v-if="provider">
+                {{ provider.name }}
+            </template>
+            <template v-else>
+                {{ providerId }}
+            </template>
+        </h2>
+    </template>
+    {% endblock %}
+
+    {% block frosh_ai_settings_provider_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            v-if="showProviderActions"
+            variant="secondary"
+            size="default"
+            :is-loading="isTesting"
+            :disabled="!canEdit || isLoading"
+            @click="onTestConnection"
+        >
+            {{ $tc('frosh-ai-settings.actions.testConnection') }}
+        </mt-button>
+
+        <mt-button
+            v-if="showProviderActions"
+            variant="primary"
+            size="default"
+            :is-loading="isSaving"
+            :disabled="!canEdit || isLoading"
+            @click="onSave"
+        >
+            {{ $tc('global.default.save') }}
+        </mt-button>
+    </template>
+    {% endblock %}
+
+    {% block frosh_ai_settings_provider_content %}
+    <template #content>
+        <sw-card-view>
+            <template v-if="isLoading">
+                <sw-skeleton />
+                <sw-skeleton />
+            </template>
+
+            <template v-else-if="provider">
+                {% block frosh_ai_settings_provider_header %}
+                <mt-card
+                    position-identifier="frosh-ai-settings-provider-header"
+                    :title="provider.name"
+                    :subtitle="provider.description"
+                >
+                    <div class="frosh-ai-settings-provider__header">
+                        <sw-label
+                            :variant="statusVariant"
+                            appearance="pill"
+                            size="medium"
+                        >
+                            {{ statusLabel }}
+                        </sw-label>
+
+                        <span class="frosh-ai-settings-provider__summary">
+                            {{ provider.summary }}
+                        </span>
+
+                        <span
+                            v-if="provider.modelCount"
+                            class="frosh-ai-settings-provider__models"
+                        >
+                            {{ $tc('frosh-ai-settings.list.modelCount', provider.modelCount, { count: provider.modelCount }) }}
+                        </span>
+
+                        <a
+                            v-if="provider.docsUrl"
+                            class="frosh-ai-settings-provider__docs"
+                            :href="provider.docsUrl"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {{ $tc('frosh-ai-settings.provider.docs') }}
+                        </a>
+                    </div>
+                </mt-card>
+                {% endblock %}
+
+                {% block frosh_ai_settings_provider_body %}
+                <component
+                    v-if="hasProviderComponent"
+                    ref="providerPanel"
+                    :is="componentName"
+                    :provider="provider"
+                    :status="status"
+                    :can-edit="canEdit"
+                    @updated="onProviderUpdated"
+                />
+
+                <mt-card
+                    v-else
+                    position-identifier="frosh-ai-settings-provider-missing"
+                    :title="$tc('frosh-ai-settings.provider.missingTitle')"
+                >
+                    <sw-alert
+                        variant="warning"
+                        :closable="false"
+                    >
+                        {{ $tc('frosh-ai-settings.provider.missingBody', 0, {
+                            component: componentName,
+                            id: provider.id
+                        }) }}
+                    </sw-alert>
+                </mt-card>
+                {% endblock %}
+            </template>
+        </sw-card-view>
+    </template>
+    {% endblock %}
+</sw-page>
+{% endblock %}

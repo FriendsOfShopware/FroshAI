@@ -1,0 +1,60 @@
+{
+    "frosh-ai-product": {
+        "trigger": {
+            "generate": "Generate with AI"
+        },
+        "modal": {
+            "title": "Generate with AI",
+            "intro": "Choose which fields to generate. Your last selection is remembered for this screen.",
+            "languageHintNamed": "Content language: {name} ({locale}).",
+            "languageHintLocale": "Content language: {locale}.",
+            "languageHintFallback": "Uses the current product content language (admin language switcher).",
+            "fieldsTitle": "Fields to generate",
+            "fields": {
+                "title": "Product title",
+                "description": "Description",
+                "metaTitle": "Meta title",
+                "metaDescription": "Meta description",
+                "keywords": "Keywords",
+                "openGraph": "Open Graph title & description"
+            },
+            "badgeFilled": "Has content",
+            "fillEmptyOnly": "Only fill empty fields",
+            "fillEmptyOnlyHelp": "Skip selected fields that already have text. Turn off to overwrite existing values (you will be asked to confirm).",
+            "overwriteHint": "Will overwrite: {fields}",
+            "overwriteConfirm": "Overwrite existing content for: {fields}?\n\nThis cannot be undone without reloading the product (save still required to persist).",
+            "allSkipped": "All selected fields already have content. Turn off “Only fill empty fields” to overwrite, or select empty fields.",
+            "tone": "Tone",
+            "extraInstructions": "Extra instructions (optional)",
+            "extraPlaceholder": "e.g. mention free shipping, keep under 120 words, avoid superlatives…",
+            "extraHelp": "Passed to the model in addition to product data and the selected tone.",
+            "generate": "Generate",
+            "generating": "Generating…",
+            "progressLabel": "Step {step} of {total}",
+            "progressDetail": "Step {step} of {total}: {label}",
+            "seoStep": "SEO fields",
+            "success": "Generated {count} field(s) with {model} ({language}). Save the product to keep the changes.",
+            "successWithSkipped": "Generated {count} field(s) with {model} ({language}). Skipped {skipped} filled field(s). Save the product to keep the changes.",
+            "error": "Could not generate product content.",
+            "loadError": "Could not load Frosh AI product features.",
+            "noneAvailable": "No product AI features are enabled. Enable them under Settings → Frosh AI.",
+            "needSeed": "Add a name, description, manufacturer, or other product data so the model has something to work with.",
+            "needName": "A product title is required for description and SEO. Select “Product title” or enter a name first.",
+            "status": {
+                "idle": "",
+                "pending": "Queued",
+                "running": "Generating…",
+                "done": "Done",
+                "skipped": "Skipped",
+                "error": "Failed"
+            },
+            "tones": {
+                "professional": "Professional",
+                "casual": "Casual",
+                "luxury": "Luxury",
+                "technical": "Technical",
+                "playful": "Playful"
+            }
+        }
+    }
+}

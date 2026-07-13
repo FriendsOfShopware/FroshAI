@@ -1,0 +1,60 @@
+{
+    "frosh-ai-product": {
+        "trigger": {
+            "generate": "Mit KI generieren"
+        },
+        "modal": {
+            "title": "Mit KI generieren",
+            "intro": "Wählen Sie die Felder. Ihre letzte Auswahl wird für diesen Bildschirm gemerkt.",
+            "languageHintNamed": "Inhaltssprache: {name} ({locale}).",
+            "languageHintLocale": "Inhaltssprache: {locale}.",
+            "languageHintFallback": "Nutzt die aktuelle Produkt-Inhaltssprache (Admin-Sprachumschalter).",
+            "fieldsTitle": "Zu generierende Felder",
+            "fields": {
+                "title": "Produkttitel",
+                "description": "Beschreibung",
+                "metaTitle": "Meta-Titel",
+                "metaDescription": "Meta-Beschreibung",
+                "keywords": "Keywords",
+                "openGraph": "Open-Graph-Titel & -Beschreibung"
+            },
+            "badgeFilled": "Hat Inhalt",
+            "fillEmptyOnly": "Nur leere Felder füllen",
+            "fillEmptyOnlyHelp": "Überspringt gewählte Felder, die bereits Text haben. Ausschalten zum Überschreiben (mit Bestätigung).",
+            "overwriteHint": "Wird überschrieben: {fields}",
+            "overwriteConfirm": "Vorhandenen Inhalt überschreiben für: {fields}?\n\nOhne Speichern bleibt die Änderung nur im Entwurf (erneutes Laden verwirft sie).",
+            "allSkipped": "Alle gewählten Felder haben bereits Inhalt. „Nur leere Felder füllen“ ausschalten oder leere Felder wählen.",
+            "tone": "Tonalität",
+            "extraInstructions": "Zusätzliche Anweisungen (optional)",
+            "extraPlaceholder": "z. B. Versand gratis erwähnen, unter 120 Wörter, keine Superlative…",
+            "extraHelp": "Wird dem Modell zusätzlich zu Produktdaten und Tonalität übergeben.",
+            "generate": "Generieren",
+            "generating": "Generiert…",
+            "progressLabel": "Schritt {step} von {total}",
+            "progressDetail": "Schritt {step} von {total}: {label}",
+            "seoStep": "SEO-Felder",
+            "success": "{count} Feld(er) mit {model} generiert ({language}). Produkt speichern, um die Änderungen zu behalten.",
+            "successWithSkipped": "{count} Feld(er) mit {model} generiert ({language}). {skipped} befüllte Feld(er) übersprungen. Produkt speichern, um die Änderungen zu behalten.",
+            "error": "Produktinhalte konnten nicht generiert werden.",
+            "loadError": "Frosh-AI-Produktfeatures konnten nicht geladen werden.",
+            "noneAvailable": "Keine Produkt-AI-Features aktiv. Unter Einstellungen → Frosh AI aktivieren.",
+            "needSeed": "Name, Beschreibung, Hersteller oder andere Produktdaten angeben, damit das Modell arbeiten kann.",
+            "needName": "Für Beschreibung und SEO wird ein Produkttitel benötigt. „Produkttitel“ wählen oder zuerst einen Namen eingeben.",
+            "status": {
+                "idle": "",
+                "pending": "Wartend",
+                "running": "Generiert…",
+                "done": "Fertig",
+                "skipped": "Übersprungen",
+                "error": "Fehlgeschlagen"
+            },
+            "tones": {
+                "professional": "Professionell",
+                "casual": "Locker",
+                "luxury": "Luxuriös",
+                "technical": "Technisch",
+                "playful": "Verspielt"
+            }
+        }
+    }
+}

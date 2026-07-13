@@ -1,0 +1,171 @@
+<?xml version="1.0" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://www.symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <defaults autowire="true" autoconfigure="true"/>
+
+        <!-- Secrets -->
+        <service id="Frosh\AI\Auth\SecretEncryptor">
+            <argument>%kernel.secret%</argument>
+        </service>
+        <service id="Frosh\AI\Auth\ChatGptTokenStore"/>
+        <service id="Frosh\AI\Auth\DeviceAuthClient">
+            <argument key="$httpClient" type="service" id="http_client"/>
+        </service>
+        <service id="Frosh\AI\Auth\ChatGptAuthService"/>
+
+        <!-- OpenAI-compatible custom endpoints -->
+        <service id="Frosh\AI\Provider\OpenAiCompatible\OpenAiCompatibleEndpointStore"/>
+
+        <!-- Shop-level defaults per capability (text / image) -->
+        <service id="Frosh\AI\Config\CapabilityDefaultsStore"/>
+
+        <!-- Master + per-ability feature flags -->
+        <service id="Frosh\AI\Feature\FeatureFlags"/>
+
+        <!-- Model catalog (models.dev) -->
+        <service id="Frosh\AI\Catalog\ModelsDevCatalog">
+            <argument key="$httpClient" type="service" id="http_client"/>
+            <argument key="$cache" type="service" id="cache.object"/>
+            <argument key="$logger" type="service" id="logger"/>
+        </service>
+        <service id="Frosh\AI\Contract\ModelCatalogInterface" alias="Frosh\AI\Catalog\ModelsDevCatalog"/>
+
+        <!-- OpenAI provider (API key + ChatGPT device auth) -->
+        <service id="Frosh\AI\Provider\OpenAi\OpenAiProvider">
+            <argument key="$httpClient" type="service" id="http_client"/>
+            <argument key="$systemConfigService" type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument key="$chatGptAuth" type="service" id="Frosh\AI\Auth\ChatGptAuthService"/>
+            <tag name="frosh_ai.provider"/>
+        </service>
+
+        <!-- Google Gemini (API key: chat + native image / Imagen) -->
+        <service id="Frosh\AI\Provider\Gemini\GeminiProvider">
+            <argument key="$httpClient" type="service" id="http_client"/>
+            <argument key="$systemConfigService" type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <tag name="frosh_ai.provider"/>
+        </service>
+
+        <service id="Frosh\AI\Media\GeneratedImageMediaPersister">
+            <argument type="service" id="Shopware\Core\Content\Media\MediaService"/>
+        </service>
+
+        <service id="Frosh\AI\Provider\OpenAi\OpenAiLiveModelClient">
+            <argument key="$httpClient" type="service" id="http_client"/>
+            <argument key="$chatGptAuth" type="service" id="Frosh\AI\Auth\ChatGptAuthService"/>
+            <argument key="$systemConfigService" type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument key="$logger" type="service" id="logger"/>
+        </service>
+
+        <!-- Provider registry + resolver + public facade -->
+        <service id="Frosh\AI\Client\ProviderRegistry">
+            <argument type="tagged_iterator" tag="frosh_ai.provider"/>
+            <argument type="service" id="Frosh\AI\Provider\OpenAiCompatible\OpenAiCompatibleEndpointStore"/>
+            <argument type="service" id="http_client"/>
+        </service>
+
+        <service id="Frosh\AI\Client\ModelResolver">
+            <argument type="service" id="Frosh\AI\Client\ProviderRegistry"/>
+            <argument type="service" id="Frosh\AI\Config\CapabilityDefaultsStore"/>
+            <argument type="service" id="Frosh\AI\Contract\ModelCatalogInterface"/>
+        </service>
+
+        <!--
+            Public API for other plugins:
+              - Frosh\AI\Client\AiClient
+              - frosh_ai.client (stable alias for decoration)
+        -->
+        <service id="Frosh\AI\Client\AiClient" public="true">
+            <argument type="service" id="Frosh\AI\Client\ProviderRegistry"/>
+            <argument type="service" id="Frosh\AI\Client\ModelResolver"/>
+            <argument type="service" id="Frosh\AI\Contract\ModelCatalogInterface"/>
+            <argument type="service" id="event_dispatcher"/>
+            <argument type="service" id="Frosh\AI\Feature\FeatureFlags"/>
+        </service>
+        <service id="frosh_ai.client" alias="Frosh\AI\Client\AiClient" public="true"/>
+
+        <service id="Frosh\AI\Controller\Api\AiConfigController" public="true">
+            <argument type="service" id="Frosh\AI\Client\AiClient"/>
+            <argument type="service" id="Frosh\AI\Contract\ModelCatalogInterface"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="Frosh\AI\Provider\OpenAi\OpenAiLiveModelClient"/>
+            <argument type="service" id="Frosh\AI\Config\CapabilityDefaultsStore"/>
+            <argument type="service" id="Frosh\AI\Feature\FeatureFlags"/>
+            <argument type="service" id="Frosh\AI\Media\GeneratedImageMediaPersister"/>
+            <tag name="controller.service_arguments"/>
+        </service>
+
+        <service id="Frosh\AI\Controller\Api\DeviceAuthController" public="true">
+            <argument type="service" id="Frosh\AI\Auth\ChatGptAuthService"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <tag name="controller.service_arguments"/>
+        </service>
+
+        <service id="Frosh\AI\Controller\Api\CompatibleEndpointController" public="true">
+            <argument type="service" id="Frosh\AI\Provider\OpenAiCompatible\OpenAiCompatibleEndpointStore"/>
+            <argument type="service" id="Frosh\AI\Client\ProviderRegistry"/>
+            <argument type="service" id="http_client"/>
+            <tag name="controller.service_arguments"/>
+        </service>
+
+        <!-- Product features -->
+        <service id="Frosh\AI\Feature\ProductDescription\ProductDescriptionToneStore"/>
+        <service id="Frosh\AI\Feature\ProductCopy\ProductCopySupport">
+            <argument type="service" id="language.repository"/>
+            <argument type="service" id="Frosh\AI\Feature\ProductDescription\ProductDescriptionToneStore"/>
+        </service>
+        <service id="Frosh\AI\Feature\ProductDescription\ProductDescriptionGenerator">
+            <argument type="service" id="Frosh\AI\Client\AiClient"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="language.repository"/>
+            <argument type="service" id="Frosh\AI\Feature\ProductDescription\ProductDescriptionToneStore"/>
+            <argument type="service" id="Frosh\AI\Feature\FeatureFlags"/>
+        </service>
+        <service id="Frosh\AI\Feature\ProductCopy\ProductTitleGenerator">
+            <argument type="service" id="Frosh\AI\Client\AiClient"/>
+            <argument type="service" id="Frosh\AI\Feature\FeatureFlags"/>
+            <argument type="service" id="Frosh\AI\Feature\ProductCopy\ProductCopySupport"/>
+        </service>
+        <service id="Frosh\AI\Feature\ProductCopy\ProductSeoGenerator">
+            <argument type="service" id="Frosh\AI\Client\AiClient"/>
+            <argument type="service" id="Frosh\AI\Feature\FeatureFlags"/>
+            <argument type="service" id="Frosh\AI\Feature\ProductCopy\ProductCopySupport"/>
+        </service>
+        <service id="Frosh\AI\Controller\Api\ProductDescriptionController" public="true">
+            <argument type="service" id="Frosh\AI\Feature\ProductDescription\ProductDescriptionGenerator"/>
+            <argument type="service" id="Frosh\AI\Feature\ProductCopy\ProductTitleGenerator"/>
+            <argument type="service" id="Frosh\AI\Feature\ProductCopy\ProductSeoGenerator"/>
+            <argument type="service" id="Frosh\AI\Feature\ProductDescription\ProductDescriptionToneStore"/>
+            <tag name="controller.service_arguments"/>
+        </service>
+
+        <!-- Usage tracking -->
+        <service id="Frosh\AI\Entity\UsageLog\UsageLogDefinition">
+            <tag name="shopware.entity.definition"/>
+        </service>
+        <service id="Frosh\AI\Usage\UsageTracker">
+            <argument type="service" id="frosh_ai_usage_log.repository"/>
+            <argument type="service" id="logger"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+        <service id="Frosh\AI\Controller\Api\UsageLogController" public="true">
+            <argument type="service" id="frosh_ai_usage_log.repository"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <tag name="controller.service_arguments"/>
+        </service>
+
+        <!-- Scheduled: purge usage logs older than FroshAI.config.usageRetentionDays -->
+        <service id="Frosh\AI\ScheduledTask\CleanupUsageLogsTask">
+            <tag name="shopware.scheduled.task"/>
+        </service>
+        <service id="Frosh\AI\ScheduledTask\CleanupUsageLogsHandler">
+            <argument type="service" id="scheduled_task.repository"/>
+            <argument type="service" id="logger"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+        </service>
+    </services>
+</container>

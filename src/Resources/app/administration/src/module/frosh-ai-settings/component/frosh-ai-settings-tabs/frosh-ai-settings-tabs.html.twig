@@ -1,0 +1,19 @@
+{% block frosh_ai_settings_tabs %}
+<sw-tabs
+    class="frosh-ai-settings-tabs"
+    position-identifier="frosh-ai-settings"
+>
+    <sw-tabs-item :route="{ name: 'frosh.ai.settings.index' }">
+        {{ $tc('frosh-ai-settings.tabs.providers') }}
+    </sw-tabs-item>
+    <sw-tabs-item :route="{ name: 'frosh.ai.settings.product' }">
+        {{ $tc('frosh-ai-settings.tabs.product') }}
+    </sw-tabs-item>
+    <sw-tabs-item :route="{ name: 'frosh.ai.settings.usage' }">
+        {{ $tc('frosh-ai-settings.tabs.usage') }}
+    </sw-tabs-item>
+    <sw-tabs-item :route="{ name: 'frosh.ai.settings.playground' }">
+        {{ $tc('frosh-ai-settings.tabs.playground') }}
+    </sw-tabs-item>
+</sw-tabs>
+{% endblock %}

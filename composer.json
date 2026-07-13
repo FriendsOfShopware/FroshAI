@@ -1,0 +1,45 @@
+{
+    "name": "frosh/ai",
+    "description": "Provider-agnostic AI toolkit for Shopware (features, abilities, OpenAI-compatible clients)",
+    "version": "0.1.0",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "FriendsOfShopware",
+            "homepage": "https://friendsofshopware.com"
+        }
+    ],
+    "require": {
+        "shopware/core": "~6.7.0 || ~6.8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Frosh\\AI\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Frosh\\AI\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "shopware-plugin-class": "Frosh\\AI\\FroshAI",
+        "label": {
+            "de-DE": "Frosh AI",
+            "en-GB": "Frosh AI"
+        },
+        "description": {
+            "de-DE": "KI-Toolkit f\u00fcr Shopware: Provider-Abstraktion, Model-Katalog und erweiterbare AI-Features.",
+            "en-GB": "AI toolkit for Shopware: provider abstraction, model catalog, and extensible AI features."
+        },
+        "manufacturerLink": {
+            "de-DE": "https://friendsofshopware.com",
+            "en-GB": "https://friendsofshopware.com"
+        },
+        "supportLink": {
+            "de-DE": "https://github.com/FriendsOfShopware/FroshAI/issues",
+            "en-GB": "https://github.com/FriendsOfShopware/FroshAI/issues"
+        }
+    }
+}

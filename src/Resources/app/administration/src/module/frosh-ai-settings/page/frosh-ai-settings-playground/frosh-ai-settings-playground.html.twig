@@ -1,0 +1,329 @@
+{% block frosh_ai_settings_playground %}
+<sw-page class="frosh-ai-settings-playground">
+    {% block frosh_ai_settings_playground_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>
+            {{ $tc('sw-settings.index.title') }}
+            <mt-icon
+                name="regular-chevron-right-xs"
+                size="12px"
+            />
+            {{ $tc('frosh-ai-settings.general.mainMenuItemGeneral') }}
+            <mt-icon
+                name="regular-chevron-right-xs"
+                size="12px"
+            />
+            {{ $tc('frosh-ai-settings.tabs.playground') }}
+        </h2>
+    </template>
+    {% endblock %}
+
+    {% block frosh_ai_settings_playground_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            variant="secondary"
+            size="default"
+            :disabled="isSending"
+            @click="onResetPrompt"
+        >
+            {{ $tc('frosh-ai-settings.playground.reset') }}
+        </mt-button>
+
+        <mt-button
+            variant="primary"
+            size="default"
+            :is-loading="isSending"
+            :disabled="!canSend"
+            @click="onSend"
+        >
+            {{ primaryActionLabel }}
+        </mt-button>
+    </template>
+    {% endblock %}
+
+    {% block frosh_ai_settings_playground_content %}
+    <template #content>
+        <frosh-ai-settings-tabs />
+
+        <sw-card-view>
+            <template v-if="isLoading">
+                <sw-skeleton />
+            </template>
+
+            <template v-else>
+                <sw-alert
+                    v-if="!configuredProviders.length"
+                    variant="warning"
+                    :closable="false"
+                >
+                    {{ isImageMode
+                        ? $tc('frosh-ai-settings.playground.noImageProviders')
+                        : $tc('frosh-ai-settings.playground.noProviders') }}
+                </sw-alert>
+
+                <mt-card
+                    v-else
+                    position-identifier="frosh-ai-playground-form"
+                    :title="$tc('frosh-ai-settings.playground.cardTitle')"
+                    :subtitle="$tc('frosh-ai-settings.playground.cardSubtitle')"
+                >
+                    <sw-single-select
+                        class="frosh-ai-settings-playground__field"
+                        v-model:value="mode"
+                        :options="modeOptions"
+                        :label="$tc('frosh-ai-settings.playground.mode')"
+                        :disabled="!canEdit || isSending"
+                        :showSearch="false"
+                    />
+
+                    <div class="frosh-ai-settings-playground__row">
+                        <sw-single-select
+                            class="frosh-ai-settings-playground__field"
+                            v-model:value="providerId"
+                            :options="providerOptions"
+                            :label="$tc('frosh-ai-settings.playground.provider')"
+                            :disabled="!canEdit || isSending"
+                        />
+
+                        <sw-single-select
+                            class="frosh-ai-settings-playground__field"
+                            v-model:value="modelId"
+                            :options="modelOptions"
+                            :label="$tc('frosh-ai-settings.playground.model')"
+                            :disabled="!canEdit || isSending || !providerId"
+                            show-clearable-button
+                        />
+                    </div>
+
+                    <div
+                        v-if="!isImageMode"
+                        class="frosh-ai-settings-playground__row"
+                    >
+                        <mt-number-field
+                            class="frosh-ai-settings-playground__field"
+                            v-model="temperature"
+                            number-type="float"
+                            :step="0.1"
+                            :min="0"
+                            :max="2"
+                            :label="$tc('frosh-ai-settings.playground.temperature')"
+                            :disabled="!canEdit || isSending"
+                        />
+
+                        <mt-number-field
+                            class="frosh-ai-settings-playground__field"
+                            v-model="maxTokens"
+                            number-type="int"
+                            :step="32"
+                            :min="1"
+                            :max="128000"
+                            :label="$tc('frosh-ai-settings.playground.maxTokens')"
+                            :disabled="!canEdit || isSending"
+                        />
+                    </div>
+
+                    <div
+                        v-else
+                        class="frosh-ai-settings-playground__row"
+                    >
+                        <sw-single-select
+                            class="frosh-ai-settings-playground__field"
+                            v-model:value="imageSize"
+                            :options="imageSizeOptions"
+                            :label="$tc('frosh-ai-settings.playground.imageSize')"
+                            :disabled="!canEdit || isSending"
+                            :showSearch="false"
+                        />
+                    </div>
+
+                    <mt-textarea
+                        v-if="!isImageMode"
+                        class="frosh-ai-settings-playground__field"
+                        v-model="systemPrompt"
+                        :label="$tc('frosh-ai-settings.playground.system')"
+                        :placeholder="$tc('frosh-ai-settings.playground.systemPlaceholder')"
+                        :disabled="!canEdit || isSending"
+                    />
+
+                    <div
+                        v-if="isImageEditMode"
+                        class="frosh-ai-settings-playground__source"
+                    >
+                        <label class="frosh-ai-settings-playground__source-label">
+                            {{ $tc('frosh-ai-settings.playground.sourceImage') }}
+                        </label>
+                        <input
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp,image/gif"
+                            class="frosh-ai-settings-playground__file"
+                            :disabled="!canEdit || isSending"
+                            @change="onPickSourceImage"
+                        />
+                        <div
+                            v-if="sourceImageDataUri"
+                            class="frosh-ai-settings-playground__source-preview"
+                        >
+                            <img
+                                :src="sourceImageDataUri"
+                                :alt="sourceImageName || 'source'"
+                                class="frosh-ai-settings-playground__source-thumb"
+                            />
+                            <div class="frosh-ai-settings-playground__source-meta">
+                                <span>{{ sourceImageName }}</span>
+                                <mt-button
+                                    variant="secondary"
+                                    size="small"
+                                    :disabled="isSending"
+                                    @click="onClearSourceImage"
+                                >
+                                    {{ $tc('frosh-ai-settings.playground.clearSource') }}
+                                </mt-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <mt-textarea
+                        class="frosh-ai-settings-playground__field frosh-ai-settings-playground__user"
+                        v-model="userPrompt"
+                        :label="isImageEditMode
+                            ? $tc('frosh-ai-settings.playground.editPrompt')
+                            : (isImageMode
+                                ? $tc('frosh-ai-settings.playground.imagePrompt')
+                                : $tc('frosh-ai-settings.playground.user'))"
+                        :placeholder="isImageEditMode
+                            ? $tc('frosh-ai-settings.playground.editPromptPlaceholder')
+                            : (isImageMode
+                                ? $tc('frosh-ai-settings.playground.imagePromptPlaceholder')
+                                : $tc('frosh-ai-settings.playground.userPlaceholder'))"
+                        :disabled="!canEdit || isSending"
+                    />
+
+                    <sw-alert
+                        v-if="isImageEditMode"
+                        variant="info"
+                        :closable="false"
+                    >
+                        {{ $tc('frosh-ai-settings.playground.imageEditHelp') }}
+                    </sw-alert>
+                    <sw-alert
+                        v-else-if="isImageMode"
+                        variant="info"
+                        :closable="false"
+                    >
+                        {{ $tc('frosh-ai-settings.playground.imageHelp') }}
+                    </sw-alert>
+
+                    <div class="frosh-ai-settings-playground__send-row">
+                        <mt-button
+                            variant="primary"
+                            size="default"
+                            :is-loading="isSending"
+                            :disabled="!canSend"
+                            @click="onSend"
+                        >
+                            {{ primaryActionLabel }}
+                        </mt-button>
+                    </div>
+                </mt-card>
+
+                <mt-card
+                    v-if="error"
+                    position-identifier="frosh-ai-playground-error"
+                    :title="$tc('frosh-ai-settings.playground.errorTitle')"
+                >
+                    <sw-alert
+                        variant="error"
+                        :closable="false"
+                    >
+                        {{ error }}
+                    </sw-alert>
+                </mt-card>
+
+                <mt-card
+                    v-if="hasResult"
+                    position-identifier="frosh-ai-playground-result"
+                    :title="$tc('frosh-ai-settings.playground.resultTitle')"
+                >
+                    <div class="frosh-ai-settings-playground__meta">
+                        <sw-label
+                            variant="info"
+                            appearance="pill"
+                            size="small"
+                        >
+                            {{ result.provider }}
+                        </sw-label>
+                        <code>{{ result.model }}</code>
+                        <span v-if="result.durationMs != null">
+                            {{ $tc('frosh-ai-settings.playground.duration', 0, { ms: result.durationMs }) }}
+                        </span>
+                        <span v-if="result.usage">
+                            {{ $tc('frosh-ai-settings.playground.tokens', 0, {
+                                prompt: result.usage.promptTokens,
+                                completion: result.usage.completionTokens,
+                                total: result.usage.totalTokens
+                            }) }}
+                        </span>
+                        <span v-if="result.finishReason">
+                            {{ result.finishReason }}
+                        </span>
+                    </div>
+
+                    <template v-if="isImageResult">
+                        <div class="frosh-ai-settings-playground__images">
+                            <figure
+                                v-for="(image, index) in resultImages"
+                                :key="index"
+                                class="frosh-ai-settings-playground__image-figure"
+                            >
+                                <img
+                                    v-if="imagePreviewSrc(image)"
+                                    class="frosh-ai-settings-playground__image"
+                                    :src="imagePreviewSrc(image)"
+                                    :alt="image.revisedPrompt || userPrompt"
+                                />
+                                <figcaption
+                                    v-if="image.revisedPrompt"
+                                    class="frosh-ai-settings-playground__image-caption"
+                                >
+                                    {{ image.revisedPrompt }}
+                                </figcaption>
+                            </figure>
+                        </div>
+                        <div class="frosh-ai-settings-playground__result-actions">
+                            <mt-button
+                                v-if="imageEditFeatureEnabled"
+                                variant="secondary"
+                                size="small"
+                                @click="useResultAsSource"
+                            >
+                                {{ $tc('frosh-ai-settings.playground.useAsSource') }}
+                            </mt-button>
+                            <mt-button
+                                variant="secondary"
+                                size="small"
+                                :is-loading="isSavingMedia"
+                                @click="onSaveResultToMedia"
+                            >
+                                {{ $tc('frosh-ai-settings.playground.saveToMedia') }}
+                            </mt-button>
+                        </div>
+                    </template>
+                    <pre
+                        v-else
+                        class="frosh-ai-settings-playground__output"
+                    >{{ result.content }}</pre>
+
+                    <mt-button
+                        variant="secondary"
+                        size="small"
+                        @click="onClear"
+                    >
+                        {{ $tc('frosh-ai-settings.playground.clearResult') }}
+                    </mt-button>
+                </mt-card>
+            </template>
+        </sw-card-view>
+    </template>
+    {% endblock %}
+</sw-page>
+{% endblock %}

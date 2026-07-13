@@ -1,0 +1,153 @@
+{% block frosh_ai_product_generate_modal %}
+<sw-modal
+    class="frosh-ai-product-generate-modal"
+    :title="$tc('frosh-ai-product.modal.title')"
+    :is-loading="isLoadingStatus"
+    @modal-close="onClose"
+>
+    <div
+        v-if="!isLoadingStatus && !anyFeatureAvailable"
+        class="frosh-ai-product-generate-modal__empty"
+    >
+        {{ $tc('frosh-ai-product.modal.noneAvailable') }}
+    </div>
+
+    <div
+        v-if="!isLoadingStatus && anyFeatureAvailable"
+        class="frosh-ai-product-generate-modal__body"
+    >
+        <p class="frosh-ai-product-generate-modal__intro">
+            {{ $tc('frosh-ai-product.modal.intro') }}
+        </p>
+        <p class="frosh-ai-product-generate-modal__language">
+            {{ languageHint }}
+        </p>
+
+        <div class="frosh-ai-product-generate-modal__section">
+            <span class="frosh-ai-product-generate-modal__section-title">
+                {{ $tc('frosh-ai-product.modal.fieldsTitle') }}
+            </span>
+
+            <div class="frosh-ai-product-generate-modal__fields">
+                <mt-checkbox
+                    v-if="titleEnabled"
+                    v-model:checked="fields.title"
+                    :label="fieldLabelTitle"
+                    :disabled="isGenerating"
+                />
+                <mt-checkbox
+                    v-if="descriptionEnabled"
+                    v-model:checked="fields.description"
+                    :label="fieldLabelDescription"
+                    :disabled="isGenerating"
+                />
+                <mt-checkbox
+                    v-if="seoEnabled"
+                    v-model:checked="fields.metaTitle"
+                    :label="fieldLabelMetaTitle"
+                    :disabled="isGenerating"
+                />
+                <mt-checkbox
+                    v-if="seoEnabled"
+                    v-model:checked="fields.metaDescription"
+                    :label="fieldLabelMetaDescription"
+                    :disabled="isGenerating"
+                />
+                <mt-checkbox
+                    v-if="seoEnabled"
+                    v-model:checked="fields.keywords"
+                    :label="fieldLabelKeywords"
+                    :disabled="isGenerating"
+                />
+                <mt-checkbox
+                    v-if="seoEnabled"
+                    v-model:checked="fields.openGraph"
+                    :label="fieldLabelOpenGraph"
+                    :disabled="isGenerating"
+                />
+            </div>
+        </div>
+
+        <mt-switch
+            class="frosh-ai-product-generate-modal__fill-empty"
+            v-model="fillEmptyOnly"
+            :label="$tc('frosh-ai-product.modal.fillEmptyOnly')"
+            :help-text="$tc('frosh-ai-product.modal.fillEmptyOnlyHelp')"
+            :disabled="isGenerating"
+        />
+
+        <p
+            v-if="willSkipAllSelected"
+            class="frosh-ai-product-generate-modal__warning"
+        >
+            {{ $tc('frosh-ai-product.modal.allSkipped') }}
+        </p>
+        <p
+            v-else-if="showOverwriteHint"
+            class="frosh-ai-product-generate-modal__hint"
+        >
+            {{ overwriteHintText }}
+        </p>
+
+        <mt-select
+            class="frosh-ai-product-generate-modal__tone"
+            v-model="tone"
+            :options="toneOptions"
+            :label="$tc('frosh-ai-product.modal.tone')"
+            :disabled="isGenerating"
+            hide-clearable-button
+        />
+
+        <mt-textarea
+            class="frosh-ai-product-generate-modal__extra"
+            v-model="extraInstructions"
+            :label="$tc('frosh-ai-product.modal.extraInstructions')"
+            :placeholder="$tc('frosh-ai-product.modal.extraPlaceholder')"
+            :help-text="$tc('frosh-ai-product.modal.extraHelp')"
+            :disabled="isGenerating"
+            :rows="3"
+        />
+
+        <p
+            v-if="!hasSeedData"
+            class="frosh-ai-product-generate-modal__warning"
+        >
+            {{ $tc('frosh-ai-product.modal.needSeed') }}
+        </p>
+
+        <p
+            v-if="progressText"
+            class="frosh-ai-product-generate-modal__progress-text"
+        >
+            {{ progressText }}
+        </p>
+
+        <p
+            v-if="fieldError"
+            class="frosh-ai-product-generate-modal__error"
+        >
+            {{ fieldError }}
+        </p>
+    </div>
+
+    <template #modal-footer>
+        <mt-button
+            variant="secondary"
+            size="default"
+            :disabled="isGenerating"
+            @click="onClose"
+        >
+            {{ $tc('global.default.cancel') }}
+        </mt-button>
+        <mt-button
+            variant="primary"
+            size="default"
+            :is-loading="isGenerating"
+            :disabled="!canSubmit"
+            @click="onGenerate"
+        >
+            {{ generateButtonLabel }}
+        </mt-button>
+    </template>
+</sw-modal>
+{% endblock %}

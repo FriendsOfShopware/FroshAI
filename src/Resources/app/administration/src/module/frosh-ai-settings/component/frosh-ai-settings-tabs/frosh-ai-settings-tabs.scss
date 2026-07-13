@@ -1,0 +1,14 @@
+.frosh-ai-settings-tabs {
+    margin: 0;
+    padding: 0;
+
+    .sw-tabs__content {
+        margin-bottom: 0;
+    }
+
+    &.sw-tabs--scrollable,
+    &.sw-tabs {
+        margin-bottom: 0;
+        padding: 0;
+    }
+}

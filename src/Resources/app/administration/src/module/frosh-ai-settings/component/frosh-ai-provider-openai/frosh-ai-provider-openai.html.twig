@@ -1,0 +1,253 @@
+{% block frosh_ai_provider_openai %}
+<div class="frosh-ai-provider-openai">
+    {% block frosh_ai_provider_openai_device %}
+    <mt-card
+        position-identifier="frosh-ai-provider-openai-device"
+        :title="$tc('frosh-ai-settings.chatgpt.cardTitle')"
+        :subtitle="$tc('frosh-ai-settings.chatgpt.cardSubtitle')"
+    >
+        <div class="frosh-ai-provider-openai__status-row">
+            <sw-label
+                :variant="isChatGptConnected ? 'success' : 'neutral'"
+                appearance="pill"
+                size="medium"
+            >
+                {{ isChatGptConnected
+                    ? $tc('frosh-ai-settings.chatgpt.statusConnected')
+                    : $tc('frosh-ai-settings.chatgpt.statusDisconnected')
+                }}
+            </sw-label>
+
+            <span
+                v-if="isChatGptConnected"
+                class="frosh-ai-provider-openai__hint"
+            >
+                {{ chatGpt.email || '—' }}
+                <template v-if="chatGpt.planType"> · {{ chatGpt.planType }}</template>
+            </span>
+        </div>
+
+        <sw-alert
+            variant="info"
+            :closable="false"
+            class="frosh-ai-provider-openai__field"
+        >
+            {{ $tc('frosh-ai-settings.chatgpt.help') }}
+        </sw-alert>
+
+        <div
+            v-if="deviceSession"
+            class="frosh-ai-provider-openai__device-session"
+        >
+            <p class="frosh-ai-provider-openai__device-step">
+                {{ $tc('frosh-ai-settings.chatgpt.step1') }}
+                <a
+                    :href="deviceVerificationUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    {{ deviceVerificationUrl }}
+                </a>
+            </p>
+
+            <p class="frosh-ai-provider-openai__device-step">
+                {{ $tc('frosh-ai-settings.chatgpt.step2') }}
+            </p>
+
+            <div class="frosh-ai-provider-openai__device-code-row">
+                <code class="frosh-ai-provider-openai__device-code">{{ deviceCodeDisplay }}</code>
+                <mt-button
+                    variant="secondary"
+                    size="small"
+                    @click="onCopyDeviceCode"
+                >
+                    {{ $tc('frosh-ai-settings.chatgpt.copyCode') }}
+                </mt-button>
+            </div>
+
+            <p class="frosh-ai-provider-openai__device-waiting">
+                {{ $tc('frosh-ai-settings.chatgpt.waiting', 0, { seconds: deviceSecondsLeft }) }}
+            </p>
+
+            <mt-button
+                variant="secondary"
+                size="default"
+                @click="onCancelDeviceAuth"
+            >
+                {{ $tc('frosh-ai-settings.chatgpt.cancel') }}
+            </mt-button>
+        </div>
+
+        <div
+            v-else
+            class="frosh-ai-provider-openai__device-actions"
+        >
+            <mt-button
+                v-if="!isChatGptConnected"
+                variant="primary"
+                size="default"
+                :is-loading="isStartingDeviceAuth"
+                :disabled="!canEdit"
+                @click="onStartDeviceAuth"
+            >
+                {{ $tc('frosh-ai-settings.chatgpt.signIn') }}
+            </mt-button>
+
+            <mt-button
+                v-else
+                variant="critical"
+                size="default"
+                :is-loading="isDisconnectingDevice"
+                :disabled="!canEdit"
+                @click="onDisconnectDevice"
+            >
+                {{ $tc('frosh-ai-settings.chatgpt.disconnect') }}
+            </mt-button>
+        </div>
+    </mt-card>
+    {% endblock %}
+
+    {% block frosh_ai_provider_openai_api_key %}
+    <mt-card
+        position-identifier="frosh-ai-provider-openai-api"
+        :title="$tc('frosh-ai-settings.openai.cardTitle')"
+        :subtitle="$tc('frosh-ai-settings.openai.cardSubtitle')"
+    >
+        <p class="frosh-ai-provider-openai__hint frosh-ai-provider-openai__field">
+            {{ effectiveAuthLabel }}
+        </p>
+
+        <sw-single-select
+            class="frosh-ai-provider-openai__field"
+            v-model:value="openAiAuthMode"
+            :options="authModeOptions"
+            :label="$tc('frosh-ai-settings.openai.authMode')"
+            :helpText="$tc('frosh-ai-settings.openai.authModeHelp')"
+            :disabled="!canEdit"
+        />
+
+        <mt-password-field
+            v-model="openAiApiKey"
+            class="frosh-ai-provider-openai__field"
+            autocomplete="new-password"
+            :label="$tc('frosh-ai-settings.openai.apiKey')"
+            :placeholder="openAiApiKeySet
+                ? $tc('frosh-ai-settings.openai.apiKeyKeepPlaceholder')
+                : $tc('frosh-ai-settings.openai.apiKeyPlaceholder')"
+            :help-text="$tc('frosh-ai-settings.openai.apiKeyHelp')"
+            :disabled="!canEdit"
+        />
+
+        <mt-text-field
+            v-model="openAiBaseUrl"
+            class="frosh-ai-provider-openai__field"
+            :label="$tc('frosh-ai-settings.openai.baseUrl')"
+            :help-text="$tc('frosh-ai-settings.openai.baseUrlHelp')"
+            :disabled="!canEdit"
+            placeholder="https://api.openai.com/v1"
+        />
+
+        <mt-text-field
+            v-model="openAiOrganization"
+            class="frosh-ai-provider-openai__field"
+            :label="$tc('frosh-ai-settings.openai.organization')"
+            :help-text="$tc('frosh-ai-settings.openai.organizationHelp')"
+            :disabled="!canEdit"
+        />
+
+        <sw-single-select
+            class="frosh-ai-provider-openai__field frosh-ai-provider-openai__model-select"
+            v-model:value="openAiDefaultModel"
+            :options="modelOptions"
+            :label="$tc('frosh-ai-settings.openai.defaultModel')"
+            :helpText="$tc('frosh-ai-settings.openai.defaultModelHelp')"
+            :is-loading="isRefreshingModels"
+            :disabled="!canEdit"
+            show-clearable-button
+        />
+
+        <div class="frosh-ai-provider-openai__model-actions">
+            <mt-button
+                class="frosh-ai-provider-openai__refresh-btn"
+                variant="secondary"
+                size="default"
+                :is-loading="isRefreshingModels"
+                @click="onRefreshModels"
+            >
+                {{ $tc('frosh-ai-settings.actions.refreshModels') }}
+            </mt-button>
+        </div>
+
+        <sw-alert
+            variant="info"
+            :closable="false"
+        >
+            <template v-if="modelsSource === 'chatgpt'">
+                {{ $tc('frosh-ai-settings.openai.modelsLiveChatGpt') }}
+            </template>
+            <template v-else-if="modelsSource === 'api_key'">
+                {{ $tc('frosh-ai-settings.openai.modelsLiveApi') }}
+            </template>
+            <template v-else>
+                {{ $tc('frosh-ai-settings.openai.modelsDevInfo') }}
+            </template>
+        </sw-alert>
+    </mt-card>
+    {% endblock %}
+
+    {% block frosh_ai_provider_openai_models %}
+    <mt-card
+        v-if="models.length"
+        position-identifier="frosh-ai-provider-openai-models"
+        :title="$tc('frosh-ai-settings.models.cardTitle')"
+        :subtitle="modelsSource === 'chatgpt'
+            ? $tc('frosh-ai-settings.models.cardSubtitleLiveChatGpt')
+            : (modelsSource === 'api_key'
+                ? $tc('frosh-ai-settings.models.cardSubtitleLiveApi')
+                : $tc('frosh-ai-settings.models.cardSubtitle'))"
+    >
+        <div class="frosh-ai-provider-openai__models-table-wrap">
+            <table class="frosh-ai-provider-openai__models-table">
+                <thead>
+                    <tr>
+                        <th>{{ $tc('frosh-ai-settings.models.columns.name') }}</th>
+                        <th>{{ $tc('frosh-ai-settings.models.columns.id') }}</th>
+                        <th>{{ $tc('frosh-ai-settings.models.columns.context') }}</th>
+                        <th>{{ $tc('frosh-ai-settings.models.columns.capabilities') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr
+                        v-for="model in models"
+                        :key="model.id"
+                        :class="{ 'is-selected': model.id === openAiDefaultModel }"
+                        @click="canEdit && (openAiDefaultModel = model.id)"
+                    >
+                        <td>
+                            <strong>{{ model.name }}</strong>
+                            <div
+                                v-if="model.description"
+                                class="frosh-ai-provider-openai__model-desc"
+                            >
+                                {{ model.description }}
+                            </div>
+                        </td>
+                        <td><code>{{ model.id }}</code></td>
+                        <td>{{ model.contextLimit ? formatNumber(model.contextLimit) : '—' }}</td>
+                        <td>
+                            <span
+                                v-for="cap in model.capabilities"
+                                :key="cap"
+                                class="frosh-ai-provider-openai__cap"
+                            >
+                                {{ cap }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </mt-card>
+    {% endblock %}
+</div>
+{% endblock %}

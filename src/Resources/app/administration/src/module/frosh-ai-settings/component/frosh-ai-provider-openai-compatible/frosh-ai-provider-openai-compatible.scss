@@ -1,0 +1,12 @@
+.frosh-ai-provider-openai-compatible {
+    &__field {
+        margin-bottom: 12px;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 8px 0 16px;
+    }
+}

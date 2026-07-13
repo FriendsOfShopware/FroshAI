@@ -1,0 +1,26 @@
+{% block sw_product_seo_form %}
+<div
+    v-if="froshAiAnyAvailable"
+    class="frosh-ai-product-generate-trigger frosh-ai-product-generate-trigger--seo"
+>
+    <mt-button
+        class="frosh-ai-product-generate-trigger__button"
+        variant="secondary"
+        size="small"
+        :disabled="!canOpenFroshAiGenerate"
+        @click="onOpenFroshAiGenerate"
+    >
+        {{ $tc('frosh-ai-product.trigger.generate') }}
+    </mt-button>
+</div>
+
+{% parent %}
+
+<frosh-ai-product-generate-modal
+    v-if="froshAiShowGenerateModal && product"
+    :product="product"
+    :allow-edit="allowEdit"
+    preset="seo"
+    @close="onCloseFroshAiGenerate"
+/>
+{% endblock %}
