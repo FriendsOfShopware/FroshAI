@@ -146,7 +146,6 @@ final class ReviewSummaryGenerator
         $criteria->addFilter(new EqualsFilter('status', true));
         $criteria->addSorting(new FieldSorting('createdAt', FieldSorting::DESCENDING));
         $criteria->setLimit(self::MAX_REVIEWS);
-        $criteria->addFields(['title', 'content', 'points']);
 
         $reviews = [];
         foreach ($this->reviewRepository->search($criteria, $context)->getEntities() as $review) {
