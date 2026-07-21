@@ -1,0 +1,90 @@
+.frosh-ai-review-summary-modal {
+    &__loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 24px 0;
+    }
+
+    &__loading-text {
+        margin: 0;
+        font-size: 13px;
+        color: var(--color-text-secondary-default, #758CA3);
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    &__summary {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--color-text-primary-default, #2b3640);
+    }
+
+    &__section-title {
+        margin: 0 0 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--color-text-primary-default, #2b3640);
+    }
+
+    &__list {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--color-text-primary-default, #2b3640);
+    }
+
+    &__themes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    &__theme {
+        padding: 2px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--color-text-primary-default, #2b3640);
+        background: var(--color-background-secondary-default, #f0f2f5);
+        border: 1px solid var(--color-border-primary-default, #d1d9e0);
+    }
+
+    &__stats {
+        display: flex;
+        gap: 32px;
+        margin: 0;
+    }
+
+    &__stat dt {
+        font-size: 12px;
+        color: var(--color-text-secondary-default, #758CA3);
+    }
+
+    &__stat dd {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--color-text-primary-default, #2b3640);
+    }
+
+    &__meta {
+        margin: 0;
+        font-size: 12px;
+        color: var(--color-text-secondary-default, #758CA3);
+    }
+
+    &__error {
+        margin: 0 0 8px;
+        font-size: 13px;
+        line-height: 1.4;
+        color: var(--color-text-critical-default, #b02020);
+    }
+}
