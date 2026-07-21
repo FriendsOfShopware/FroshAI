@@ -70,6 +70,15 @@
         </input-field>
 
         <input-field type="bool">
+            <name>featureBulkGeneration</name>
+            <label>Bulk generation</label>
+            <label lang="de-DE">Massengenerierung</label>
+            <helpText>Queue-based generation of product descriptions for many products at once. Requires master switch on.</helpText>
+            <helpText lang="de-DE">Warteschlangenbasierte Generierung von Produktbeschreibungen für viele Produkte gleichzeitig. Benötigt aktivierten Hauptschalter.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
             <name>featureImageGeneration</name>
             <label>Image generation</label>
             <label lang="de-DE">Bildgenerierung</label>
