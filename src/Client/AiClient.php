@@ -18,6 +18,7 @@ use Frosh\AI\Request\ChatRequest;
 use Frosh\AI\Request\ImageRequest;
 use Frosh\AI\Response\ChatResponse;
 use Frosh\AI\Response\ImageResponse;
+use Frosh\AI\Response\StructuredResponse;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
@@ -80,6 +81,53 @@ final class AiClient
         $this->eventDispatcher->dispatch(new AiChatAfterEvent($effective, $response, $durationMs));
 
         return $response;
+    }
+
+    /**
+     * Request a validated JSON payload from the model without hand-rolling
+     * schema plumbing. The schema is passed through to the provider
+     * (OpenAI `response_format: json_schema`, Gemini `responseSchema`), the
+     * returned content is unfenced/decoded, and wrapped in a typed result.
+     *
+     * Invalid or unparseable output does not throw — inspect
+     * {@see StructuredResponse::isValid()} / {@see StructuredResponse::$error}.
+     *
+     * @param list<\Frosh\AI\Message\ChatMessage> $messages
+     * @param array<string, mixed> $schema JSON Schema (optionally wrapped with name/schema/strict)
+     * @param array<string, mixed> $options optional overrides: model, provider,
+     *                                      temperature, maxTokens, metadata
+     */
+    public function chatStructured(array $messages, array $schema, array $options = []): StructuredResponse
+    {
+        $request = new ChatRequest(
+            messages: $messages,
+            model: isset($options['model']) ? (string) $options['model'] : null,
+            provider: isset($options['provider']) ? (string) $options['provider'] : null,
+            capability: Capability::StructuredOutput,
+            temperature: isset($options['temperature']) ? (float) $options['temperature'] : null,
+            maxTokens: isset($options['maxTokens']) ? (int) $options['maxTokens'] : null,
+            responseSchema: $schema,
+            metadata: isset($options['metadata']) && \is_array($options['metadata']) ? $options['metadata'] : [],
+        );
+
+        $response = $this->chat($request);
+
+        $parser = new StructuredOutputParser();
+        $parsed = $parser->parse($response->content);
+
+        if ($parsed['error'] !== null || $parsed['data'] === null) {
+            return StructuredResponse::invalid(
+                $response,
+                $parsed['error'] ?? 'Could not extract valid JSON from provider response.',
+            );
+        }
+
+        $schemaError = $parser->matchesSchema($parsed['data'], $schema);
+        if ($schemaError !== null) {
+            return StructuredResponse::invalid($response, $schemaError);
+        }
+
+        return new StructuredResponse($parsed['data'], $response);
     }
 
     public function generateImage(ImageRequest $request): ImageResponse
