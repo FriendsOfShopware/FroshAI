@@ -61,6 +61,15 @@
         </input-field>
 
         <input-field type="bool">
+            <name>featureReviewSummary</name>
+            <label>Review summary generation</label>
+            <label lang="de-DE">Bewertungszusammenfassung generieren</label>
+            <helpText>Product reviews: summarize approved customer reviews (pros/cons/themes) with AI. Requires master switch on.</helpText>
+            <helpText lang="de-DE">Produktbewertungen: freigegebene Kundenbewertungen (Pro/Contra/Themen) mit KI zusammenfassen. Benötigt aktivierten Hauptschalter.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
             <name>featureImageGeneration</name>
             <label>Image generation</label>
             <label lang="de-DE">Bildgenerierung</label>

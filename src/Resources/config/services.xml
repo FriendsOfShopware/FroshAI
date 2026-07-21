@@ -183,6 +183,18 @@
             <tag name="controller.service_arguments"/>
         </service>
 
+        <!-- Review summary features -->
+        <service id="Frosh\AI\Feature\ReviewSummary\ReviewSummaryGenerator">
+            <argument type="service" id="Frosh\AI\Client\AiClient"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="product_review.repository"/>
+            <argument type="service" id="Frosh\AI\Feature\FeatureFlags"/>
+        </service>
+        <service id="Frosh\AI\Controller\Api\ReviewSummaryController" public="true">
+            <argument type="service" id="Frosh\AI\Feature\ReviewSummary\ReviewSummaryGenerator"/>
+            <tag name="controller.service_arguments"/>
+        </service>
+
         <!-- Usage tracking -->
         <service id="Frosh\AI\Entity\UsageLog\UsageLogDefinition">
             <tag name="shopware.entity.definition"/>
