@@ -266,6 +266,23 @@
             "testSuccess": "Connection OK ({model}).",
             "testError": "Anthropic connection test failed."
         },
+        "mistral": {
+            "cardTitle": "Mistral",
+            "cardSubtitle": "Mistral API key — OpenAI-compatible chat, vision, tools and structured output (no image generation). EU-hosted.",
+            "help": "Create a key at console.mistral.ai/api-keys. Use a Mistral model (e.g. mistral-large-latest) for chat. Mistral does not generate images — use OpenAI or Gemini for image features. Set shop defaults under Default models if you want Mistral as the primary provider.",
+            "apiKey": "API key",
+            "apiKeyPlaceholder": "…",
+            "apiKeySet": "••••••••  (leave empty to keep current key)",
+            "baseUrl": "Base URL",
+            "baseUrlHelp": "Default: https://api.mistral.ai/v1",
+            "defaultModel": "Default text model",
+            "defaultModelHelp": "Provider fallback for chat when no model is specified.",
+            "refreshModels": "Refresh catalog models",
+            "saveSuccess": "Mistral settings saved.",
+            "saveError": "Could not save Mistral settings.",
+            "testSuccess": "Connection OK ({model}).",
+            "testError": "Mistral connection test failed."
+        },
         "chatgpt": {
             "cardTitle": "ChatGPT subscription",
             "cardSubtitle": "Sign in with ChatGPT using OpenAI device code (Codex) — uses your Plus / Pro / Business plan quota.",
