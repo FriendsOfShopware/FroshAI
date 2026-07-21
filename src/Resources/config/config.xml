@@ -175,6 +175,39 @@
     </card>
 
     <card>
+        <title>Anthropic Claude</title>
+        <title lang="de-DE">Anthropic Claude</title>
+
+        <input-field type="password">
+            <name>anthropicApiKey</name>
+            <label>API key</label>
+            <label lang="de-DE">API-Schlüssel</label>
+            <helpText>Anthropic Console API key (https://console.anthropic.com/settings/keys).</helpText>
+            <helpText lang="de-DE">Anthropic-Console-API-Schlüssel (https://console.anthropic.com/settings/keys).</helpText>
+        </input-field>
+
+        <input-field type="text">
+            <name>anthropicBaseUrl</name>
+            <label>Base URL</label>
+            <label lang="de-DE">Base-URL</label>
+            <helpText>Defaults to https://api.anthropic.com</helpText>
+            <helpText lang="de-DE">Standard: https://api.anthropic.com</helpText>
+            <defaultValue>https://api.anthropic.com</defaultValue>
+            <placeholder>https://api.anthropic.com</placeholder>
+        </input-field>
+
+        <input-field type="text">
+            <name>anthropicDefaultModel</name>
+            <label>Default text model</label>
+            <label lang="de-DE">Standard-Textmodell</label>
+            <helpText>Used when a request targets Anthropic without a model. Prefer shop Default models → text when set.</helpText>
+            <helpText lang="de-DE">Wenn ein Request Anthropic ohne Modell nutzt. Bevorzugt Shop-Standard-Modelle → Text.</helpText>
+            <defaultValue>claude-sonnet-4-5</defaultValue>
+            <placeholder>claude-sonnet-4-5</placeholder>
+        </input-field>
+    </card>
+
+    <card>
         <title>OpenAI</title>
         <title lang="de-DE">OpenAI</title>
 
