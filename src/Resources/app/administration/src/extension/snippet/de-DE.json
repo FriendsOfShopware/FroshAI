@@ -56,5 +56,65 @@
                 "playful": "Verspielt"
             }
         }
+    },
+    "frosh-ai-category": {
+        "trigger": {
+            "generate": "Beschreibung mit KI generieren"
+        },
+        "modal": {
+            "title": "Beschreibung mit KI generieren",
+            "intro": "Kategoriebeschreibung generieren. Ihre letzten Einstellungen werden für diesen Bildschirm gemerkt.",
+            "languageHintNamed": "Inhaltssprache: {name} ({locale}).",
+            "languageHintLocale": "Inhaltssprache: {locale}.",
+            "languageHintFallback": "Nutzt die aktuelle Admin-Inhaltssprache (Admin-Sprachumschalter).",
+            "fillEmptyOnly": "Nur leere Beschreibung füllen",
+            "fillEmptyOnlyHelp": "Überspringt die Beschreibung, wenn sie bereits Text hat. Ausschalten zum Überschreiben (mit Bestätigung).",
+            "overwriteHint": "Die vorhandene Beschreibung wird überschrieben.",
+            "overwriteConfirm": "Vorhandene Beschreibung überschreiben?\n\nOhne Speichern bleibt die Änderung nur im Entwurf (erneutes Laden verwirft sie).",
+            "allSkipped": "Die Beschreibung hat bereits Inhalt. „Nur leere Beschreibung füllen“ ausschalten, um zu überschreiben.",
+            "tone": "Tonalität",
+            "maxWords": "Maximale Wortzahl",
+            "maxWordsHelp": "Obergrenze für die Länge der generierten Beschreibung.",
+            "extraInstructions": "Zusätzliche Anweisungen (optional)",
+            "extraPlaceholder": "z. B. Zielgruppe erwähnen, unter 120 Wörter, keine Superlative…",
+            "extraHelp": "Wird dem Modell zusätzlich zu Kategoriedaten und Tonalität übergeben.",
+            "generate": "Generieren",
+            "generating": "Generiert…",
+            "success": "Beschreibung mit {model} generiert ({language}). Kategorie speichern, um die Änderungen zu behalten.",
+            "error": "Die Kategoriebeschreibung konnte nicht generiert werden.",
+            "loadError": "Das Frosh-AI-Kategoriefeature konnte nicht geladen werden.",
+            "noneAvailable": "Das KI-Feature für Kategoriebeschreibungen ist nicht aktiv. Unter Einstellungen → Frosh AI aktivieren.",
+            "needSeed": "Geben Sie zuerst einen Kategorienamen ein, damit das Modell arbeiten kann."
+        }
+    },
+    "frosh-ai-manufacturer": {
+        "trigger": {
+            "generate": "Beschreibung mit KI generieren"
+        },
+        "modal": {
+            "title": "Beschreibung mit KI generieren",
+            "intro": "Herstellerbeschreibung generieren. Ihre letzten Einstellungen werden für diesen Bildschirm gemerkt.",
+            "languageHintNamed": "Inhaltssprache: {name} ({locale}).",
+            "languageHintLocale": "Inhaltssprache: {locale}.",
+            "languageHintFallback": "Nutzt die aktuelle Admin-Inhaltssprache (Admin-Sprachumschalter).",
+            "fillEmptyOnly": "Nur leere Beschreibung füllen",
+            "fillEmptyOnlyHelp": "Überspringt die Beschreibung, wenn sie bereits Text hat. Ausschalten zum Überschreiben (mit Bestätigung).",
+            "overwriteHint": "Die vorhandene Beschreibung wird überschrieben.",
+            "overwriteConfirm": "Vorhandene Beschreibung überschreiben?\n\nOhne Speichern bleibt die Änderung nur im Entwurf (erneutes Laden verwirft sie).",
+            "allSkipped": "Die Beschreibung hat bereits Inhalt. „Nur leere Beschreibung füllen“ ausschalten, um zu überschreiben.",
+            "tone": "Tonalität",
+            "maxWords": "Maximale Wortzahl",
+            "maxWordsHelp": "Obergrenze für die Länge der generierten Beschreibung.",
+            "extraInstructions": "Zusätzliche Anweisungen (optional)",
+            "extraPlaceholder": "z. B. Markengeschichte erwähnen, unter 120 Wörter, keine Superlative…",
+            "extraHelp": "Wird dem Modell zusätzlich zu Herstellerdaten und Tonalität übergeben.",
+            "generate": "Generieren",
+            "generating": "Generiert…",
+            "success": "Beschreibung mit {model} generiert ({language}). Hersteller speichern, um die Änderungen zu behalten.",
+            "error": "Die Herstellerbeschreibung konnte nicht generiert werden.",
+            "loadError": "Das Frosh-AI-Herstellerfeature konnte nicht geladen werden.",
+            "noneAvailable": "Das KI-Feature für Herstellerbeschreibungen ist nicht aktiv. Unter Einstellungen → Frosh AI aktivieren.",
+            "needSeed": "Geben Sie zuerst einen Herstellernamen ein, damit das Modell arbeiten kann."
+        }
     }
 }

@@ -1,7 +1,11 @@
 import './module/frosh-ai-settings';
 import './extension/component/frosh-ai-product-generate-modal';
+import './extension/component/frosh-ai-category-generate-modal';
+import './extension/component/frosh-ai-manufacturer-generate-modal';
 import './extension/sw-product-basic-form';
 import './extension/sw-product-seo-form';
+import './extension/sw-category-basic-form';
+import './extension/sw-manufacturer-detail';
 
 import productDeDE from './extension/snippet/de-DE.json';
 import productEnGB from './extension/snippet/en-GB.json';

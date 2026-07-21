@@ -1,0 +1,35 @@
+{#
+  Assumption: 'sw_category_basic_form_description_field' is the twig block that wraps
+  the description editor in Shopware's sw-category-basic-form template. If the upstream
+  block name differs (version-dependent), adjust to the block rendering the description
+  field so the button sits directly above it.
+#}
+{% block sw_category_basic_form_description_field %}
+<div
+    v-if="froshAiAnyAvailable"
+    class="frosh-ai-category-generate-trigger"
+>
+    <mt-button
+        class="frosh-ai-category-generate-trigger__button"
+        variant="secondary"
+        size="small"
+        :disabled="!canOpenFroshAiGenerate"
+        @click="onOpenFroshAiGenerate"
+    >
+        {{ $tc('frosh-ai-category.trigger.generate') }}
+    </mt-button>
+</div>
+
+{% parent %}
+
+{#
+  Mount modal only while open. Parent v-if destroys the whole component after close,
+  which is safer with sw-modal (it appends itself to document.body).
+#}
+<frosh-ai-category-generate-modal
+    v-if="froshAiShowGenerateModal && category"
+    :category="category"
+    :allow-edit="allowEdit"
+    @close="onCloseFroshAiGenerate"
+/>
+{% endblock %}

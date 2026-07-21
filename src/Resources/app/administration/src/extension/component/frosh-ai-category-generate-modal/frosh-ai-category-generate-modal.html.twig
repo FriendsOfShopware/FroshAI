@@ -1,0 +1,112 @@
+{% block frosh_ai_category_generate_modal %}
+<sw-modal
+    class="frosh-ai-category-generate-modal"
+    :title="$tc('frosh-ai-category.modal.title')"
+    :is-loading="isLoadingStatus"
+    @modal-close="onClose"
+>
+    <div
+        v-if="!isLoadingStatus && !descriptionEnabled"
+        class="frosh-ai-category-generate-modal__empty"
+    >
+        {{ $tc('frosh-ai-category.modal.noneAvailable') }}
+    </div>
+
+    <div
+        v-if="!isLoadingStatus && descriptionEnabled"
+        class="frosh-ai-category-generate-modal__body"
+    >
+        <p class="frosh-ai-category-generate-modal__intro">
+            {{ $tc('frosh-ai-category.modal.intro') }}
+        </p>
+        <p class="frosh-ai-category-generate-modal__language">
+            {{ languageHint }}
+        </p>
+
+        <mt-switch
+            class="frosh-ai-category-generate-modal__fill-empty"
+            v-model="fillEmptyOnly"
+            :label="$tc('frosh-ai-category.modal.fillEmptyOnly')"
+            :help-text="$tc('frosh-ai-category.modal.fillEmptyOnlyHelp')"
+            :disabled="isGenerating"
+        />
+
+        <p
+            v-if="willSkipDescription"
+            class="frosh-ai-category-generate-modal__warning"
+        >
+            {{ $tc('frosh-ai-category.modal.allSkipped') }}
+        </p>
+        <p
+            v-else-if="showOverwriteHint"
+            class="frosh-ai-category-generate-modal__hint"
+        >
+            {{ $tc('frosh-ai-category.modal.overwriteHint') }}
+        </p>
+
+        <mt-select
+            class="frosh-ai-category-generate-modal__tone"
+            v-model="tone"
+            :options="toneOptions"
+            :label="$tc('frosh-ai-category.modal.tone')"
+            :disabled="isGenerating"
+            hide-clearable-button
+        />
+
+        <mt-number-field
+            class="frosh-ai-category-generate-modal__max-words"
+            v-model="maxWords"
+            number-type="int"
+            :min="20"
+            :max="2000"
+            :label="$tc('frosh-ai-category.modal.maxWords')"
+            :help-text="$tc('frosh-ai-category.modal.maxWordsHelp')"
+            :disabled="isGenerating"
+        />
+
+        <mt-textarea
+            class="frosh-ai-category-generate-modal__extra"
+            v-model="extraInstructions"
+            :label="$tc('frosh-ai-category.modal.extraInstructions')"
+            :placeholder="$tc('frosh-ai-category.modal.extraPlaceholder')"
+            :help-text="$tc('frosh-ai-category.modal.extraHelp')"
+            :disabled="isGenerating"
+            :rows="3"
+        />
+
+        <p
+            v-if="!hasSeedData"
+            class="frosh-ai-category-generate-modal__warning"
+        >
+            {{ $tc('frosh-ai-category.modal.needSeed') }}
+        </p>
+
+        <p
+            v-if="fieldError"
+            class="frosh-ai-category-generate-modal__error"
+        >
+            {{ fieldError }}
+        </p>
+    </div>
+
+    <template #modal-footer>
+        <mt-button
+            variant="secondary"
+            size="default"
+            :disabled="isGenerating"
+            @click="onClose"
+        >
+            {{ $tc('global.default.cancel') }}
+        </mt-button>
+        <mt-button
+            variant="primary"
+            size="default"
+            :is-loading="isGenerating"
+            :disabled="!canSubmit"
+            @click="onGenerate"
+        >
+            {{ generateButtonLabel }}
+        </mt-button>
+    </template>
+</sw-modal>
+{% endblock %}
