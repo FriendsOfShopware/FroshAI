@@ -208,6 +208,39 @@
     </card>
 
     <card>
+        <title>Mistral</title>
+        <title lang="de-DE">Mistral</title>
+
+        <input-field type="password">
+            <name>mistralApiKey</name>
+            <label>API key</label>
+            <label lang="de-DE">API-Schlüssel</label>
+            <helpText>Mistral Console API key (https://console.mistral.ai/api-keys). EU-hosted.</helpText>
+            <helpText lang="de-DE">Mistral-Console-API-Schlüssel (https://console.mistral.ai/api-keys). EU-gehostet.</helpText>
+        </input-field>
+
+        <input-field type="text">
+            <name>mistralBaseUrl</name>
+            <label>Base URL</label>
+            <label lang="de-DE">Base-URL</label>
+            <helpText>Defaults to https://api.mistral.ai/v1</helpText>
+            <helpText lang="de-DE">Standard: https://api.mistral.ai/v1</helpText>
+            <defaultValue>https://api.mistral.ai/v1</defaultValue>
+            <placeholder>https://api.mistral.ai/v1</placeholder>
+        </input-field>
+
+        <input-field type="text">
+            <name>mistralDefaultModel</name>
+            <label>Default text model</label>
+            <label lang="de-DE">Standard-Textmodell</label>
+            <helpText>Used when a request targets Mistral without a model. Prefer shop Default models → text when set.</helpText>
+            <helpText lang="de-DE">Wenn ein Request Mistral ohne Modell nutzt. Bevorzugt Shop-Standard-Modelle → Text.</helpText>
+            <defaultValue>mistral-large-latest</defaultValue>
+            <placeholder>mistral-large-latest</placeholder>
+        </input-field>
+    </card>
+
+    <card>
         <title>OpenAI</title>
         <title lang="de-DE">OpenAI</title>
 

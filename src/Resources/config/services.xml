@@ -55,6 +55,13 @@
             <tag name="frosh_ai.provider"/>
         </service>
 
+        <!-- Mistral (API key: OpenAI-compatible Chat Completions — chat, vision, tools; no image generation) -->
+        <service id="Frosh\AI\Provider\Mistral\MistralProvider">
+            <argument key="$httpClient" type="service" id="http_client"/>
+            <argument key="$systemConfigService" type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <tag name="frosh_ai.provider"/>
+        </service>
+
         <service id="Frosh\AI\Media\GeneratedImageMediaPersister">
             <argument type="service" id="Shopware\Core\Content\Media\MediaService"/>
         </service>

@@ -10,6 +10,7 @@ import './component/frosh-ai-provider-openai';
 import './component/frosh-ai-provider-openai-compatible';
 import './component/frosh-ai-provider-gemini';
 import './component/frosh-ai-provider-anthropic';
+import './component/frosh-ai-provider-mistral';
 
 import deDE from './snippet/de-DE.json';
 import enGB from './snippet/en-GB.json';

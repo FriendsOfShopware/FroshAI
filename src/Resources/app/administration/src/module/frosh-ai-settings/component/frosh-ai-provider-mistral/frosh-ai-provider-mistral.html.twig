@@ -1,0 +1,72 @@
+{% block frosh_ai_provider_mistral %}
+<div class="frosh-ai-provider-mistral">
+    <mt-card
+        position-identifier="frosh-ai-provider-mistral-config"
+        :title="$tc('frosh-ai-settings.mistral.cardTitle')"
+        :subtitle="$tc('frosh-ai-settings.mistral.cardSubtitle')"
+    >
+        <p class="frosh-ai-provider-mistral__hint frosh-ai-provider-mistral__field">
+            {{ $tc('frosh-ai-settings.mistral.help') }}
+        </p>
+
+        <mt-password-field
+            class="frosh-ai-provider-mistral__field"
+            v-model="mistralApiKey"
+            autocomplete="new-password"
+            :label="$tc('frosh-ai-settings.mistral.apiKey')"
+            :placeholder="mistralApiKeySet
+                ? $tc('frosh-ai-settings.mistral.apiKeySet')
+                : $tc('frosh-ai-settings.mistral.apiKeyPlaceholder')"
+            :disabled="!canEdit"
+        />
+
+        <mt-text-field
+            class="frosh-ai-provider-mistral__field"
+            v-model="mistralBaseUrl"
+            :label="$tc('frosh-ai-settings.mistral.baseUrl')"
+            :help-text="$tc('frosh-ai-settings.mistral.baseUrlHelp')"
+            :disabled="!canEdit"
+        />
+
+        <sw-single-select
+            class="frosh-ai-provider-mistral__field"
+            v-model:value="mistralDefaultModel"
+            :options="textModelOptions"
+            :label="$tc('frosh-ai-settings.mistral.defaultModel')"
+            :helpText="$tc('frosh-ai-settings.mistral.defaultModelHelp')"
+            :is-loading="isRefreshingModels"
+            :disabled="!canEdit"
+            show-clearable-button
+        />
+
+        <div class="frosh-ai-provider-mistral__actions">
+            <mt-button
+                variant="secondary"
+                size="default"
+                :is-loading="isRefreshingModels"
+                @click="loadModels"
+            >
+                {{ $tc('frosh-ai-settings.mistral.refreshModels') }}
+            </mt-button>
+            <mt-button
+                variant="secondary"
+                size="default"
+                :is-loading="isTesting"
+                :disabled="!canEdit && !mistralApiKeySet"
+                @click="onTest"
+            >
+                {{ $tc('frosh-ai-settings.actions.testConnection') }}
+            </mt-button>
+            <mt-button
+                variant="primary"
+                size="default"
+                :is-loading="isSaving"
+                :disabled="!canEdit"
+                @click="onSave"
+            >
+                {{ $tc('frosh-ai-settings.actions.save') }}
+            </mt-button>
+        </div>
+    </mt-card>
+</div>
+{% endblock %}
