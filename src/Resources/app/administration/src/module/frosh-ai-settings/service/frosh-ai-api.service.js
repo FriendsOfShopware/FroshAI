@@ -172,6 +172,44 @@ export default class FroshAiApiService extends ApiService {
             .then((response) => ApiService.handleResponse(response));
     }
 
+    categoryDescriptionStatus() {
+        return this.httpClient
+            .get('/_action/frosh-ai/category/description-status', { headers: this.getBasicHeaders() })
+            .then((response) => ApiService.handleResponse(response));
+    }
+
+    /**
+     * @param {Record<string, unknown>} payload
+     */
+    generateCategoryDescription(payload) {
+        return this.httpClient
+            .post(
+                '/_action/frosh-ai/category/generate-description',
+                payload,
+                { headers: this.getBasicHeaders() },
+            )
+            .then((response) => ApiService.handleResponse(response));
+    }
+
+    manufacturerDescriptionStatus() {
+        return this.httpClient
+            .get('/_action/frosh-ai/manufacturer/description-status', { headers: this.getBasicHeaders() })
+            .then((response) => ApiService.handleResponse(response));
+    }
+
+    /**
+     * @param {Record<string, unknown>} payload
+     */
+    generateManufacturerDescription(payload) {
+        return this.httpClient
+            .post(
+                '/_action/frosh-ai/manufacturer/generate-description',
+                payload,
+                { headers: this.getBasicHeaders() },
+            )
+            .then((response) => ApiService.handleResponse(response));
+    }
+
     getProductDescriptionTones() {
         return this.httpClient
             .get('/_action/frosh-ai/product/tones', { headers: this.getBasicHeaders() })

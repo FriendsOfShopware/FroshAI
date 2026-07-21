@@ -56,5 +56,65 @@
                 "playful": "Playful"
             }
         }
+    },
+    "frosh-ai-category": {
+        "trigger": {
+            "generate": "Generate description with AI"
+        },
+        "modal": {
+            "title": "Generate description with AI",
+            "intro": "Generate a category description. Your last settings are remembered for this screen.",
+            "languageHintNamed": "Content language: {name} ({locale}).",
+            "languageHintLocale": "Content language: {locale}.",
+            "languageHintFallback": "Uses the current admin content language (admin language switcher).",
+            "fillEmptyOnly": "Only fill empty description",
+            "fillEmptyOnlyHelp": "Skip if the description already has text. Turn off to overwrite (you will be asked to confirm).",
+            "overwriteHint": "The existing description will be overwritten.",
+            "overwriteConfirm": "Overwrite the existing description?\n\nThis cannot be undone without reloading the category (save still required to persist).",
+            "allSkipped": "The description already has content. Turn off “Only fill empty description” to overwrite.",
+            "tone": "Tone",
+            "maxWords": "Maximum words",
+            "maxWordsHelp": "Upper bound for the generated description length.",
+            "extraInstructions": "Extra instructions (optional)",
+            "extraPlaceholder": "e.g. mention the target audience, keep under 120 words, avoid superlatives…",
+            "extraHelp": "Passed to the model in addition to category data and the selected tone.",
+            "generate": "Generate",
+            "generating": "Generating…",
+            "success": "Description generated with {model} ({language}). Save the category to keep the changes.",
+            "error": "Could not generate the category description.",
+            "loadError": "Could not load the Frosh AI category feature.",
+            "noneAvailable": "The category description AI feature is not enabled. Enable it under Settings → Frosh AI.",
+            "needSeed": "Enter a category name first so the model has something to work with."
+        }
+    },
+    "frosh-ai-manufacturer": {
+        "trigger": {
+            "generate": "Generate description with AI"
+        },
+        "modal": {
+            "title": "Generate description with AI",
+            "intro": "Generate a manufacturer description. Your last settings are remembered for this screen.",
+            "languageHintNamed": "Content language: {name} ({locale}).",
+            "languageHintLocale": "Content language: {locale}.",
+            "languageHintFallback": "Uses the current admin content language (admin language switcher).",
+            "fillEmptyOnly": "Only fill empty description",
+            "fillEmptyOnlyHelp": "Skip if the description already has text. Turn off to overwrite (you will be asked to confirm).",
+            "overwriteHint": "The existing description will be overwritten.",
+            "overwriteConfirm": "Overwrite the existing description?\n\nThis cannot be undone without reloading the manufacturer (save still required to persist).",
+            "allSkipped": "The description already has content. Turn off “Only fill empty description” to overwrite.",
+            "tone": "Tone",
+            "maxWords": "Maximum words",
+            "maxWordsHelp": "Upper bound for the generated description length.",
+            "extraInstructions": "Extra instructions (optional)",
+            "extraPlaceholder": "e.g. mention brand heritage, keep under 120 words, avoid superlatives…",
+            "extraHelp": "Passed to the model in addition to manufacturer data and the selected tone.",
+            "generate": "Generate",
+            "generating": "Generating…",
+            "success": "Description generated with {model} ({language}). Save the manufacturer to keep the changes.",
+            "error": "Could not generate the manufacturer description.",
+            "loadError": "Could not load the Frosh AI manufacturer feature.",
+            "noneAvailable": "The manufacturer description AI feature is not enabled. Enable it under Settings → Frosh AI.",
+            "needSeed": "Enter a manufacturer name first so the model has something to work with."
+        }
     }
 }
