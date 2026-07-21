@@ -199,6 +199,24 @@
         <service id="Frosh\AI\Entity\UsageLog\UsageLogDefinition">
             <tag name="shopware.entity.definition"/>
         </service>
+
+        <!-- Bulk generation -->
+        <service id="Frosh\AI\Entity\BulkJob\BulkJobDefinition">
+            <tag name="shopware.entity.definition"/>
+        </service>
+        <service id="Frosh\AI\Message\BulkGenerateHandler">
+            <argument type="service" id="frosh_ai_bulk_job.repository"/>
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="Frosh\AI\Feature\ProductDescription\ProductDescriptionGenerator"/>
+            <argument type="service" id="logger"/>
+        </service>
+        <service id="Frosh\AI\Controller\Api\BulkGenerateController" public="true">
+            <argument type="service" id="frosh_ai_bulk_job.repository"/>
+            <argument type="service" id="messenger.default_bus"/>
+            <argument type="service" id="Frosh\AI\Feature\FeatureFlags"/>
+            <argument type="service" id="Frosh\AI\Client\AiClient"/>
+            <tag name="controller.service_arguments"/>
+        </service>
         <service id="Frosh\AI\Usage\UsageTracker">
             <argument type="service" id="frosh_ai_usage_log.repository"/>
             <argument type="service" id="logger"/>
