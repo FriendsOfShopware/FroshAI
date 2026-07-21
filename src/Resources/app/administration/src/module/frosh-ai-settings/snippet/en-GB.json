@@ -249,6 +249,23 @@
             "testSuccess": "Connection OK ({model}).",
             "testError": "Gemini connection test failed."
         },
+        "anthropic": {
+            "cardTitle": "Anthropic Claude",
+            "cardSubtitle": "Anthropic API key — Messages API for chat, vision, tools and structured output (no image generation).",
+            "help": "Create a key at console.anthropic.com/settings/keys. Use a Claude model (e.g. claude-sonnet-4-5) for chat. Claude does not generate images — use OpenAI or Gemini for image features. Set shop defaults under Default models if you want Anthropic as the primary provider.",
+            "apiKey": "API key",
+            "apiKeyPlaceholder": "sk-ant-…",
+            "apiKeySet": "••••••••  (leave empty to keep current key)",
+            "baseUrl": "Base URL",
+            "baseUrlHelp": "Default: https://api.anthropic.com",
+            "defaultModel": "Default text model",
+            "defaultModelHelp": "Provider fallback for chat when no model is specified.",
+            "refreshModels": "Refresh catalog models",
+            "saveSuccess": "Anthropic settings saved.",
+            "saveError": "Could not save Anthropic settings.",
+            "testSuccess": "Connection OK ({model}).",
+            "testError": "Anthropic connection test failed."
+        },
         "chatgpt": {
             "cardTitle": "ChatGPT subscription",
             "cardSubtitle": "Sign in with ChatGPT using OpenAI device code (Codex) — uses your Plus / Pro / Business plan quota.",

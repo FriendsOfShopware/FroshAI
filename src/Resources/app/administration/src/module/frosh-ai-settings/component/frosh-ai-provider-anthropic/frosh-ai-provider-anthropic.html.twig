@@ -1,0 +1,72 @@
+{% block frosh_ai_provider_anthropic %}
+<div class="frosh-ai-provider-anthropic">
+    <mt-card
+        position-identifier="frosh-ai-provider-anthropic-config"
+        :title="$tc('frosh-ai-settings.anthropic.cardTitle')"
+        :subtitle="$tc('frosh-ai-settings.anthropic.cardSubtitle')"
+    >
+        <p class="frosh-ai-provider-anthropic__hint frosh-ai-provider-anthropic__field">
+            {{ $tc('frosh-ai-settings.anthropic.help') }}
+        </p>
+
+        <mt-password-field
+            class="frosh-ai-provider-anthropic__field"
+            v-model="anthropicApiKey"
+            autocomplete="new-password"
+            :label="$tc('frosh-ai-settings.anthropic.apiKey')"
+            :placeholder="anthropicApiKeySet
+                ? $tc('frosh-ai-settings.anthropic.apiKeySet')
+                : $tc('frosh-ai-settings.anthropic.apiKeyPlaceholder')"
+            :disabled="!canEdit"
+        />
+
+        <mt-text-field
+            class="frosh-ai-provider-anthropic__field"
+            v-model="anthropicBaseUrl"
+            :label="$tc('frosh-ai-settings.anthropic.baseUrl')"
+            :help-text="$tc('frosh-ai-settings.anthropic.baseUrlHelp')"
+            :disabled="!canEdit"
+        />
+
+        <sw-single-select
+            class="frosh-ai-provider-anthropic__field"
+            v-model:value="anthropicDefaultModel"
+            :options="textModelOptions"
+            :label="$tc('frosh-ai-settings.anthropic.defaultModel')"
+            :helpText="$tc('frosh-ai-settings.anthropic.defaultModelHelp')"
+            :is-loading="isRefreshingModels"
+            :disabled="!canEdit"
+            show-clearable-button
+        />
+
+        <div class="frosh-ai-provider-anthropic__actions">
+            <mt-button
+                variant="secondary"
+                size="default"
+                :is-loading="isRefreshingModels"
+                @click="loadModels"
+            >
+                {{ $tc('frosh-ai-settings.anthropic.refreshModels') }}
+            </mt-button>
+            <mt-button
+                variant="secondary"
+                size="default"
+                :is-loading="isTesting"
+                :disabled="!canEdit && !anthropicApiKeySet"
+                @click="onTest"
+            >
+                {{ $tc('frosh-ai-settings.actions.testConnection') }}
+            </mt-button>
+            <mt-button
+                variant="primary"
+                size="default"
+                :is-loading="isSaving"
+                :disabled="!canEdit"
+                @click="onSave"
+            >
+                {{ $tc('frosh-ai-settings.actions.save') }}
+            </mt-button>
+        </div>
+    </mt-card>
+</div>
+{% endblock %}

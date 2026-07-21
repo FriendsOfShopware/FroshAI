@@ -1,0 +1,19 @@
+.frosh-ai-provider-anthropic {
+    &__field {
+        margin-bottom: 12px;
+    }
+
+    &__hint {
+        margin: 0 0 12px;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--color-text-secondary-default, #758CA3);
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+    }
+}

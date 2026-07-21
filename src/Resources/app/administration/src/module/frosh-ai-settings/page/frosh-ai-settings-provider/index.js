@@ -64,6 +64,7 @@ Shopware.Component.register('frosh-ai-settings-provider', {
                 'frosh-ai-provider-openai',
                 'frosh-ai-provider-openai-compatible',
                 'frosh-ai-provider-gemini',
+                'frosh-ai-provider-anthropic',
             ].includes(this.componentName);
         },
 
