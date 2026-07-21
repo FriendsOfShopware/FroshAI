@@ -43,6 +43,15 @@
         </input-field>
 
         <input-field type="bool">
+            <name>featureCategoryDescription</name>
+            <label>Category description generation</label>
+            <label lang="de-DE">Kategoriebeschreibung generieren</label>
+            <helpText>Category form: Generate with AI. Requires master switch on.</helpText>
+            <helpText lang="de-DE">Kategorieformular: Mit KI generieren. Ben\u00f6tigt aktivierten Hauptschalter.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
             <name>featureImageGeneration</name>
             <label>Image generation</label>
             <label lang="de-DE">Bildgenerierung</label>
