@@ -13,6 +13,7 @@ enum FeatureId: string
     case ProductSeo = 'product_seo';
     case CategoryDescription = 'category_description';
     case ManufacturerDescription = 'manufacturer_description';
+    case ReviewSummary = 'review_summary';
     case ImageGeneration = 'image_generation';
     case ImageEdit = 'image_edit';
 
@@ -24,6 +25,7 @@ enum FeatureId: string
             self::ProductSeo => 'FroshAI.config.featureProductSeo',
             self::CategoryDescription => 'FroshAI.config.featureCategoryDescription',
             self::ManufacturerDescription => 'FroshAI.config.featureManufacturerDescription',
+            self::ReviewSummary => 'FroshAI.config.featureReviewSummary',
             self::ImageGeneration => 'FroshAI.config.featureImageGeneration',
             self::ImageEdit => 'FroshAI.config.featureImageEdit',
         };
@@ -37,6 +39,7 @@ enum FeatureId: string
             self::ProductSeo => 'Product SEO fields',
             self::CategoryDescription => 'Category description',
             self::ManufacturerDescription => 'Manufacturer description',
+            self::ReviewSummary => 'Review summary',
             self::ImageGeneration => 'Image generation',
             self::ImageEdit => 'Image editing',
         };
