@@ -198,6 +198,47 @@ export default class FroshAiApiService extends ApiService {
     }
 
     /**
+     * Enqueue a bulk description-generation job for the given product ids.
+     *
+     * @param {Array<string>} productIds
+     * @param {{ tone?: string|null, language?: string|null, languageId?: string|null, languageName?: string|null, maxWords?: number|null }} options
+     */
+    productBulkGenerate(productIds, options = {}) {
+        const payload = { productIds };
+
+        [
+            'tone',
+            'language',
+            'languageId',
+            'languageName',
+            'maxWords',
+        ].forEach((key) => {
+            if (options[key] !== undefined && options[key] !== null) {
+                payload[key] = options[key];
+            }
+        });
+
+        return this.httpClient
+            .post(
+                '/_action/frosh-ai/product/bulk-generate',
+                payload,
+                { headers: this.getBasicHeaders() },
+            )
+            .then((response) => ApiService.handleResponse(response));
+    }
+
+    /**
+     * Poll the status of a bulk job.
+     *
+     * @param {string} jobId
+     */
+    bulkJobStatus(jobId) {
+        return this.httpClient
+            .get(`/_action/frosh-ai/bulk-job/${jobId}`, { headers: this.getBasicHeaders() })
+            .then((response) => ApiService.handleResponse(response));
+    }
+
+    /**
      * @param {Record<string, unknown>} payload
      */
     generateManufacturerDescription(payload) {

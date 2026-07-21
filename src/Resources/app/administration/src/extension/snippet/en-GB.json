@@ -55,6 +55,33 @@
                 "technical": "Technical",
                 "playful": "Playful"
             }
+        },
+        "bulk": {
+            "trigger": "AI bulk generate",
+            "title": "AI bulk generate descriptions",
+            "intro": "Generate descriptions with AI for the selected products. The job runs in the background; you can close this window once it has started.",
+            "selectedCount": "{count} product selected | {count} products selected",
+            "languageHintNamed": "Content language: {name} ({locale}).",
+            "languageHintLocale": "Content language: {locale}.",
+            "languageHintFallback": "Uses the current product content language (admin language switcher).",
+            "tone": "Tone",
+            "maxWords": "Maximum words",
+            "maxWordsHelp": "Upper bound for each generated description.",
+            "start": "Start generation",
+            "close": "Close",
+            "statusLabel": "Status",
+            "status": {
+                "queued": "Queued",
+                "processing": "Processing",
+                "running": "Processing",
+                "completed": "Completed",
+                "failed": "Failed"
+            },
+            "progressCounts": "{processed} of {total} processed · {succeeded} succeeded · {failed} failed",
+            "summary": "Finished: {succeeded} succeeded, {failed} failed.",
+            "errorsTitle": "Errors (first entries):",
+            "moreErrors": "Further errors are stored on the bulk job.",
+            "error": "Could not start the bulk generation."
         }
     },
     "frosh-ai-category": {
