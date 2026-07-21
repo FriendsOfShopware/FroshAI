@@ -11,6 +11,7 @@ enum FeatureId: string
     case ProductDescription = 'product_description';
     case ProductTitle = 'product_title';
     case ProductSeo = 'product_seo';
+    case CategoryDescription = 'category_description';
     case ImageGeneration = 'image_generation';
     case ImageEdit = 'image_edit';
 
@@ -20,6 +21,7 @@ enum FeatureId: string
             self::ProductDescription => 'FroshAI.config.featureProductDescription',
             self::ProductTitle => 'FroshAI.config.featureProductTitle',
             self::ProductSeo => 'FroshAI.config.featureProductSeo',
+            self::CategoryDescription => 'FroshAI.config.featureCategoryDescription',
             self::ImageGeneration => 'FroshAI.config.featureImageGeneration',
             self::ImageEdit => 'FroshAI.config.featureImageEdit',
         };
@@ -31,6 +33,7 @@ enum FeatureId: string
             self::ProductDescription => 'Product description',
             self::ProductTitle => 'Product title',
             self::ProductSeo => 'Product SEO fields',
+            self::CategoryDescription => 'Category description',
             self::ImageGeneration => 'Image generation',
             self::ImageEdit => 'Image editing',
         };
