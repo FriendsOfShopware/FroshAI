@@ -169,6 +169,20 @@
             <tag name="controller.service_arguments"/>
         </service>
 
+        <!-- Manufacturer features -->
+        <service id="Frosh\AI\Feature\ManufacturerDescription\ManufacturerDescriptionGenerator">
+            <argument type="service" id="Frosh\AI\Client\AiClient"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="language.repository"/>
+            <argument type="service" id="Frosh\AI\Feature\ProductDescription\ProductDescriptionToneStore"/>
+            <argument type="service" id="Frosh\AI\Feature\FeatureFlags"/>
+        </service>
+        <service id="Frosh\AI\Controller\Api\ManufacturerDescriptionController" public="true">
+            <argument type="service" id="Frosh\AI\Feature\ManufacturerDescription\ManufacturerDescriptionGenerator"/>
+            <argument type="service" id="Frosh\AI\Feature\ProductDescription\ProductDescriptionToneStore"/>
+            <tag name="controller.service_arguments"/>
+        </service>
+
         <!-- Usage tracking -->
         <service id="Frosh\AI\Entity\UsageLog\UsageLogDefinition">
             <tag name="shopware.entity.definition"/>

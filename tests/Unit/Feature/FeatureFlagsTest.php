@@ -18,6 +18,7 @@ final class FeatureFlagsTest extends TestCase
         static::assertFalse($flags->isEnabled(FeatureId::ProductTitle));
         static::assertFalse($flags->isEnabled(FeatureId::ProductSeo));
         static::assertFalse($flags->isEnabled(FeatureId::CategoryDescription));
+        static::assertFalse($flags->isEnabled(FeatureId::ManufacturerDescription));
         static::assertFalse($flags->isEnabled(FeatureId::ImageGeneration));
         static::assertFalse($flags->isEnabled(FeatureId::ImageEdit));
         static::assertTrue($flags->isFeatureFlagOn(FeatureId::ProductDescription));
@@ -45,6 +46,7 @@ final class FeatureFlagsTest extends TestCase
         static::assertTrue($flags->isEnabled(FeatureId::ProductTitle));
         static::assertTrue($flags->isEnabled(FeatureId::ProductSeo));
         static::assertTrue($flags->isEnabled(FeatureId::CategoryDescription));
+        static::assertTrue($flags->isEnabled(FeatureId::ManufacturerDescription));
         static::assertTrue($flags->isEnabled(FeatureId::ImageGeneration));
         static::assertTrue($flags->isEnabled(FeatureId::ImageEdit));
     }
@@ -55,7 +57,7 @@ final class FeatureFlagsTest extends TestCase
         $public = $flags->toPublicArray();
 
         static::assertTrue($public['master']);
-        static::assertCount(6, $public['features']);
+        static::assertCount(7, $public['features']);
         $byId = [];
         foreach ($public['features'] as $row) {
             $byId[$row['id']] = $row;
@@ -66,6 +68,7 @@ final class FeatureFlagsTest extends TestCase
         static::assertArrayHasKey('product_title', $byId);
         static::assertArrayHasKey('product_seo', $byId);
         static::assertArrayHasKey('category_description', $byId);
+        static::assertArrayHasKey('manufacturer_description', $byId);
         static::assertArrayHasKey('image_edit', $byId);
     }
 
