@@ -4,7 +4,7 @@ import './extension/component/frosh-ai-category-generate-modal';
 import './extension/component/frosh-ai-manufacturer-generate-modal';
 import './extension/sw-product-basic-form';
 import './extension/sw-product-seo-form';
-import './extension/sw-category-basic-form';
+import './extension/sw-category-detail-menu';
 import './extension/sw-manufacturer-detail';
 
 import productDeDE from './extension/snippet/de-DE.json';

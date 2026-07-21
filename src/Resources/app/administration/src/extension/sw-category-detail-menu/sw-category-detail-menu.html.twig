@@ -1,10 +1,9 @@
 {#
-  Assumption: 'sw_category_basic_form_description_field' is the twig block that wraps
-  the description editor in Shopware's sw-category-basic-form template. If the upstream
-  block name differs (version-dependent), adjust to the block rendering the description
-  field so the button sits directly above it.
+  Overrides the description editor block of Shopware's `sw-category-detail-menu`
+  component (where the category description field lives in Shopware 6.7) to add
+  a "Generate description with AI" trigger directly above it.
 #}
-{% block sw_category_basic_form_description_field %}
+{% block sw_category_detail_menu_description %}
 <div
     v-if="froshAiAnyAvailable"
     class="frosh-ai-category-generate-trigger"
@@ -29,7 +28,6 @@
 <frosh-ai-category-generate-modal
     v-if="froshAiShowGenerateModal && category"
     :category="category"
-    :allow-edit="allowEdit"
     @close="onCloseFroshAiGenerate"
 />
 {% endblock %}

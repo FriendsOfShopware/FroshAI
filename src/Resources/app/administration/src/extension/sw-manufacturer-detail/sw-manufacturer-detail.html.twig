@@ -1,11 +1,9 @@
 {#
-  Assumption: 'sw_manufacturer_detail' is the root twig block of Shopware's
-  sw-manufacturer-detail template. The trigger is placed above the parent content
-  (same approach as extension/sw-product-seo-form), near the description field.
-  If a dedicated description-field block exists in this Shopware version, consider
-  overriding that block instead for tighter placement.
+  Overrides the description field block of Shopware's `sw-manufacturer-detail`
+  template so the "Generate description with AI" trigger sits directly above the
+  description editor.
 #}
-{% block sw_manufacturer_detail %}
+{% block sw_manufacturer_detail_base_info_field_description %}
 <div
     v-if="froshAiAnyAvailable"
     class="frosh-ai-manufacturer-generate-trigger"
@@ -30,7 +28,6 @@
 <frosh-ai-manufacturer-generate-modal
     v-if="froshAiShowGenerateModal && manufacturer"
     :manufacturer="manufacturer"
-    :allow-edit="allowEdit"
     @close="onCloseFroshAiGenerate"
 />
 {% endblock %}

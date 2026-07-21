@@ -4,8 +4,9 @@ import './sw-manufacturer-detail.scss';
 /**
  * Adds a "Generate description with AI" entry to the manufacturer detail form.
  *
- * Mirrors extension/sw-product-basic-form: availability is loaded in created(),
- * the trigger button opens the manufacturer generate modal.
+ * NOTE: `sw-manufacturer-detail` exposes `manufacturer` as component data (not a
+ * prop) and has no `allowEdit` prop — editability is governed by the
+ * `product_manufacturer.editor` acl privilege, which this module itself uses.
  */
 Shopware.Component.override('sw-manufacturer-detail', {
     template,
@@ -24,12 +25,8 @@ Shopware.Component.override('sw-manufacturer-detail', {
 
     computed: {
         canOpenFroshAiGenerate() {
-            // Assumption: 'product_manufacturer.editor' is the Shopware acl key used
-            // by the manufacturer module. If the module registers a different key
-            // (version-dependent), adjust here.
             return this.froshAiAnyAvailable
-                && this.acl.can('product_manufacturer.editor')
-                && this.allowEdit !== false;
+                && this.acl.can('product_manufacturer.editor');
         },
     },
 

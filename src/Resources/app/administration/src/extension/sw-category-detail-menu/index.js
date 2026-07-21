@@ -1,13 +1,18 @@
-import template from './sw-category-basic-form.html.twig';
-import './sw-category-basic-form.scss';
+import template from './sw-category-detail-menu.html.twig';
+import './sw-category-detail-menu.scss';
 
 /**
  * Adds a "Generate description with AI" entry to the category form.
  *
  * Mirrors extension/sw-product-basic-form: availability is loaded in created(),
  * the trigger button opens the category generate modal.
+ *
+ * NOTE: In Shopware 6.7 the category description editor lives in the
+ * `sw-category-detail-menu` component (block `sw_category_detail_menu_description`),
+ * not in a `sw-category-basic-form`. That component exposes a `category` prop
+ * (no `allowEdit`); editability is governed by the `category.editor` acl privilege.
  */
-Shopware.Component.override('sw-category-basic-form', {
+Shopware.Component.override('sw-category-detail-menu', {
     template,
 
     inject: [
@@ -24,10 +29,8 @@ Shopware.Component.override('sw-category-basic-form', {
 
     computed: {
         canOpenFroshAiGenerate() {
-            // Assumption: 'category.editor' is the correct Shopware acl key for categories.
             return this.froshAiAnyAvailable
-                && this.acl.can('category.editor')
-                && this.allowEdit !== false;
+                && this.acl.can('category.editor');
         },
     },
 
