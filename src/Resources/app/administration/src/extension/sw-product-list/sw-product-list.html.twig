@@ -1,9 +1,23 @@
 {#
-  Appends an "AI bulk generate" button to the product list smart-bar actions
-  (next to the existing "Add product" button group).
+  Appends an "AI bulk generate" button to the product list smart-bar actions.
+
+  Shopware renders the smart-bar actions through the
+  `<template #smart-bar-actions>` slot opened by the base block
+  `sw_product_list_smart_bar_actions`. Re-opening that same named slot in an
+  override (while also calling `{% parent %}`, which yields the base slot
+  template) produces a DUPLICATE `#smart-bar-actions` definition and crashes
+  Vue's slot render with "Cannot read properties of undefined (reading 'type')".
+
+  The safe extension point is the INNER block `sw_product_list_smart_bar_actions_add`:
+  it already lives inside the base slot template, so we add our button as a
+  sibling of the base "Add product" button via `{% parent %}` without touching
+  the slot wrapper. The modal is mounted here too — sw-modal appends itself to
+  document.body, so its DOM position inside the button group does not affect
+  rendering, and the surrounding `v-if` destroys it cleanly on close.
 #}
-{% block sw_product_list_smart_bar_actions %}
-<template #smart-bar-actions>
+{% block sw_product_list_smart_bar_actions_add %}
+    {% parent %}
+
     <mt-button
         v-if="froshAiBulkAvailable"
         class="sw-product-list__frosh-ai-bulk-button"
@@ -15,16 +29,9 @@
         {{ $tc('frosh-ai-product.bulk.trigger') }}
     </mt-button>
 
-    {% parent %}
-
-    {#
-      Mount modal only while open. Parent v-if destroys the whole component after
-      close, which is safer with sw-modal (it appends itself to document.body).
-    #}
     <frosh-ai-bulk-generate-modal
         v-if="froshAiShowBulkModal"
         :product-ids="froshAiSelectedProductIds"
         @close="onCloseFroshAiBulkGenerate"
     />
-</template>
 {% endblock %}
