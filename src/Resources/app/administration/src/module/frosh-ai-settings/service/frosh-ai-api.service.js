@@ -210,6 +210,25 @@ export default class FroshAiApiService extends ApiService {
             .then((response) => ApiService.handleResponse(response));
     }
 
+    productReviewSummaryStatus() {
+        return this.httpClient
+            .get('/_action/frosh-ai/product/review-summary-status', { headers: this.getBasicHeaders() })
+            .then((response) => ApiService.handleResponse(response));
+    }
+
+    /**
+     * @param {string} productId
+     */
+    productReviewSummary(productId) {
+        return this.httpClient
+            .post(
+                '/_action/frosh-ai/product/review-summary',
+                { productId },
+                { headers: this.getBasicHeaders() },
+            )
+            .then((response) => ApiService.handleResponse(response));
+    }
+
     getProductDescriptionTones() {
         return this.httpClient
             .get('/_action/frosh-ai/product/tones', { headers: this.getBasicHeaders() })

@@ -116,5 +116,22 @@
             "noneAvailable": "The manufacturer description AI feature is not enabled. Enable it under Settings → Frosh AI.",
             "needSeed": "Enter a manufacturer name first so the model has something to work with."
         }
+    },
+    "frosh-ai-review": {
+        "trigger": {
+            "summarize": "Summarize reviews with AI"
+        },
+        "modal": {
+            "title": "Review summary",
+            "loading": "Summarizing reviews…",
+            "pros": "Pros",
+            "cons": "Cons",
+            "themes": "Themes",
+            "reviewCount": "Reviews analyzed",
+            "averageRating": "Average rating",
+            "generatedWith": "Generated with {provider} ({model}).",
+            "error": "Could not summarize the reviews.",
+            "close": "Close"
+        }
     }
 }

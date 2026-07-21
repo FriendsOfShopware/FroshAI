@@ -1,0 +1,33 @@
+{#
+  Overrides the outer block of Shopware's `sw-product-detail-reviews` template so the
+  "Summarize reviews with AI" trigger sits at the very top of the Reviews tab,
+  above the review listing rendered by `{% parent %}`.
+#}
+{% block sw_product_detail_reviews %}
+<div
+    v-if="froshAiSummaryEnabled"
+    class="frosh-ai-review-summary-trigger"
+>
+    <mt-button
+        class="frosh-ai-review-summary-trigger__button"
+        variant="secondary"
+        size="small"
+        :disabled="!canSummarizeFroshAiReviews"
+        @click="onOpenFroshAiReviewSummary"
+    >
+        {{ $tc('frosh-ai-review.trigger.summarize') }}
+    </mt-button>
+</div>
+
+{% parent %}
+
+{#
+  Mount modal only while open. Parent v-if destroys the whole component after close,
+  which is safer with sw-modal (it appends itself to document.body).
+#}
+<frosh-ai-review-summary-modal
+    v-if="froshAiShowSummaryModal && product"
+    :product-id="product.id"
+    @close="onCloseFroshAiReviewSummary"
+/>
+{% endblock %}

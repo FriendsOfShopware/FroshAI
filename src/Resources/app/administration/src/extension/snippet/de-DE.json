@@ -116,5 +116,22 @@
             "noneAvailable": "Das KI-Feature für Herstellerbeschreibungen ist nicht aktiv. Unter Einstellungen → Frosh AI aktivieren.",
             "needSeed": "Geben Sie zuerst einen Herstellernamen ein, damit das Modell arbeiten kann."
         }
+    },
+    "frosh-ai-review": {
+        "trigger": {
+            "summarize": "Bewertungen mit KI zusammenfassen"
+        },
+        "modal": {
+            "title": "Bewertungszusammenfassung",
+            "loading": "Bewertungen werden zusammengefasst…",
+            "pros": "Vorteile",
+            "cons": "Nachteile",
+            "themes": "Themen",
+            "reviewCount": "Analysierte Bewertungen",
+            "averageRating": "Durchschnittliche Bewertung",
+            "generatedWith": "Generiert mit {provider} ({model}).",
+            "error": "Die Bewertungen konnten nicht zusammengefasst werden.",
+            "close": "Schließen"
+        }
     }
 }
