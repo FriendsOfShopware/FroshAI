@@ -41,5 +41,8 @@
             "de-DE": "https://github.com/FriendsOfShopware/FroshAI/issues",
             "en-GB": "https://github.com/FriendsOfShopware/FroshAI/issues"
         }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
     }
 }
