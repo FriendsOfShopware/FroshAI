@@ -55,6 +55,33 @@
                 "technical": "Technisch",
                 "playful": "Verspielt"
             }
+        },
+        "bulk": {
+            "trigger": "KI-Massengenerierung",
+            "title": "Beschreibungen per KI massengenerieren",
+            "intro": "Beschreibungen für die ausgewählten Produkte per KI generieren. Der Auftrag läuft im Hintergrund; Sie können dieses Fenster nach dem Start schließen.",
+            "selectedCount": "{count} Produkt ausgewählt | {count} Produkte ausgewählt",
+            "languageHintNamed": "Inhaltssprache: {name} ({locale}).",
+            "languageHintLocale": "Inhaltssprache: {locale}.",
+            "languageHintFallback": "Nutzt die aktuelle Produkt-Inhaltssprache (Admin-Sprachumschalter).",
+            "tone": "Tonalität",
+            "maxWords": "Maximale Wortzahl",
+            "maxWordsHelp": "Obergrenze für jede generierte Beschreibung.",
+            "start": "Generierung starten",
+            "close": "Schließen",
+            "statusLabel": "Status",
+            "status": {
+                "queued": "Wartend",
+                "processing": "In Bearbeitung",
+                "running": "In Bearbeitung",
+                "completed": "Abgeschlossen",
+                "failed": "Fehlgeschlagen"
+            },
+            "progressCounts": "{processed} von {total} verarbeitet · {succeeded} erfolgreich · {failed} fehlgeschlagen",
+            "summary": "Fertig: {succeeded} erfolgreich, {failed} fehlgeschlagen.",
+            "errorsTitle": "Fehler (erste Einträge):",
+            "moreErrors": "Weitere Fehler sind am Bulk-Job hinterlegt.",
+            "error": "Die Massengenerierung konnte nicht gestartet werden."
         }
     },
     "frosh-ai-category": {

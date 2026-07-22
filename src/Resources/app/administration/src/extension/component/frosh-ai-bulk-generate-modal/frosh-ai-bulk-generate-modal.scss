@@ -1,0 +1,76 @@
+.frosh-ai-bulk-generate-modal {
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    &__intro {
+        margin: 0 0 6px;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--color-text-primary-default, #2b3640);
+    }
+
+    &__count {
+        margin: 0 0 6px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.45;
+        color: var(--color-text-primary-default, #2b3640);
+    }
+
+    &__language {
+        margin: 0 0 16px;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--color-text-secondary-default, #758CA3);
+    }
+
+    &__tone {
+        margin-bottom: 12px;
+    }
+
+    &__max-words {
+        margin-bottom: 12px;
+    }
+
+    &__status,
+    &__counts,
+    &__summary,
+    &__errors-title {
+        margin: 0 0 8px;
+        font-size: 13px;
+        line-height: 1.4;
+        color: var(--color-text-primary-default, #2b3640);
+    }
+
+    &__summary {
+        font-weight: 600;
+    }
+
+    &__progress {
+        margin: 0 0 12px;
+    }
+
+    &__errors {
+        margin: 0 0 8px;
+        padding-left: 18px;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--color-text-secondary-default, #758CA3);
+    }
+
+    &__hint {
+        margin: 0 0 8px;
+        font-size: 12px;
+        color: var(--color-text-secondary-default, #758CA3);
+    }
+
+    &__error {
+        margin: 0 0 8px;
+        font-size: 13px;
+        line-height: 1.4;
+        color: var(--color-text-critical-default, #b02020);
+    }
+}
