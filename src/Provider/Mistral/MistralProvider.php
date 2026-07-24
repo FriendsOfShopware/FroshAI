@@ -20,11 +20,11 @@ final class MistralProvider implements AiProviderInterface
 {
     public const ID = 'mistral';
 
-    private const CONFIG_PREFIX = 'FroshAI.config.';
-
     public const DEFAULT_BASE_URL = 'https://api.mistral.ai/v1';
 
     public const DEFAULT_MODEL = 'mistral-large-latest';
+
+    private const CONFIG_PREFIX = 'FroshAI.config.';
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,

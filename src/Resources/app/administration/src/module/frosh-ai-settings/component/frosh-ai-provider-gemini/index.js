@@ -11,14 +11,9 @@ const DOMAIN = 'FroshAI.config';
 Shopware.Component.register('frosh-ai-provider-gemini', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'systemConfigApiService',
-    ],
+    inject: ['froshAiApiService', 'systemConfigApiService'],
 
-    mixins: [
-        Mixin.getByName('notification'),
-    ],
+    mixins: [Mixin.getByName('notification')],
 
     props: {
         provider: {
@@ -56,7 +51,10 @@ Shopware.Component.register('frosh-ai-provider-gemini', {
         },
 
         imageModelOptions() {
-            return this.buildModelOptions(this.imageModels, this.geminiDefaultImageModel);
+            return this.buildModelOptions(
+                this.imageModels,
+                this.geminiDefaultImageModel
+            );
         },
     },
 
@@ -82,7 +80,10 @@ Shopware.Component.register('frosh-ai-provider-gemini', {
                 label: model.name ? `${model.name} (${model.id})` : model.id,
             }));
 
-            if (current && !options.some((option) => option.value === current)) {
+            if (
+                current &&
+                !options.some((option) => option.value === current)
+            ) {
                 options.unshift({ value: current, label: current });
             }
 
@@ -91,8 +92,9 @@ Shopware.Component.register('frosh-ai-provider-gemini', {
 
         applyStatus(status) {
             this.geminiApiKeySet = !!status.hasApiKey || !!status.configured;
-            this.geminiBaseUrl = status.baseUrl
-                || 'https://generativelanguage.googleapis.com/v1beta';
+            this.geminiBaseUrl =
+                status.baseUrl ||
+                'https://generativelanguage.googleapis.com/v1beta';
             if (status.defaultModel) {
                 this.geminiDefaultModel = status.defaultModel;
             }
@@ -103,20 +105,24 @@ Shopware.Component.register('frosh-ai-provider-gemini', {
 
         async loadConfig() {
             try {
-                const values = await this.systemConfigApiService.getValues(DOMAIN);
+                const values =
+                    await this.systemConfigApiService.getValues(DOMAIN);
                 if (values[`${DOMAIN}.geminiBaseUrl`]) {
                     this.geminiBaseUrl = values[`${DOMAIN}.geminiBaseUrl`];
                 }
                 if (values[`${DOMAIN}.geminiDefaultModel`]) {
-                    this.geminiDefaultModel = values[`${DOMAIN}.geminiDefaultModel`];
+                    this.geminiDefaultModel =
+                        values[`${DOMAIN}.geminiDefaultModel`];
                 }
                 if (values[`${DOMAIN}.geminiDefaultImageModel`]) {
-                    this.geminiDefaultImageModel = values[`${DOMAIN}.geminiDefaultImageModel`];
+                    this.geminiDefaultImageModel =
+                        values[`${DOMAIN}.geminiDefaultImageModel`];
                 }
                 // Password fields are not returned; status.hasApiKey indicates presence.
-                this.geminiApiKeySet = !!values[`${DOMAIN}.geminiApiKey`]
-                    || this.geminiApiKeySet
-                    || !!this.status?.hasApiKey;
+                this.geminiApiKeySet =
+                    !!values[`${DOMAIN}.geminiApiKey`] ||
+                    this.geminiApiKeySet ||
+                    !!this.status?.hasApiKey;
             } catch (error) {
                 // keep defaults
             }
@@ -126,11 +132,20 @@ Shopware.Component.register('frosh-ai-provider-gemini', {
             this.isRefreshingModels = true;
             try {
                 const [textResponse, imageResponse] = await Promise.all([
-                    this.froshAiApiService.models('gemini', 'text_generation', 'catalog'),
-                    this.froshAiApiService.models('gemini', 'image_generation', 'catalog'),
+                    this.froshAiApiService.models(
+                        'gemini',
+                        'text_generation',
+                        'catalog'
+                    ),
+                    this.froshAiApiService.models(
+                        'gemini',
+                        'image_generation',
+                        'catalog'
+                    ),
                 ]);
                 this.models = textResponse.models || textResponse.items || [];
-                this.imageModels = imageResponse.models || imageResponse.items || [];
+                this.imageModels =
+                    imageResponse.models || imageResponse.items || [];
             } catch (error) {
                 this.models = [];
                 this.imageModels = [];
@@ -149,7 +164,8 @@ Shopware.Component.register('frosh-ai-provider-gemini', {
                 const payload = {
                     [`${DOMAIN}.geminiBaseUrl`]: this.geminiBaseUrl,
                     [`${DOMAIN}.geminiDefaultModel`]: this.geminiDefaultModel,
-                    [`${DOMAIN}.geminiDefaultImageModel`]: this.geminiDefaultImageModel,
+                    [`${DOMAIN}.geminiDefaultImageModel`]:
+                        this.geminiDefaultImageModel,
                 };
                 if (this.geminiApiKey) {
                     payload[`${DOMAIN}.geminiApiKey`] = this.geminiApiKey;
@@ -179,21 +195,27 @@ Shopware.Component.register('frosh-ai-provider-gemini', {
             try {
                 const result = await this.froshAiApiService.testConnection(
                     'gemini',
-                    this.geminiDefaultModel || null,
+                    this.geminiDefaultModel || null
                 );
                 if (result.success === false) {
                     throw new Error(result.error || 'Test failed');
                 }
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-ai-settings.gemini.testSuccess', 0, {
-                        model: result.model || this.geminiDefaultModel || '—',
-                    }),
+                    message: this.$tc(
+                        'frosh-ai-settings.gemini.testSuccess',
+                        0,
+                        {
+                            model:
+                                result.model || this.geminiDefaultModel || '—',
+                        }
+                    ),
                 });
             } catch (error) {
                 this.createNotificationError({
-                    message: error?.response?.data?.error
-                        || error?.message
-                        || this.$tc('frosh-ai-settings.gemini.testError'),
+                    message:
+                        error?.response?.data?.error ||
+                        error?.message ||
+                        this.$tc('frosh-ai-settings.gemini.testError'),
                 });
             } finally {
                 this.isTesting = false;

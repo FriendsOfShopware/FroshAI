@@ -11,13 +11,17 @@ export default class FroshAiApiService extends ApiService {
 
     status() {
         return this.httpClient
-            .get('/_action/frosh-ai/status', { headers: this.getBasicHeaders() })
+            .get('/_action/frosh-ai/status', {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
     getFeatureFlags() {
         return this.httpClient
-            .get('/_action/frosh-ai/features', { headers: this.getBasicHeaders() })
+            .get('/_action/frosh-ai/features', {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -26,7 +30,9 @@ export default class FroshAiApiService extends ApiService {
      */
     saveFeatureFlags(payload) {
         return this.httpClient
-            .post('/_action/frosh-ai/features', payload, { headers: this.getBasicHeaders() })
+            .post('/_action/frosh-ai/features', payload, {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -35,7 +41,9 @@ export default class FroshAiApiService extends ApiService {
      */
     getDefaults() {
         return this.httpClient
-            .get('/_action/frosh-ai/defaults', { headers: this.getBasicHeaders() })
+            .get('/_action/frosh-ai/defaults', {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -47,16 +55,19 @@ export default class FroshAiApiService extends ApiService {
             .post(
                 '/_action/frosh-ai/defaults',
                 { defaults },
-                { headers: this.getBasicHeaders() },
+                { headers: this.getBasicHeaders() }
             )
             .then((response) => ApiService.handleResponse(response));
     }
 
     provider(providerId) {
         return this.httpClient
-            .get(`/_action/frosh-ai/providers/${encodeURIComponent(providerId)}`, {
-                headers: this.getBasicHeaders(),
-            })
+            .get(
+                `/_action/frosh-ai/providers/${encodeURIComponent(providerId)}`,
+                {
+                    headers: this.getBasicHeaders(),
+                }
+            )
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -65,7 +76,11 @@ export default class FroshAiApiService extends ApiService {
      * @param {string} capability
      * @param {string} source catalog | auto | chatgpt | api_key | live
      */
-    models(provider = 'openai', capability = 'text_generation', source = 'auto') {
+    models(
+        provider = 'openai',
+        capability = 'text_generation',
+        source = 'auto'
+    ) {
         const params = new URLSearchParams();
         if (provider) {
             params.set('provider', provider);
@@ -86,7 +101,11 @@ export default class FroshAiApiService extends ApiService {
 
     refreshModels() {
         return this.httpClient
-            .post('/_action/frosh-ai/models/refresh', {}, { headers: this.getBasicHeaders() })
+            .post(
+                '/_action/frosh-ai/models/refresh',
+                {},
+                { headers: this.getBasicHeaders() }
+            )
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -95,7 +114,7 @@ export default class FroshAiApiService extends ApiService {
             .post(
                 '/_action/frosh-ai/test',
                 { provider, model },
-                { headers: this.getBasicHeaders() },
+                { headers: this.getBasicHeaders() }
             )
             .then((response) => ApiService.handleResponse(response));
     }
@@ -105,7 +124,9 @@ export default class FroshAiApiService extends ApiService {
      */
     playground(payload) {
         return this.httpClient
-            .post('/_action/frosh-ai/playground', payload, { headers: this.getBasicHeaders() })
+            .post('/_action/frosh-ai/playground', payload, {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -114,7 +135,9 @@ export default class FroshAiApiService extends ApiService {
      */
     playgroundImage(payload) {
         return this.httpClient
-            .post('/_action/frosh-ai/playground/image', payload, { headers: this.getBasicHeaders() })
+            .post('/_action/frosh-ai/playground/image', payload, {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -123,13 +146,17 @@ export default class FroshAiApiService extends ApiService {
      */
     saveImageToMedia(payload) {
         return this.httpClient
-            .post('/_action/frosh-ai/media/save-image', payload, { headers: this.getBasicHeaders() })
+            .post('/_action/frosh-ai/media/save-image', payload, {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
     productDescriptionStatus() {
         return this.httpClient
-            .get('/_action/frosh-ai/product/description-status', { headers: this.getBasicHeaders() })
+            .get('/_action/frosh-ai/product/description-status', {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -138,11 +165,9 @@ export default class FroshAiApiService extends ApiService {
      */
     generateProductDescription(payload) {
         return this.httpClient
-            .post(
-                '/_action/frosh-ai/product/generate-description',
-                payload,
-                { headers: this.getBasicHeaders() },
-            )
+            .post('/_action/frosh-ai/product/generate-description', payload, {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -151,11 +176,9 @@ export default class FroshAiApiService extends ApiService {
      */
     generateProductTitle(payload) {
         return this.httpClient
-            .post(
-                '/_action/frosh-ai/product/generate-title',
-                payload,
-                { headers: this.getBasicHeaders() },
-            )
+            .post('/_action/frosh-ai/product/generate-title', payload, {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -164,17 +187,17 @@ export default class FroshAiApiService extends ApiService {
      */
     generateProductSeo(payload) {
         return this.httpClient
-            .post(
-                '/_action/frosh-ai/product/generate-seo',
-                payload,
-                { headers: this.getBasicHeaders() },
-            )
+            .post('/_action/frosh-ai/product/generate-seo', payload, {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
     categoryDescriptionStatus() {
         return this.httpClient
-            .get('/_action/frosh-ai/category/description-status', { headers: this.getBasicHeaders() })
+            .get('/_action/frosh-ai/category/description-status', {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -183,17 +206,17 @@ export default class FroshAiApiService extends ApiService {
      */
     generateCategoryDescription(payload) {
         return this.httpClient
-            .post(
-                '/_action/frosh-ai/category/generate-description',
-                payload,
-                { headers: this.getBasicHeaders() },
-            )
+            .post('/_action/frosh-ai/category/generate-description', payload, {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
     manufacturerDescriptionStatus() {
         return this.httpClient
-            .get('/_action/frosh-ai/manufacturer/description-status', { headers: this.getBasicHeaders() })
+            .get('/_action/frosh-ai/manufacturer/description-status', {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -206,24 +229,18 @@ export default class FroshAiApiService extends ApiService {
     productBulkGenerate(productIds, options = {}) {
         const payload = { productIds };
 
-        [
-            'tone',
-            'language',
-            'languageId',
-            'languageName',
-            'maxWords',
-        ].forEach((key) => {
-            if (options[key] !== undefined && options[key] !== null) {
-                payload[key] = options[key];
+        ['tone', 'language', 'languageId', 'languageName', 'maxWords'].forEach(
+            (key) => {
+                if (options[key] !== undefined && options[key] !== null) {
+                    payload[key] = options[key];
+                }
             }
-        });
+        );
 
         return this.httpClient
-            .post(
-                '/_action/frosh-ai/product/bulk-generate',
-                payload,
-                { headers: this.getBasicHeaders() },
-            )
+            .post('/_action/frosh-ai/product/bulk-generate', payload, {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -234,7 +251,9 @@ export default class FroshAiApiService extends ApiService {
      */
     bulkJobStatus(jobId) {
         return this.httpClient
-            .get(`/_action/frosh-ai/bulk-job/${jobId}`, { headers: this.getBasicHeaders() })
+            .get(`/_action/frosh-ai/bulk-job/${jobId}`, {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -246,14 +265,16 @@ export default class FroshAiApiService extends ApiService {
             .post(
                 '/_action/frosh-ai/manufacturer/generate-description',
                 payload,
-                { headers: this.getBasicHeaders() },
+                { headers: this.getBasicHeaders() }
             )
             .then((response) => ApiService.handleResponse(response));
     }
 
     productReviewSummaryStatus() {
         return this.httpClient
-            .get('/_action/frosh-ai/product/review-summary-status', { headers: this.getBasicHeaders() })
+            .get('/_action/frosh-ai/product/review-summary-status', {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -265,14 +286,16 @@ export default class FroshAiApiService extends ApiService {
             .post(
                 '/_action/frosh-ai/product/review-summary',
                 { productId },
-                { headers: this.getBasicHeaders() },
+                { headers: this.getBasicHeaders() }
             )
             .then((response) => ApiService.handleResponse(response));
     }
 
     getProductDescriptionTones() {
         return this.httpClient
-            .get('/_action/frosh-ai/product/tones', { headers: this.getBasicHeaders() })
+            .get('/_action/frosh-ai/product/tones', {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -281,13 +304,19 @@ export default class FroshAiApiService extends ApiService {
      */
     saveProductDescriptionTones(payload) {
         return this.httpClient
-            .post('/_action/frosh-ai/product/tones', payload, { headers: this.getBasicHeaders() })
+            .post('/_action/frosh-ai/product/tones', payload, {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
     resetProductDescriptionTones() {
         return this.httpClient
-            .post('/_action/frosh-ai/product/tones/reset', {}, { headers: this.getBasicHeaders() })
+            .post(
+                '/_action/frosh-ai/product/tones/reset',
+                {},
+                { headers: this.getBasicHeaders() }
+            )
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -307,7 +336,9 @@ export default class FroshAiApiService extends ApiService {
 
     usageStats() {
         return this.httpClient
-            .get('/_action/frosh-ai/usage/stats', { headers: this.getBasicHeaders() })
+            .get('/_action/frosh-ai/usage/stats', {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -360,7 +391,11 @@ export default class FroshAiApiService extends ApiService {
 
     startDeviceAuth() {
         return this.httpClient
-            .post('/_action/frosh-ai/device-auth/start', {}, { headers: this.getBasicHeaders() })
+            .post(
+                '/_action/frosh-ai/device-auth/start',
+                {},
+                { headers: this.getBasicHeaders() }
+            )
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -369,26 +404,34 @@ export default class FroshAiApiService extends ApiService {
             .post(
                 '/_action/frosh-ai/device-auth/poll',
                 { deviceAuthId, userCode },
-                { headers: this.getBasicHeaders() },
+                { headers: this.getBasicHeaders() }
             )
             .then((response) => ApiService.handleResponse(response));
     }
 
     disconnectDeviceAuth() {
         return this.httpClient
-            .post('/_action/frosh-ai/device-auth/disconnect', {}, { headers: this.getBasicHeaders() })
+            .post(
+                '/_action/frosh-ai/device-auth/disconnect',
+                {},
+                { headers: this.getBasicHeaders() }
+            )
             .then((response) => ApiService.handleResponse(response));
     }
 
     listCompatibleEndpoints() {
         return this.httpClient
-            .get('/_action/frosh-ai/compatible-endpoints', { headers: this.getBasicHeaders() })
+            .get('/_action/frosh-ai/compatible-endpoints', {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
     createCompatibleEndpoint(payload) {
         return this.httpClient
-            .post('/_action/frosh-ai/compatible-endpoints', payload, { headers: this.getBasicHeaders() })
+            .post('/_action/frosh-ai/compatible-endpoints', payload, {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 
@@ -397,7 +440,7 @@ export default class FroshAiApiService extends ApiService {
             .put(
                 `/_action/frosh-ai/compatible-endpoints/${encodeURIComponent(id)}`,
                 payload,
-                { headers: this.getBasicHeaders() },
+                { headers: this.getBasicHeaders() }
             )
             .then((response) => ApiService.handleResponse(response));
     }
@@ -406,7 +449,7 @@ export default class FroshAiApiService extends ApiService {
         return this.httpClient
             .delete(
                 `/_action/frosh-ai/compatible-endpoints/${encodeURIComponent(id)}`,
-                { headers: this.getBasicHeaders() },
+                { headers: this.getBasicHeaders() }
             )
             .then((response) => ApiService.handleResponse(response));
     }
@@ -415,7 +458,7 @@ export default class FroshAiApiService extends ApiService {
         return this.httpClient
             .get(
                 `/_action/frosh-ai/compatible-endpoints/${encodeURIComponent(id)}/models`,
-                { headers: this.getBasicHeaders() },
+                { headers: this.getBasicHeaders() }
             )
             .then((response) => ApiService.handleResponse(response));
     }
@@ -427,11 +470,9 @@ export default class FroshAiApiService extends ApiService {
      */
     testCompatibleEndpoint(payload) {
         return this.httpClient
-            .post(
-                '/_action/frosh-ai/compatible-endpoints/test',
-                payload,
-                { headers: this.getBasicHeaders() },
-            )
+            .post('/_action/frosh-ai/compatible-endpoints/test', payload, {
+                headers: this.getBasicHeaders(),
+            })
             .then((response) => ApiService.handleResponse(response));
     }
 }

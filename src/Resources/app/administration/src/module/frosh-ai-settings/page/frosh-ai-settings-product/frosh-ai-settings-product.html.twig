@@ -43,13 +43,11 @@
 
     {% block frosh_ai_settings_product_content %}
     <template #content>
-        <frosh-ai-settings-tabs />
-
+        <frosh-ai-settings-tabs/>
         <sw-card-view>
             <template v-if="isLoading">
-                <sw-skeleton />
+                <sw-skeleton/>
             </template>
-
             <div
                 v-else
                 class="frosh-ai-settings-product__content"
@@ -63,7 +61,6 @@
                     <p class="frosh-ai-settings-product__help">
                         {{ $tc('frosh-ai-settings.tones.help') }}
                     </p>
-
                     <sw-single-select
                         class="frosh-ai-settings-product__field"
                         v-model:value="productDefaultTone"
@@ -73,7 +70,6 @@
                         :disabled="!canEdit || !productDefaultToneOptions.length"
                         :showSearch="false"
                     />
-
                     <div
                         v-for="(tone, index) in productTones"
                         :key="'tone-' + index"
@@ -115,7 +111,6 @@
                             {{ $tc('frosh-ai-settings.tones.remove') }}
                         </mt-button>
                     </div>
-
                     <div class="frosh-ai-settings-product__tone-actions">
                         <mt-button
                             variant="secondary"

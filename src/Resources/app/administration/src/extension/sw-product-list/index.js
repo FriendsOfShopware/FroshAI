@@ -13,10 +13,7 @@ import './sw-product-list.scss';
 Shopware.Component.override('sw-product-list', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'acl',
-    ],
+    inject: ['froshAiApiService', 'acl'],
 
     data() {
         return {
@@ -33,9 +30,11 @@ Shopware.Component.override('sw-product-list', {
         },
 
         canBulkGenerateFroshAi() {
-            return this.froshAiBulkAvailable
-                && this.acl.can('product.editor')
-                && this.froshAiSelectedProductIds.length > 0;
+            return (
+                this.froshAiBulkAvailable &&
+                this.acl.can('product.editor') &&
+                this.froshAiSelectedProductIds.length > 0
+            );
         },
     },
 
@@ -51,11 +50,17 @@ Shopware.Component.override('sw-product-list', {
                     this.froshAiApiService.productDescriptionStatus(),
                 ]);
 
-                const featureList = Array.isArray(features?.features) ? features.features : [];
-                const bulkFlag = featureList.find((feature) => feature && feature.id === 'bulk_generation');
-                const bulkEnabled = !!features?.master && !!(bulkFlag && bulkFlag.enabled);
+                const featureList = Array.isArray(features?.features)
+                    ? features.features
+                    : [];
+                const bulkFlag = featureList.find(
+                    (feature) => feature && feature.id === 'bulk_generation'
+                );
+                const bulkEnabled =
+                    !!features?.master && !!(bulkFlag && bulkFlag.enabled);
 
-                this.froshAiBulkAvailable = bulkEnabled && !!productStatus?.enabled;
+                this.froshAiBulkAvailable =
+                    bulkEnabled && !!productStatus?.enabled;
             } catch (error) {
                 this.froshAiBulkAvailable = false;
             }

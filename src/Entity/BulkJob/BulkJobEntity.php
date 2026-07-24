@@ -21,13 +21,19 @@ class BulkJobEntity extends Entity
 
     protected int $failed = 0;
 
-    /** @var list<string>|null */
+    /**
+     * @var list<string>|null
+     */
     protected ?array $entityIds = null;
 
-    /** @var list<array{entityId: string, message: string}>|null */
+    /**
+     * @var list<array{entityId: string, message: string}>|null
+     */
     protected ?array $errors = null;
 
-    /** @var array<string, mixed>|null */
+    /**
+     * @var array<string, mixed>|null
+     */
     protected ?array $context = null;
 
     public function getType(): string

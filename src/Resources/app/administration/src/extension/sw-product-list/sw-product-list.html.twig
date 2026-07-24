@@ -1,5 +1,4 @@
-{#
-  Appends an "AI bulk generate" button to the product list smart-bar actions.
+{# Appends an "AI bulk generate" button to the product list smart-bar actions.
 
   Shopware renders the smart-bar actions through the
   `<template #smart-bar-actions>` slot opened by the base block
@@ -13,25 +12,24 @@
   sibling of the base "Add product" button via `{% parent %}` without touching
   the slot wrapper. The modal is mounted here too — sw-modal appends itself to
   document.body, so its DOM position inside the button group does not affect
-  rendering, and the surrounding `v-if` destroys it cleanly on close.
-#}
+  rendering, and the surrounding `v-if` destroys it cleanly on close. #}
 {% block sw_product_list_smart_bar_actions_add %}
-    {% parent %}
+{% parent() %}
 
-    <mt-button
-        v-if="froshAiBulkAvailable"
-        class="sw-product-list__frosh-ai-bulk-button"
-        variant="secondary"
-        size="default"
-        :disabled="!canBulkGenerateFroshAi"
-        @click="onOpenFroshAiBulkGenerate"
-    >
-        {{ $tc('frosh-ai-product.bulk.trigger') }}
-    </mt-button>
+<mt-button
+    v-if="froshAiBulkAvailable"
+    class="sw-product-list__frosh-ai-bulk-button"
+    variant="secondary"
+    size="default"
+    :disabled="!canBulkGenerateFroshAi"
+    @click="onOpenFroshAiBulkGenerate"
+>
+    {{ $tc('frosh-ai-product.bulk.trigger') }}
+</mt-button>
 
-    <frosh-ai-bulk-generate-modal
-        v-if="froshAiShowBulkModal"
-        :product-ids="froshAiSelectedProductIds"
-        @close="onCloseFroshAiBulkGenerate"
-    />
+<frosh-ai-bulk-generate-modal
+    v-if="froshAiShowBulkModal"
+    :product-ids="froshAiSelectedProductIds"
+    @close="onCloseFroshAiBulkGenerate"
+/>
 {% endblock %}

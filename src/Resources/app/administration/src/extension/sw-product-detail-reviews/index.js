@@ -18,10 +18,7 @@ import './sw-product-detail-reviews.scss';
 Shopware.Component.override('sw-product-detail-reviews', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'acl',
-    ],
+    inject: ['froshAiApiService', 'acl'],
 
     data() {
         return {
@@ -32,8 +29,7 @@ Shopware.Component.override('sw-product-detail-reviews', {
 
     computed: {
         canSummarizeFroshAiReviews() {
-            return this.froshAiSummaryEnabled
-                && this.acl.can('product.editor');
+            return this.froshAiSummaryEnabled && this.acl.can('product.editor');
         },
     },
 
@@ -44,7 +40,8 @@ Shopware.Component.override('sw-product-detail-reviews', {
     methods: {
         async loadFroshAiAvailability() {
             try {
-                const status = await this.froshAiApiService.productReviewSummaryStatus();
+                const status =
+                    await this.froshAiApiService.productReviewSummaryStatus();
                 this.froshAiSummaryEnabled = !!status.enabled;
             } catch (error) {
                 this.froshAiSummaryEnabled = false;

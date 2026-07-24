@@ -8,15 +8,9 @@ const DOMAIN = 'FroshAI.config';
 Shopware.Component.register('frosh-ai-settings-index', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'systemConfigApiService',
-        'acl',
-    ],
+    inject: ['froshAiApiService', 'systemConfigApiService', 'acl'],
 
-    mixins: [
-        Mixin.getByName('notification'),
-    ],
+    mixins: [Mixin.getByName('notification')],
 
     metaInfo() {
         return {
@@ -77,7 +71,9 @@ Shopware.Component.register('frosh-ai-settings-index', {
 
         textProviderOptions() {
             return this.configuredProviders
-                .filter((provider) => this.providerSupportsCapability(provider, 'text_generation'))
+                .filter((provider) =>
+                    this.providerSupportsCapability(provider, 'text_generation')
+                )
                 .map((provider) => ({
                     value: provider.id,
                     label: provider.name,
@@ -86,7 +82,12 @@ Shopware.Component.register('frosh-ai-settings-index', {
 
         imageProviderOptions() {
             return this.configuredProviders
-                .filter((provider) => this.providerSupportsCapability(provider, 'image_generation'))
+                .filter((provider) =>
+                    this.providerSupportsCapability(
+                        provider,
+                        'image_generation'
+                    )
+                )
                 .map((provider) => ({
                     value: provider.id,
                     label: provider.name,
@@ -94,11 +95,17 @@ Shopware.Component.register('frosh-ai-settings-index', {
         },
 
         textModelOptions() {
-            return this.buildModelOptions(this.textModels, this.defaults.text_generation?.model);
+            return this.buildModelOptions(
+                this.textModels,
+                this.defaults.text_generation?.model
+            );
         },
 
         imageModelOptions() {
-            return this.buildModelOptions(this.imageModels, this.defaults.image_generation?.model);
+            return this.buildModelOptions(
+                this.imageModels,
+                this.defaults.image_generation?.model
+            );
         },
 
         createModelOptions() {
@@ -108,8 +115,10 @@ Shopware.Component.register('frosh-ai-settings-index', {
             }));
 
             if (
-                this.createForm.defaultModel
-                && !options.some((option) => option.value === this.createForm.defaultModel)
+                this.createForm.defaultModel &&
+                !options.some(
+                    (option) => option.value === this.createForm.defaultModel
+                )
             ) {
                 options.unshift({
                     value: this.createForm.defaultModel,
@@ -122,9 +131,20 @@ Shopware.Component.register('frosh-ai-settings-index', {
 
         filterOptions() {
             return [
-                { value: 'all', label: this.$tc('frosh-ai-settings.list.filterAll') },
-                { value: 'configured', label: this.$tc('frosh-ai-settings.list.filterConfigured') },
-                { value: 'unconfigured', label: this.$tc('frosh-ai-settings.list.filterUnconfigured') },
+                {
+                    value: 'all',
+                    label: this.$tc('frosh-ai-settings.list.filterAll'),
+                },
+                {
+                    value: 'configured',
+                    label: this.$tc('frosh-ai-settings.list.filterConfigured'),
+                },
+                {
+                    value: 'unconfigured',
+                    label: this.$tc(
+                        'frosh-ai-settings.list.filterUnconfigured'
+                    ),
+                },
             ];
         },
 
@@ -132,9 +152,14 @@ Shopware.Component.register('frosh-ai-settings-index', {
          * Providers card subtitle: card description + live configured counts.
          */
         providersSubtitle() {
-            const configured = Number(this.stats?.configuredCount
-                ?? this.providers.filter((provider) => provider.configured).length);
-            const total = Number(this.stats?.providerCount ?? this.providers.length);
+            const configured = Number(
+                this.stats?.configuredCount ??
+                    this.providers.filter((provider) => provider.configured)
+                        .length
+            );
+            const total = Number(
+                this.stats?.providerCount ?? this.providers.length
+            );
 
             let stats = this.$tc('frosh-ai-settings.list.stats', configured, {
                 configured,
@@ -172,7 +197,9 @@ Shopware.Component.register('frosh-ai-settings-index', {
                     provider.summary,
                     ...(provider.authMethods || []),
                     ...(provider.capabilityLabels || []),
-                ].join(' ').toLowerCase();
+                ]
+                    .join(' ')
+                    .toLowerCase();
 
                 return haystack.includes(term);
             });
@@ -243,17 +270,16 @@ Shopware.Component.register('frosh-ai-settings-index', {
             this.isLoading = true;
 
             try {
-                await Promise.all([
-                    this.loadConfig(),
-                    this.loadStatus(),
-                ]);
+                await Promise.all([this.loadConfig(), this.loadStatus()]);
                 await Promise.all([
                     this.loadCapabilityModels('text_generation'),
                     this.loadCapabilityModels('image_generation'),
                 ]);
             } catch (error) {
                 this.createNotificationError({
-                    message: this.$tc('frosh-ai-settings.notifications.loadError'),
+                    message: this.$tc(
+                        'frosh-ai-settings.notifications.loadError'
+                    ),
                 });
             } finally {
                 this.isLoading = false;
@@ -271,7 +297,8 @@ Shopware.Component.register('frosh-ai-settings-index', {
             this.providers = status.providers || [];
             this.stats = status.stats || {
                 providerCount: this.providers.length,
-                configuredCount: this.providers.filter((p) => p.configured).length,
+                configuredCount: this.providers.filter((p) => p.configured)
+                    .length,
             };
             if (typeof status.featuresEnabled === 'boolean') {
                 this.featuresEnabled = status.featuresEnabled;
@@ -294,7 +321,10 @@ Shopware.Component.register('frosh-ai-settings-index', {
             };
             this.featureFlags = Object.entries(map).map(([id, key]) => ({
                 id,
-                enabled: values[key] === undefined || values[key] === null ? true : !!values[key],
+                enabled:
+                    values[key] === undefined || values[key] === null
+                        ? true
+                        : !!values[key],
             }));
         },
 
@@ -302,7 +332,9 @@ Shopware.Component.register('frosh-ai-settings-index', {
             if (typeof payload.master === 'boolean') {
                 this.featuresEnabled = payload.master;
             }
-            const list = Array.isArray(payload.features) ? payload.features : [];
+            const list = Array.isArray(payload.features)
+                ? payload.features
+                : [];
             if (!list.length) {
                 return;
             }
@@ -315,7 +347,9 @@ Shopware.Component.register('frosh-ai-settings-index', {
         featureFlagLabel(feature) {
             const key = `frosh-ai-settings.general.features.${feature.id}`;
             const translated = this.$tc(key);
-            return translated === key ? (feature.label || feature.id) : translated;
+            return translated === key
+                ? feature.label || feature.id
+                : translated;
         },
 
         featureFlagHelp(feature) {
@@ -340,10 +374,13 @@ Shopware.Component.register('frosh-ai-settings-index', {
         },
 
         providerSupportsCapability(provider, capability) {
-            const labels = provider.capabilityLabels || provider.capabilities || [];
+            const labels =
+                provider.capabilityLabels || provider.capabilities || [];
             if (!labels.length) {
                 // Unknown — allow for text, deny image unless openai.
-                return capability === 'text_generation' || provider.id === 'openai';
+                return (
+                    capability === 'text_generation' || provider.id === 'openai'
+                );
             }
 
             return labels.includes(capability);
@@ -352,18 +389,23 @@ Shopware.Component.register('frosh-ai-settings-index', {
         buildModelOptions(models, selected) {
             const options = (models || []).map((model) => {
                 const id = typeof model === 'string' ? model : model.id;
-                const name = typeof model === 'string' ? model : (model.name || model.id);
+                const name =
+                    typeof model === 'string' ? model : model.name || model.id;
                 const ctx = model?.contextLimit
                     ? ` · ${new Intl.NumberFormat(undefined, { notation: 'compact' }).format(model.contextLimit)} ctx`
                     : '';
 
                 return {
                     value: id,
-                    label: name === id ? `${id}${ctx}` : `${name} (${id})${ctx}`,
+                    label:
+                        name === id ? `${id}${ctx}` : `${name} (${id})${ctx}`,
                 };
             });
 
-            if (selected && !options.some((option) => option.value === selected)) {
+            if (
+                selected &&
+                !options.some((option) => option.value === selected)
+            ) {
                 options.unshift({ value: selected, label: selected });
             }
 
@@ -374,12 +416,17 @@ Shopware.Component.register('frosh-ai-settings-index', {
          * @param {'text_generation'|'image_generation'} capability
          */
         async loadCapabilityModels(capability) {
-            const slot = capability === 'image_generation' ? 'image_generation' : 'text_generation';
+            const slot =
+                capability === 'image_generation'
+                    ? 'image_generation'
+                    : 'text_generation';
             const providerId = this.defaults[slot]?.provider;
-            const loadingKey = slot === 'image_generation'
-                ? 'isLoadingImageModels'
-                : 'isLoadingTextModels';
-            const modelsKey = slot === 'image_generation' ? 'imageModels' : 'textModels';
+            const loadingKey =
+                slot === 'image_generation'
+                    ? 'isLoadingImageModels'
+                    : 'isLoadingTextModels';
+            const modelsKey =
+                slot === 'image_generation' ? 'imageModels' : 'textModels';
 
             if (!providerId) {
                 this[modelsKey] = [];
@@ -397,23 +444,33 @@ Shopware.Component.register('frosh-ai-settings-index', {
                         this[modelsKey] = [];
                         return;
                     }
-                    const endpointId = String(providerId).replace(/^compat\./, '');
-                    const response = await this.froshAiApiService.compatibleEndpointModels(endpointId);
+                    const endpointId = String(providerId).replace(
+                        /^compat\./,
+                        ''
+                    );
+                    const response =
+                        await this.froshAiApiService.compatibleEndpointModels(
+                            endpointId
+                        );
                     models = (response.models || []).map((row) => ({
                         id: row.id || row,
                         name: row.name || row.id || row,
                         capabilities: ['text_generation'],
                     }));
                 } else {
-                    const modelsDevId = this.providers.find((p) => p.id === providerId)?.modelsDevId
-                        || providerId;
-                    const source = capability === 'image_generation'
-                        ? 'catalog'
-                        : (providerId === 'openai' ? 'auto' : 'catalog');
+                    const modelsDevId =
+                        this.providers.find((p) => p.id === providerId)
+                            ?.modelsDevId || providerId;
+                    const source =
+                        capability === 'image_generation'
+                            ? 'catalog'
+                            : providerId === 'openai'
+                              ? 'auto'
+                              : 'catalog';
                     const response = await this.froshAiApiService.models(
                         modelsDevId,
                         capability,
-                        source,
+                        source
                     );
                     models = response.models || [];
                 }
@@ -477,21 +534,27 @@ Shopware.Component.register('frosh-ai-settings-index', {
                     }),
                     this.froshAiApiService.saveDefaults({
                         text_generation: {
-                            provider: this.defaults.text_generation.provider || null,
+                            provider:
+                                this.defaults.text_generation.provider || null,
                             model: this.defaults.text_generation.model || null,
                         },
                         image_generation: {
-                            provider: this.defaults.image_generation.provider || null,
+                            provider:
+                                this.defaults.image_generation.provider || null,
                             model: this.defaults.image_generation.model || null,
                         },
                     }),
                 ]);
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-ai-settings.notifications.saveSuccess'),
+                    message: this.$tc(
+                        'frosh-ai-settings.notifications.saveSuccess'
+                    ),
                 });
             } catch (error) {
                 this.createNotificationError({
-                    message: this.$tc('frosh-ai-settings.notifications.saveError'),
+                    message: this.$tc(
+                        'frosh-ai-settings.notifications.saveError'
+                    ),
                 });
             } finally {
                 this.isSaving = false;
@@ -505,13 +568,19 @@ Shopware.Component.register('frosh-ai-settings-index', {
                 await this.froshAiApiService.refreshModels();
                 await this.loadStatus();
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-ai-settings.notifications.refreshSuccess', 0, {
-                        count: this.stats.providerCount,
-                    }),
+                    message: this.$tc(
+                        'frosh-ai-settings.notifications.refreshSuccess',
+                        0,
+                        {
+                            count: this.stats.providerCount,
+                        }
+                    ),
                 });
             } catch (error) {
                 this.createNotificationError({
-                    message: this.$tc('frosh-ai-settings.notifications.refreshError'),
+                    message: this.$tc(
+                        'frosh-ai-settings.notifications.refreshError'
+                    ),
                 });
             } finally {
                 this.isRefreshingModels = false;
@@ -569,9 +638,9 @@ Shopware.Component.register('frosh-ai-settings-index', {
 
             // Drop selection if it is no longer offered and we have live options.
             if (
-                this.createForm.defaultModel
-                && ids.length
-                && !ids.includes(this.createForm.defaultModel)
+                this.createForm.defaultModel &&
+                ids.length &&
+                !ids.includes(this.createForm.defaultModel)
             ) {
                 this.createForm.defaultModel = ids[0];
             }
@@ -589,20 +658,27 @@ Shopware.Component.register('frosh-ai-settings-index', {
             const baseUrl = (this.createForm.baseUrl || '').trim();
             if (!baseUrl) {
                 this.createModels = [];
-                return { success: false, models: [], error: 'Base URL is required.' };
+                return {
+                    success: false,
+                    models: [],
+                    error: 'Base URL is required.',
+                };
             }
 
             this.isLoadingCreateModels = true;
 
             try {
-                const result = await this.froshAiApiService.testCompatibleEndpoint(
-                    this.buildCreatePayload(),
-                );
+                const result =
+                    await this.froshAiApiService.testCompatibleEndpoint(
+                        this.buildCreatePayload()
+                    );
 
                 if (result.success) {
                     const rawModels = Array.isArray(result.models)
                         ? result.models
-                        : (result.sampleModel ? [result.sampleModel] : []);
+                        : result.sampleModel
+                          ? [result.sampleModel]
+                          : [];
                     const ids = this.applyCreateModels(rawModels);
                     return { success: true, models: ids };
                 }
@@ -612,7 +688,9 @@ Shopware.Component.register('frosh-ai-settings-index', {
                 return {
                     success: false,
                     models: [],
-                    error: result.error || this.$tc('frosh-ai-settings.compatible.testError'),
+                    error:
+                        result.error ||
+                        this.$tc('frosh-ai-settings.compatible.testError'),
                 };
             } catch (error) {
                 this.createModels = [];
@@ -620,8 +698,9 @@ Shopware.Component.register('frosh-ai-settings-index', {
                 return {
                     success: false,
                     models: [],
-                    error: error?.response?.data?.error
-                        || this.$tc('frosh-ai-settings.compatible.testError'),
+                    error:
+                        error?.response?.data?.error ||
+                        this.$tc('frosh-ai-settings.compatible.testError'),
                 };
             } finally {
                 this.isLoadingCreateModels = false;
@@ -655,15 +734,16 @@ Shopware.Component.register('frosh-ai-settings-index', {
                     this.createTestMessage = this.$tc(
                         'frosh-ai-settings.compatible.testSuccess',
                         count,
-                        { count },
+                        { count }
                     );
                     this.createNotificationSuccess({
                         message: this.createTestMessage,
                     });
                 } else {
                     this.createTestOk = false;
-                    this.createTestMessage = result.error
-                        || this.$tc('frosh-ai-settings.compatible.testError');
+                    this.createTestMessage =
+                        result.error ||
+                        this.$tc('frosh-ai-settings.compatible.testError');
                     this.createNotificationError({
                         message: this.createTestMessage,
                     });
@@ -682,23 +762,30 @@ Shopware.Component.register('frosh-ai-settings-index', {
 
             try {
                 const payload = this.buildCreatePayload();
-                const result = await this.froshAiApiService.createCompatibleEndpoint(payload);
+                const result =
+                    await this.froshAiApiService.createCompatibleEndpoint(
+                        payload
+                    );
                 this.showCreateModal = false;
                 this.resetCreateTestResult();
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-ai-settings.compatible.createSuccess'),
+                    message: this.$tc(
+                        'frosh-ai-settings.compatible.createSuccess'
+                    ),
                 });
 
-                const providerId = result.providerId
-                    || `compat.${result.endpoint?.id || payload.id}`;
+                const providerId =
+                    result.providerId ||
+                    `compat.${result.endpoint?.id || payload.id}`;
                 this.$router.push({
                     name: 'frosh.ai.settings.provider',
                     params: { providerId },
                 });
             } catch (error) {
                 this.createNotificationError({
-                    message: error?.response?.data?.error
-                        || this.$tc('frosh-ai-settings.compatible.createError'),
+                    message:
+                        error?.response?.data?.error ||
+                        this.$tc('frosh-ai-settings.compatible.createError'),
                 });
             } finally {
                 this.isCreating = false;

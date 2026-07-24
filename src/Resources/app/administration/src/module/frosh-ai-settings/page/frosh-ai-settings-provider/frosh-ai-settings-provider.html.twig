@@ -11,6 +11,7 @@
             <template v-if="provider">
                 {{ provider.name }}
             </template>
+
             <template v-else>
                 {{ providerId }}
             </template>
@@ -30,7 +31,6 @@
         >
             {{ $tc('frosh-ai-settings.actions.testConnection') }}
         </mt-button>
-
         <mt-button
             v-if="showProviderActions"
             variant="primary"
@@ -48,8 +48,8 @@
     <template #content>
         <sw-card-view>
             <template v-if="isLoading">
-                <sw-skeleton />
-                <sw-skeleton />
+                <sw-skeleton/>
+                <sw-skeleton/>
             </template>
 
             <template v-else-if="provider">
@@ -67,18 +67,15 @@
                         >
                             {{ statusLabel }}
                         </sw-label>
-
                         <span class="frosh-ai-settings-provider__summary">
                             {{ provider.summary }}
                         </span>
-
                         <span
                             v-if="provider.modelCount"
                             class="frosh-ai-settings-provider__models"
                         >
                             {{ $tc('frosh-ai-settings.list.modelCount', provider.modelCount, { count: provider.modelCount }) }}
                         </span>
-
                         <a
                             v-if="provider.docsUrl"
                             class="frosh-ai-settings-provider__docs"

@@ -24,14 +24,9 @@ const STORAGE_PREFIX = 'frosh-ai.product-generate';
 Shopware.Component.register('frosh-ai-product-generate-modal', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'acl',
-    ],
+    inject: ['froshAiApiService', 'acl'],
 
-    mixins: [
-        Mixin.getByName('notification'),
-    ],
+    mixins: [Mixin.getByName('notification')],
 
     props: {
         product: {
@@ -55,10 +50,7 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
         },
     },
 
-    emits: [
-        'close',
-        'generated',
-    ],
+    emits: ['close', 'generated'],
 
     data() {
         return {
@@ -91,7 +83,9 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
         },
 
         anyFeatureAvailable() {
-            return this.titleEnabled || this.descriptionEnabled || this.seoEnabled;
+            return (
+                this.titleEnabled || this.descriptionEnabled || this.seoEnabled
+            );
         },
 
         storageKey() {
@@ -126,27 +120,43 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
             }
 
             return [
-                { value: 'professional', label: this.$tc('frosh-ai-product.modal.tones.professional') },
-                { value: 'casual', label: this.$tc('frosh-ai-product.modal.tones.casual') },
-                { value: 'luxury', label: this.$tc('frosh-ai-product.modal.tones.luxury') },
-                { value: 'technical', label: this.$tc('frosh-ai-product.modal.tones.technical') },
-                { value: 'playful', label: this.$tc('frosh-ai-product.modal.tones.playful') },
+                {
+                    value: 'professional',
+                    label: this.$tc(
+                        'frosh-ai-product.modal.tones.professional'
+                    ),
+                },
+                {
+                    value: 'casual',
+                    label: this.$tc('frosh-ai-product.modal.tones.casual'),
+                },
+                {
+                    value: 'luxury',
+                    label: this.$tc('frosh-ai-product.modal.tones.luxury'),
+                },
+                {
+                    value: 'technical',
+                    label: this.$tc('frosh-ai-product.modal.tones.technical'),
+                },
+                {
+                    value: 'playful',
+                    label: this.$tc('frosh-ai-product.modal.tones.playful'),
+                },
             ];
         },
 
         contentLanguage() {
             const storeLanguage = Shopware.Store.get('context')?.api?.language;
-            const languageId = Shopware.Context?.api?.languageId
-                || storeLanguage?.id
-                || null;
+            const languageId =
+                Shopware.Context?.api?.languageId || storeLanguage?.id || null;
 
-            const locale = storeLanguage?.translationCode?.code
-                || storeLanguage?.locale?.code
-                || null;
+            const locale =
+                storeLanguage?.translationCode?.code ||
+                storeLanguage?.locale?.code ||
+                null;
 
-            const name = storeLanguage?.name
-                || storeLanguage?.translated?.name
-                || null;
+            const name =
+                storeLanguage?.name || storeLanguage?.translated?.name || null;
 
             return {
                 id: languageId,
@@ -158,10 +168,17 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
         languageHint() {
             const { locale, name } = this.contentLanguage;
             if (name && locale) {
-                return this.$tc('frosh-ai-product.modal.languageHintNamed', 0, { name, locale });
+                return this.$tc('frosh-ai-product.modal.languageHintNamed', 0, {
+                    name,
+                    locale,
+                });
             }
             if (locale) {
-                return this.$tc('frosh-ai-product.modal.languageHintLocale', 0, { locale });
+                return this.$tc(
+                    'frosh-ai-product.modal.languageHintLocale',
+                    0,
+                    { locale }
+                );
             }
 
             return this.$tc('frosh-ai-product.modal.languageHintFallback');
@@ -188,11 +205,16 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
             if (this.fillEmptyOnly) {
                 return [];
             }
-            return this.selectedFieldKeys.filter((key) => this.fieldHasContent(key));
+            return this.selectedFieldKeys.filter((key) =>
+                this.fieldHasContent(key)
+            );
         },
 
         willSkipAllSelected() {
-            return this.selectedFieldCount > 0 && this.effectiveFieldKeys.length === 0;
+            return (
+                this.selectedFieldCount > 0 &&
+                this.effectiveFieldKeys.length === 0
+            );
         },
 
         showOverwriteHint() {
@@ -202,18 +224,22 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
         overwriteHintText() {
             return this.$tc('frosh-ai-product.modal.overwriteHint', 0, {
                 fields: this.fieldsToOverwrite
-                    .map((key) => this.$tc(`frosh-ai-product.modal.fields.${key}`))
+                    .map((key) =>
+                        this.$tc(`frosh-ai-product.modal.fields.${key}`)
+                    )
                     .join(', '),
             });
         },
 
         anySeoFieldSelected() {
-            return this.effectiveFieldKeys.some((key) => [
-                'metaTitle',
-                'metaDescription',
-                'keywords',
-                'openGraph',
-            ].includes(key));
+            return this.effectiveFieldKeys.some((key) =>
+                [
+                    'metaTitle',
+                    'metaDescription',
+                    'keywords',
+                    'openGraph',
+                ].includes(key)
+            );
         },
 
         willGenerateTitle() {
@@ -233,20 +259,29 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
         hasSeedData() {
             const product = this.product || {};
             const name = product.name || product.translated?.name || '';
-            const description = product.description || product.translated?.description || '';
-            const manufacturer = product.manufacturer?.name
-                || product.manufacturer?.translated?.name
-                || '';
+            const description =
+                product.description || product.translated?.description || '';
+            const manufacturer =
+                product.manufacturer?.name ||
+                product.manufacturer?.translated?.name ||
+                '';
             const productNumber = product.productNumber || '';
 
-            if (String(name).trim()
-                || String(description).replace(/<[^>]+>/g, '').trim()
-                || String(manufacturer).trim()
-                || String(productNumber).trim()) {
+            if (
+                String(name).trim() ||
+                String(description)
+                    .replace(/<[^>]+>/g, '')
+                    .trim() ||
+                String(manufacturer).trim() ||
+                String(productNumber).trim()
+            ) {
                 return true;
             }
 
-            if (product.categories && typeof product.categories.forEach === 'function') {
+            if (
+                product.categories &&
+                typeof product.categories.forEach === 'function'
+            ) {
                 let has = false;
                 product.categories.forEach(() => {
                     has = true;
@@ -284,9 +319,15 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
                 return false;
             }
 
-            const name = this.product?.name || this.product?.translated?.name || '';
-            const needsName = effective.includes('description') || this.anySeoFieldSelected;
-            if (needsName && !String(name).trim() && !effective.includes('title')) {
+            const name =
+                this.product?.name || this.product?.translated?.name || '';
+            const needsName =
+                effective.includes('description') || this.anySeoFieldSelected;
+            if (
+                needsName &&
+                !String(name).trim() &&
+                !effective.includes('title')
+            ) {
                 return false;
             }
 
@@ -342,22 +383,50 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
 
         fieldHasContent(key) {
             const product = this.product || {};
-            const plain = (value) => String(value || '').replace(/<[^>]+>/g, '').trim();
+            const plain = (value) =>
+                String(value || '')
+                    .replace(/<[^>]+>/g, '')
+                    .trim();
 
             switch (key) {
                 case 'title':
-                    return plain(product.name || product.translated?.name) !== '';
+                    return (
+                        plain(product.name || product.translated?.name) !== ''
+                    );
                 case 'description':
-                    return plain(product.description || product.translated?.description) !== '';
+                    return (
+                        plain(
+                            product.description ||
+                                product.translated?.description
+                        ) !== ''
+                    );
                 case 'metaTitle':
-                    return plain(product.metaTitle || product.translated?.metaTitle) !== '';
+                    return (
+                        plain(
+                            product.metaTitle || product.translated?.metaTitle
+                        ) !== ''
+                    );
                 case 'metaDescription':
-                    return plain(product.metaDescription || product.translated?.metaDescription) !== '';
+                    return (
+                        plain(
+                            product.metaDescription ||
+                                product.translated?.metaDescription
+                        ) !== ''
+                    );
                 case 'keywords':
-                    return plain(product.keywords || product.translated?.keywords) !== '';
+                    return (
+                        plain(
+                            product.keywords || product.translated?.keywords
+                        ) !== ''
+                    );
                 case 'openGraph': {
-                    const ogTitle = plain(product.ogTitle || product.translated?.ogTitle);
-                    const ogDescription = plain(product.ogDescription || product.translated?.ogDescription);
+                    const ogTitle = plain(
+                        product.ogTitle || product.translated?.ogTitle
+                    );
+                    const ogDescription = plain(
+                        product.ogDescription ||
+                            product.translated?.ogDescription
+                    );
                     return ogTitle !== '' || ogDescription !== '';
                 }
                 default:
@@ -368,14 +437,14 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
         async loadStatus() {
             this.isLoadingStatus = true;
             try {
-                const status = await this.froshAiApiService.productDescriptionStatus();
+                const status =
+                    await this.froshAiApiService.productDescriptionStatus();
                 this.titleEnabled = !!status.titleEnabled;
                 this.descriptionEnabled = !!status.enabled;
                 this.seoEnabled = !!status.seoEnabled;
                 this.tones = Array.isArray(status.tones) ? status.tones : [];
-                const defaultTone = status.defaultTone
-                    || this.tones[0]?.id
-                    || 'professional';
+                const defaultTone =
+                    status.defaultTone || this.tones[0]?.id || 'professional';
                 this.defaultTone = defaultTone;
                 this.tone = defaultTone;
             } catch (error) {
@@ -457,11 +526,14 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
 
         persistPreferences() {
             try {
-                window.localStorage.setItem(this.storageKey, JSON.stringify({
-                    fields: { ...this.fields },
-                    fillEmptyOnly: this.fillEmptyOnly,
-                    tone: this.tone,
-                }));
+                window.localStorage.setItem(
+                    this.storageKey,
+                    JSON.stringify({
+                        fields: { ...this.fields },
+                        fillEmptyOnly: this.fillEmptyOnly,
+                        tone: this.tone,
+                    })
+                );
             } catch (e) {
                 // ignore
             }
@@ -477,12 +549,13 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
 
         buildPayload(draft = {}, extra = {}) {
             const product = this.product || {};
-            const name = draft.name
-                ?? product.name
-                ?? product.translated?.name
-                ?? '';
+            const name =
+                draft.name ?? product.name ?? product.translated?.name ?? '';
             const categories = [];
-            if (product.categories && typeof product.categories.forEach === 'function') {
+            if (
+                product.categories &&
+                typeof product.categories.forEach === 'function'
+            ) {
                 product.categories.forEach((category) => {
                     const label = category.name || category.translated?.name;
                     if (label) {
@@ -492,9 +565,15 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
             }
 
             const properties = [];
-            if (product.properties && typeof product.properties.forEach === 'function') {
+            if (
+                product.properties &&
+                typeof product.properties.forEach === 'function'
+            ) {
                 product.properties.forEach((option) => {
-                    const group = option.group?.name || option.group?.translated?.name || '';
+                    const group =
+                        option.group?.name ||
+                        option.group?.translated?.name ||
+                        '';
                     const value = option.name || option.translated?.name || '';
                     if (value) {
                         properties.push(group ? `${group}: ${value}` : value);
@@ -503,33 +582,40 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
             }
 
             const contentLanguage = this.contentLanguage;
-            const extraInstructions = String(this.extraInstructions || '').trim();
+            const extraInstructions = String(
+                this.extraInstructions || ''
+            ).trim();
 
             return {
                 productId: product.id || null,
                 name,
                 productNumber: product.productNumber || null,
-                manufacturer: product.manufacturer?.name
-                    || product.manufacturer?.translated?.name
-                    || null,
+                manufacturer:
+                    product.manufacturer?.name ||
+                    product.manufacturer?.translated?.name ||
+                    null,
                 categories,
                 properties,
-                keywords: draft.keywords
-                    ?? product.keywords
-                    ?? product.translated?.keywords
-                    ?? null,
-                existingDescription: draft.description
-                    ?? product.description
-                    ?? product.translated?.description
-                    ?? null,
-                existingMetaTitle: draft.metaTitle
-                    ?? product.metaTitle
-                    ?? product.translated?.metaTitle
-                    ?? null,
-                existingMetaDescription: draft.metaDescription
-                    ?? product.metaDescription
-                    ?? product.translated?.metaDescription
-                    ?? null,
+                keywords:
+                    draft.keywords ??
+                    product.keywords ??
+                    product.translated?.keywords ??
+                    null,
+                existingDescription:
+                    draft.description ??
+                    product.description ??
+                    product.translated?.description ??
+                    null,
+                existingMetaTitle:
+                    draft.metaTitle ??
+                    product.metaTitle ??
+                    product.translated?.metaTitle ??
+                    null,
+                existingMetaDescription:
+                    draft.metaDescription ??
+                    product.metaDescription ??
+                    product.translated?.metaDescription ??
+                    null,
                 tone: this.tone || this.defaultTone,
                 languageId: contentLanguage.id,
                 language: contentLanguage.locale,
@@ -540,11 +626,13 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
         },
 
         languageLabel(result) {
-            return result?.languageName
-                || result?.language
-                || this.contentLanguage.name
-                || this.contentLanguage.locale
-                || '—';
+            return (
+                result?.languageName ||
+                result?.language ||
+                this.contentLanguage.name ||
+                this.contentLanguage.locale ||
+                '—'
+            );
         },
 
         /**
@@ -552,7 +640,8 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
          */
         resolveProductEntity() {
             try {
-                const fromStore = Shopware.Store.get('swProductDetail')?.product;
+                const fromStore =
+                    Shopware.Store.get('swProductDetail')?.product;
                 if (fromStore && fromStore.id) {
                     return fromStore;
                 }
@@ -574,7 +663,10 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
                     return;
                 }
                 product[field] = value;
-                if (product.translated && typeof product.translated === 'object') {
+                if (
+                    product.translated &&
+                    typeof product.translated === 'object'
+                ) {
                     product.translated[field] = value;
                 }
             });
@@ -589,9 +681,11 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
             return window.confirm(
                 this.$tc('frosh-ai-product.modal.overwriteConfirm', 0, {
                     fields: this.fieldsToOverwrite
-                        .map((key) => this.$tc(`frosh-ai-product.modal.fields.${key}`))
+                        .map((key) =>
+                            this.$tc(`frosh-ai-product.modal.fields.${key}`)
+                        )
                         .join(', '),
-                }),
+                })
             );
         },
 
@@ -618,7 +712,8 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
             const generated = [];
             const updates = {};
             const draft = {};
-            let skipped = this.selectedFieldKeys.length - this.effectiveFieldKeys.length;
+            let skipped =
+                this.selectedFieldKeys.length - this.effectiveFieldKeys.length;
             let lastResult = null;
             let modelLabel = '—';
             let step = 0;
@@ -630,21 +725,31 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
 
             const setProgress = (label) => {
                 step += 1;
-                this.progressText = this.$tc('frosh-ai-product.modal.progressDetail', 0, {
-                    step,
-                    total,
-                    label,
-                });
+                this.progressText = this.$tc(
+                    'frosh-ai-product.modal.progressDetail',
+                    0,
+                    {
+                        step,
+                        total,
+                        label,
+                    }
+                );
             };
 
             try {
                 if (this.willGenerateTitle) {
-                    setProgress(this.$tc('frosh-ai-product.modal.fields.title'));
-                    const result = await this.froshAiApiService.generateProductTitle(
-                        this.buildPayload(draft, { maxChars: 80 }),
+                    setProgress(
+                        this.$tc('frosh-ai-product.modal.fields.title')
                     );
+                    const result =
+                        await this.froshAiApiService.generateProductTitle(
+                            this.buildPayload(draft, { maxChars: 80 })
+                        );
                     if (!result.success || !result.title) {
-                        throw new Error(result.error || this.$tc('frosh-ai-product.modal.error'));
+                        throw new Error(
+                            result.error ||
+                                this.$tc('frosh-ai-product.modal.error')
+                        );
                     }
                     updates.name = result.title;
                     draft.name = result.title;
@@ -654,19 +759,28 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
                 }
 
                 if (this.willGenerateDescription) {
-                    setProgress(this.$tc('frosh-ai-product.modal.fields.description'));
-                    const name = draft.name
-                        || this.product?.name
-                        || this.product?.translated?.name
-                        || '';
-                    if (!String(name).trim()) {
-                        throw new Error(this.$tc('frosh-ai-product.modal.needName'));
-                    }
-                    const result = await this.froshAiApiService.generateProductDescription(
-                        this.buildPayload(draft, { maxWords: 180 }),
+                    setProgress(
+                        this.$tc('frosh-ai-product.modal.fields.description')
                     );
+                    const name =
+                        draft.name ||
+                        this.product?.name ||
+                        this.product?.translated?.name ||
+                        '';
+                    if (!String(name).trim()) {
+                        throw new Error(
+                            this.$tc('frosh-ai-product.modal.needName')
+                        );
+                    }
+                    const result =
+                        await this.froshAiApiService.generateProductDescription(
+                            this.buildPayload(draft, { maxWords: 180 })
+                        );
                     if (!result.success || !result.description) {
-                        throw new Error(result.error || this.$tc('frosh-ai-product.modal.error'));
+                        throw new Error(
+                            result.error ||
+                                this.$tc('frosh-ai-product.modal.error')
+                        );
                     }
                     updates.description = result.description;
                     draft.description = result.description;
@@ -677,35 +791,47 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
 
                 if (this.anySeoFieldSelected) {
                     setProgress(this.$tc('frosh-ai-product.modal.seoStep'));
-                    const seoKeys = this.effectiveFieldKeys.filter((key) => [
-                        'metaTitle',
-                        'metaDescription',
-                        'keywords',
-                        'openGraph',
-                    ].includes(key));
+                    const seoKeys = this.effectiveFieldKeys.filter((key) =>
+                        [
+                            'metaTitle',
+                            'metaDescription',
+                            'keywords',
+                            'openGraph',
+                        ].includes(key)
+                    );
 
-                    const name = draft.name
-                        || this.product?.name
-                        || this.product?.translated?.name
-                        || '';
+                    const name =
+                        draft.name ||
+                        this.product?.name ||
+                        this.product?.translated?.name ||
+                        '';
                     if (!String(name).trim()) {
-                        throw new Error(this.$tc('frosh-ai-product.modal.needName'));
+                        throw new Error(
+                            this.$tc('frosh-ai-product.modal.needName')
+                        );
                     }
 
-                    const result = await this.froshAiApiService.generateProductSeo(
-                        this.buildPayload(draft, {
-                            includeOpenGraph: seoKeys.includes('openGraph'),
-                        }),
-                    );
+                    const result =
+                        await this.froshAiApiService.generateProductSeo(
+                            this.buildPayload(draft, {
+                                includeOpenGraph: seoKeys.includes('openGraph'),
+                            })
+                        );
                     if (!result.success) {
-                        throw new Error(result.error || this.$tc('frosh-ai-product.modal.error'));
+                        throw new Error(
+                            result.error ||
+                                this.$tc('frosh-ai-product.modal.error')
+                        );
                     }
 
                     if (seoKeys.includes('metaTitle') && result.metaTitle) {
                         updates.metaTitle = result.metaTitle;
                         generated.push('metaTitle');
                     }
-                    if (seoKeys.includes('metaDescription') && result.metaDescription) {
+                    if (
+                        seoKeys.includes('metaDescription') &&
+                        result.metaDescription
+                    ) {
                         updates.metaDescription = result.metaDescription;
                         generated.push('metaDescription');
                     }
@@ -731,7 +857,7 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
                     throw new Error(
                         skipped > 0
                             ? this.$tc('frosh-ai-product.modal.allSkipped')
-                            : this.$tc('frosh-ai-product.modal.error'),
+                            : this.$tc('frosh-ai-product.modal.error')
                     );
                 }
 
@@ -745,9 +871,10 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
                 const updatesCopy = { ...updates };
                 const generatedCopy = [...generated];
                 const productRef = this.resolveProductEntity();
-                const successKey = skipped > 0
-                    ? 'frosh-ai-product.modal.successWithSkipped'
-                    : 'frosh-ai-product.modal.success';
+                const successKey =
+                    skipped > 0
+                        ? 'frosh-ai-product.modal.successWithSkipped'
+                        : 'frosh-ai-product.modal.success';
                 const successMessage = this.$tc(successKey, 0, successPayload);
 
                 this.isGenerating = false;
@@ -765,7 +892,10 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
                                 return;
                             }
                             productRef[field] = value;
-                            if (productRef.translated && typeof productRef.translated === 'object') {
+                            if (
+                                productRef.translated &&
+                                typeof productRef.translated === 'object'
+                            ) {
                                 productRef.translated[field] = value;
                             }
                         });
@@ -782,9 +912,10 @@ Shopware.Component.register('frosh-ai-product-generate-modal', {
                     }
                 }, 450);
             } catch (error) {
-                this.fieldError = error?.response?.data?.error
-                    || error?.message
-                    || this.$tc('frosh-ai-product.modal.error');
+                this.fieldError =
+                    error?.response?.data?.error ||
+                    error?.message ||
+                    this.$tc('frosh-ai-product.modal.error');
                 this.createNotificationError({
                     message: this.fieldError,
                 });

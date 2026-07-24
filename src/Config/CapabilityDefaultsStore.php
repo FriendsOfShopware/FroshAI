@@ -17,7 +17,9 @@ final class CapabilityDefaultsStore
 {
     private const CONFIG_PREFIX = 'FroshAI.config.';
 
-    /** @var array<string, array{provider: string, model: string}> */
+    /**
+     * @var array<string, array{provider: string, model: string}>
+     */
     private const KEYS = [
         'text_generation' => [
             'provider' => 'defaultTextProvider',

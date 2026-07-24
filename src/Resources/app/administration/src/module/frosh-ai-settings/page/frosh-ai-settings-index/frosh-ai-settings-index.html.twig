@@ -23,7 +23,6 @@
         >
             {{ $tc('frosh-ai-settings.actions.refreshModels') }}
         </mt-button>
-
         <mt-button
             variant="primary"
             size="default"
@@ -38,14 +37,12 @@
 
     {% block frosh_ai_settings_index_content %}
     <template #content>
-        <frosh-ai-settings-tabs />
-
+        <frosh-ai-settings-tabs/>
         <sw-card-view>
             <template v-if="isLoading">
-                <sw-skeleton />
-                <sw-skeleton />
+                <sw-skeleton/>
+                <sw-skeleton/>
             </template>
-
             <div
                 v-else
                 class="frosh-ai-settings-index__content"
@@ -66,7 +63,6 @@
                         :help-text="$tc('frosh-ai-settings.general.featuresEnabledHelp')"
                         :disabled="!canEdit"
                     />
-
                     <div
                         class="frosh-ai-settings-index__feature-flags"
                         :class="{ 'is--disabled': !featuresEnabled }"
@@ -74,7 +70,6 @@
                         <p class="frosh-ai-settings-index__feature-flags-help">
                             {{ $tc('frosh-ai-settings.general.featureFlagsHelp') }}
                         </p>
-
                         <mt-switch
                             v-for="feature in featureFlags"
                             :key="feature.id"
@@ -99,10 +94,11 @@
                     <p class="frosh-ai-settings-index__defaults-help">
                         {{ $tc('frosh-ai-settings.defaults.help') }}
                     </p>
-
                     <div class="frosh-ai-settings-index__defaults-grid">
                         <div class="frosh-ai-settings-index__defaults-block">
-                            <h3 class="frosh-ai-settings-index__defaults-heading">
+                            <h3
+                                class="frosh-ai-settings-index__defaults-heading"
+                            >
                                 {{ $tc('frosh-ai-settings.defaults.textTitle') }}
                             </h3>
                             <sw-single-select
@@ -126,9 +122,10 @@
                                 show-clearable-button
                             />
                         </div>
-
                         <div class="frosh-ai-settings-index__defaults-block">
-                            <h3 class="frosh-ai-settings-index__defaults-heading">
+                            <h3
+                                class="frosh-ai-settings-index__defaults-heading"
+                            >
                                 {{ $tc('frosh-ai-settings.defaults.imageTitle') }}
                             </h3>
                             <sw-single-select
@@ -174,7 +171,6 @@
                             class="frosh-ai-settings-index__search"
                             :placeholder="$tc('frosh-ai-settings.list.searchPlaceholder')"
                         />
-
                         <sw-single-select
                             class="frosh-ai-settings-index__filter"
                             v-model:value="filter"
@@ -182,7 +178,6 @@
                             :placeholder="$tc('frosh-ai-settings.list.filterLabel')"
                             :showSearch="false"
                         />
-
                         <mt-button
                             class="frosh-ai-settings-index__add-compatible"
                             variant="secondary"
@@ -193,7 +188,6 @@
                             {{ $tc('frosh-ai-settings.compatible.add') }}
                         </mt-button>
                     </div>
-
                     <sw-empty-state
                         v-if="!filteredProviders.length"
                         class="frosh-ai-settings-index__empty"
@@ -201,7 +195,6 @@
                         :subline="$tc('frosh-ai-settings.list.emptySubline')"
                         icon="regular-plug"
                     />
-
                     <div
                         v-else
                         class="frosh-ai-settings-index__provider-list"
@@ -218,11 +211,14 @@
                                     size="20px"
                                 />
                             </div>
-
                             <div class="frosh-ai-settings-index__provider-main">
-                                <div class="frosh-ai-settings-index__provider-title">
+                                <div
+                                    class="frosh-ai-settings-index__provider-title"
+                                >
                                     <strong>{{ provider.name }}</strong>
-                                    <code class="frosh-ai-settings-index__provider-id">{{ provider.id }}</code>
+                                    <code
+                                        class="frosh-ai-settings-index__provider-id"
+                                    >{{ provider.id }}</code>
                                     <sw-label
                                         :variant="statusVariant(provider)"
                                         appearance="pill"
@@ -231,17 +227,21 @@
                                         {{ statusLabel(provider) }}
                                     </sw-label>
                                 </div>
-                                <p class="frosh-ai-settings-index__provider-desc">
+                                <p
+                                    class="frosh-ai-settings-index__provider-desc"
+                                >
                                     {{ provider.description }}
                                 </p>
-                                <p class="frosh-ai-settings-index__provider-summary">
+                                <p
+                                    class="frosh-ai-settings-index__provider-summary"
+                                >
                                     {{ provider.summary }}
                                     <span v-if="provider.modelCount">
-                                        · {{ $tc('frosh-ai-settings.list.modelCount', provider.modelCount, { count: provider.modelCount }) }}
-                                    </span>
+    ·
+    {{ $tc('frosh-ai-settings.list.modelCount', provider.modelCount, { count: provider.modelCount }) }}
+</span>
                                 </p>
                             </div>
-
                             <div class="frosh-ai-settings-index__provider-meta">
                                 <span
                                     v-for="method in provider.authMethods"
@@ -251,7 +251,6 @@
                                     {{ authMethodLabel(method) }}
                                 </span>
                             </div>
-
                             <mt-icon
                                 name="regular-chevron-right-xs"
                                 size="12px"
@@ -262,7 +261,6 @@
                 </mt-card>
                 {% endblock %}
             </div>
-
             {% block frosh_ai_settings_index_create_modal %}
             <sw-modal
                 v-if="showCreateModal"
@@ -275,14 +273,12 @@
                     :label="$tc('frosh-ai-settings.compatible.name')"
                     :placeholder="$tc('frosh-ai-settings.compatible.namePlaceholder')"
                 />
-
                 <mt-text-field
                     v-model="createForm.id"
                     :label="$tc('frosh-ai-settings.compatible.id')"
                     :help-text="$tc('frosh-ai-settings.compatible.idHelp')"
                     :placeholder="$tc('frosh-ai-settings.compatible.idPlaceholder')"
                 />
-
                 <mt-text-field
                     v-model="createForm.baseUrl"
                     :label="$tc('frosh-ai-settings.compatible.baseUrl')"
@@ -290,7 +286,6 @@
                     placeholder="http://127.0.0.1:11434/v1"
                     @blur="onCreateConnectionFieldsBlur"
                 />
-
                 <mt-password-field
                     v-model="createForm.apiKey"
                     autocomplete="new-password"
@@ -298,7 +293,6 @@
                     :placeholder="$tc('frosh-ai-settings.compatible.apiKeyPlaceholder')"
                     @blur="onCreateConnectionFieldsBlur"
                 />
-
                 <sw-single-select
                     class="frosh-ai-settings-index__create-model"
                     v-model:value="createForm.defaultModel"
@@ -310,7 +304,6 @@
                     :disabled="!createForm.baseUrl"
                     show-clearable-button
                 />
-
                 <p
                     v-if="createTestMessage"
                     class="frosh-ai-settings-index__create-test-result"
@@ -321,7 +314,6 @@
                 >
                     {{ createTestMessage }}
                 </p>
-
                 <template #modal-footer>
                     <mt-button
                         variant="secondary"

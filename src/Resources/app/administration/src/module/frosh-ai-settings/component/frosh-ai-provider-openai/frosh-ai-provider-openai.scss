@@ -8,7 +8,7 @@
     }
 
     &__hint {
-        color: var(--color-text-secondary-default, #758CA3);
+        color: var(--color-text-secondary-default, #758ca3);
         font-size: 13px;
     }
 
@@ -67,7 +67,7 @@
 
     &__device-waiting {
         margin: 0 0 12px;
-        color: var(--color-text-secondary-default, #758CA3);
+        color: var(--color-text-secondary-default, #758ca3);
         font-size: 13px;
     }
 
@@ -92,7 +92,8 @@
         td {
             text-align: left;
             padding: 10px 12px;
-            border-bottom: 1px solid var(--color-border-primary-default, #d1d9e0);
+            border-bottom: 1px solid
+                var(--color-border-primary-default, #d1d9e0);
             vertical-align: top;
         }
 
@@ -124,7 +125,7 @@
 
     &__model-desc {
         margin-top: 4px;
-        color: var(--color-text-secondary-default, #758CA3);
+        color: var(--color-text-secondary-default, #758ca3);
         font-size: 12px;
         line-height: 1.4;
         max-width: 360px;

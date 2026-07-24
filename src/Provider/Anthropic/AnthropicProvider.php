@@ -21,11 +21,11 @@ final class AnthropicProvider implements AiProviderInterface
 {
     public const ID = 'anthropic';
 
-    private const CONFIG_PREFIX = 'FroshAI.config.';
-
     public const DEFAULT_BASE_URL = 'https://api.anthropic.com';
 
     public const DEFAULT_TEXT_MODEL = 'claude-sonnet-4-5';
+
+    private const CONFIG_PREFIX = 'FroshAI.config.';
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,

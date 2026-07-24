@@ -18,7 +18,6 @@
         <p class="frosh-ai-bulk-generate-modal__language">
             {{ languageHint }}
         </p>
-
         <mt-select
             class="frosh-ai-bulk-generate-modal__tone"
             v-model="tone"
@@ -27,7 +26,6 @@
             :disabled="isSubmitting"
             hide-clearable-button
         />
-
         <mt-number-field
             class="frosh-ai-bulk-generate-modal__max-words"
             v-model="maxWords"
@@ -38,7 +36,6 @@
             :help-text="$tc('frosh-ai-product.bulk.maxWordsHelp')"
             :disabled="isSubmitting"
         />
-
         <p
             v-if="fieldError"
             class="frosh-ai-bulk-generate-modal__error"
@@ -46,22 +43,21 @@
             {{ fieldError }}
         </p>
     </div>
-
     {# Progress phase: poll the bulk job until it reaches a terminal status. #}
     <div
         v-if="phase === 'progress'"
         class="frosh-ai-bulk-generate-modal__body"
     >
         <p class="frosh-ai-bulk-generate-modal__status">
-            {{ $tc('frosh-ai-product.bulk.statusLabel') }}: {{ jobStatusLabel }}
+            {{ $tc('frosh-ai-product.bulk.statusLabel') }}
+            :
+            {{ jobStatusLabel }}
         </p>
-
         <sw-progress-bar
             class="frosh-ai-bulk-generate-modal__progress"
             :value="processed"
             :max-value="total"
         />
-
         <p class="frosh-ai-bulk-generate-modal__counts">
             {{ $tc('frosh-ai-product.bulk.progressCounts', 0, {
                 processed,
@@ -70,14 +66,12 @@
                 failed
             }) }}
         </p>
-
         <p
             v-if="isJobFinished"
             class="frosh-ai-bulk-generate-modal__summary"
         >
             {{ $tc('frosh-ai-product.bulk.summary', 0, { succeeded, failed }) }}
         </p>
-
         <template v-if="isJobFinished && errorEntries.length">
             <p class="frosh-ai-bulk-generate-modal__errors-title">
                 {{ $tc('frosh-ai-product.bulk.errorsTitle') }}
@@ -97,7 +91,6 @@
                 {{ $tc('frosh-ai-product.bulk.moreErrors') }}
             </p>
         </template>
-
         <p
             v-if="fieldError"
             class="frosh-ai-bulk-generate-modal__error"
@@ -105,7 +98,6 @@
             {{ fieldError }}
         </p>
     </div>
-
     <template #modal-footer>
         <mt-button
             variant="secondary"

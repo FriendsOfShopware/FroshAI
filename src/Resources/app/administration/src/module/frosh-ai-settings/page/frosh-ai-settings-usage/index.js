@@ -6,14 +6,9 @@ const { Mixin } = Shopware;
 Shopware.Component.register('frosh-ai-settings-usage', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'acl',
-    ],
+    inject: ['froshAiApiService', 'acl'],
 
-    mixins: [
-        Mixin.getByName('notification'),
-    ],
+    mixins: [Mixin.getByName('notification')],
 
     metaInfo() {
         return {
@@ -66,15 +61,27 @@ Shopware.Component.register('frosh-ai-settings-usage', {
 
         statusOptions() {
             return [
-                { value: 'success', label: this.$tc('frosh-ai-settings.usage.statusSuccess') },
-                { value: 'failed', label: this.$tc('frosh-ai-settings.usage.statusFailed') },
+                {
+                    value: 'success',
+                    label: this.$tc('frosh-ai-settings.usage.statusSuccess'),
+                },
+                {
+                    value: 'failed',
+                    label: this.$tc('frosh-ai-settings.usage.statusFailed'),
+                },
             ];
         },
 
         typeOptions() {
             return [
-                { value: 'chat', label: this.$tc('frosh-ai-settings.usage.typeChat') },
-                { value: 'image', label: this.$tc('frosh-ai-settings.usage.typeImage') },
+                {
+                    value: 'chat',
+                    label: this.$tc('frosh-ai-settings.usage.typeChat'),
+                },
+                {
+                    value: 'image',
+                    label: this.$tc('frosh-ai-settings.usage.typeImage'),
+                },
             ];
         },
 
@@ -142,9 +149,10 @@ Shopware.Component.register('frosh-ai-settings-usage', {
                 if (typeof response.retentionDays === 'number') {
                     this.retentionDays = response.retentionDays;
                     if (!this.purgeOlderDays || this.purgeOlderDays === 90) {
-                        this.purgeOlderDays = response.retentionDays > 0
-                            ? response.retentionDays
-                            : 90;
+                        this.purgeOlderDays =
+                            response.retentionDays > 0
+                                ? response.retentionDays
+                                : 90;
                     }
                 }
             } catch (error) {
@@ -208,7 +216,9 @@ Shopware.Component.register('frosh-ai-settings-usage', {
         async onExport() {
             this.isExporting = true;
             try {
-                const blob = await this.froshAiApiService.usageExport(this.listFilterParams);
+                const blob = await this.froshAiApiService.usageExport(
+                    this.listFilterParams
+                );
                 const url = window.URL.createObjectURL(blob);
                 const link = document.createElement('a');
                 const stamp = new Date().toISOString().slice(0, 10);
@@ -236,7 +246,11 @@ Shopware.Component.register('frosh-ai-settings-usage', {
             }
 
             // eslint-disable-next-line no-alert
-            if (!window.confirm(this.$tc('frosh-ai-settings.usage.purgeConfirm'))) {
+            if (
+                !window.confirm(
+                    this.$tc('frosh-ai-settings.usage.purgeConfirm')
+                )
+            ) {
                 return;
             }
 
@@ -269,21 +283,33 @@ Shopware.Component.register('frosh-ai-settings-usage', {
             }
 
             // eslint-disable-next-line no-alert
-            if (!window.confirm(this.$tc('frosh-ai-settings.usage.purgeOlderConfirm', 0, { days }))) {
+            if (
+                !window.confirm(
+                    this.$tc('frosh-ai-settings.usage.purgeOlderConfirm', 0, {
+                        days,
+                    })
+                )
+            ) {
                 return;
             }
 
             this.isPurging = true;
             try {
-                const result = await this.froshAiApiService.purgeUsage({ olderThanDays: days });
+                const result = await this.froshAiApiService.purgeUsage({
+                    olderThanDays: days,
+                });
                 this.page = 1;
                 this.expandedIds = {};
                 await this.loadUsage();
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-ai-settings.usage.purgeOlderSuccess', 0, {
-                        count: result.deleted ?? 0,
-                        days,
-                    }),
+                    message: this.$tc(
+                        'frosh-ai-settings.usage.purgeOlderSuccess',
+                        0,
+                        {
+                            count: result.deleted ?? 0,
+                            days,
+                        }
+                    ),
                 });
             } catch (error) {
                 this.createNotificationError({

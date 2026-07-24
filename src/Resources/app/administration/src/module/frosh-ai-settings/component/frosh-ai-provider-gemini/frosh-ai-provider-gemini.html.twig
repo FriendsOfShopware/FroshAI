@@ -5,10 +5,11 @@
         :title="$tc('frosh-ai-settings.gemini.cardTitle')"
         :subtitle="$tc('frosh-ai-settings.gemini.cardSubtitle')"
     >
-        <p class="frosh-ai-provider-gemini__hint frosh-ai-provider-gemini__field">
+        <p
+            class="frosh-ai-provider-gemini__hint frosh-ai-provider-gemini__field"
+        >
             {{ $tc('frosh-ai-settings.gemini.help') }}
         </p>
-
         <mt-password-field
             class="frosh-ai-provider-gemini__field"
             v-model="geminiApiKey"
@@ -19,7 +20,6 @@
                 : $tc('frosh-ai-settings.gemini.apiKeyPlaceholder')"
             :disabled="!canEdit"
         />
-
         <mt-text-field
             class="frosh-ai-provider-gemini__field"
             v-model="geminiBaseUrl"
@@ -27,7 +27,6 @@
             :help-text="$tc('frosh-ai-settings.gemini.baseUrlHelp')"
             :disabled="!canEdit"
         />
-
         <sw-single-select
             class="frosh-ai-provider-gemini__field"
             v-model:value="geminiDefaultModel"
@@ -38,7 +37,6 @@
             :disabled="!canEdit"
             show-clearable-button
         />
-
         <sw-single-select
             class="frosh-ai-provider-gemini__field"
             v-model:value="geminiDefaultImageModel"
@@ -49,7 +47,6 @@
             :disabled="!canEdit"
             show-clearable-button
         />
-
         <div class="frosh-ai-provider-gemini__actions">
             <mt-button
                 variant="secondary"

@@ -1,8 +1,6 @@
-{#
-  Overrides the description editor block of Shopware's `sw-category-detail-menu`
+{# Overrides the description editor block of Shopware's `sw-category-detail-menu`
   component (where the category description field lives in Shopware 6.7) to add
-  a "Generate description with AI" trigger directly above it.
-#}
+  a "Generate description with AI" trigger directly above it. #}
 {% block sw_category_detail_menu_description %}
 <div
     v-if="froshAiAnyAvailable"
@@ -19,12 +17,11 @@
     </mt-button>
 </div>
 
-{% parent %}
+{% parent() %}
 
-{#
-  Mount modal only while open. Parent v-if destroys the whole component after close,
-  which is safer with sw-modal (it appends itself to document.body).
-#}
+{# Mount modal only while open. Parent v-if destroys the whole component after close,
+  which is safer with sw-modal (it appends itself to document.body). #}
+
 <frosh-ai-category-generate-modal
     v-if="froshAiShowGenerateModal && category"
     :category="category"

@@ -16,14 +16,9 @@ const STORAGE_PREFIX = 'frosh-ai.manufacturer-generate';
 Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'acl',
-    ],
+    inject: ['froshAiApiService', 'acl'],
 
-    mixins: [
-        Mixin.getByName('notification'),
-    ],
+    mixins: [Mixin.getByName('notification')],
 
     props: {
         manufacturer: {
@@ -37,10 +32,7 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
         },
     },
 
-    emits: [
-        'close',
-        'generated',
-    ],
+    emits: ['close', 'generated'],
 
     data() {
         return {
@@ -61,7 +53,9 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
         canEdit() {
             // Assumption: 'product_manufacturer.editor' is the Shopware acl key used
             // by the manufacturer module (same key as the trigger in sw-manufacturer-detail).
-            return this.allowEdit && this.acl.can('product_manufacturer.editor');
+            return (
+                this.allowEdit && this.acl.can('product_manufacturer.editor')
+            );
         },
 
         storageKey() {
@@ -77,27 +71,43 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
             }
 
             return [
-                { value: 'professional', label: this.$tc('frosh-ai-product.modal.tones.professional') },
-                { value: 'casual', label: this.$tc('frosh-ai-product.modal.tones.casual') },
-                { value: 'luxury', label: this.$tc('frosh-ai-product.modal.tones.luxury') },
-                { value: 'technical', label: this.$tc('frosh-ai-product.modal.tones.technical') },
-                { value: 'playful', label: this.$tc('frosh-ai-product.modal.tones.playful') },
+                {
+                    value: 'professional',
+                    label: this.$tc(
+                        'frosh-ai-product.modal.tones.professional'
+                    ),
+                },
+                {
+                    value: 'casual',
+                    label: this.$tc('frosh-ai-product.modal.tones.casual'),
+                },
+                {
+                    value: 'luxury',
+                    label: this.$tc('frosh-ai-product.modal.tones.luxury'),
+                },
+                {
+                    value: 'technical',
+                    label: this.$tc('frosh-ai-product.modal.tones.technical'),
+                },
+                {
+                    value: 'playful',
+                    label: this.$tc('frosh-ai-product.modal.tones.playful'),
+                },
             ];
         },
 
         contentLanguage() {
             const storeLanguage = Shopware.Store.get('context')?.api?.language;
-            const languageId = Shopware.Context?.api?.languageId
-                || storeLanguage?.id
-                || null;
+            const languageId =
+                Shopware.Context?.api?.languageId || storeLanguage?.id || null;
 
-            const locale = storeLanguage?.translationCode?.code
-                || storeLanguage?.locale?.code
-                || null;
+            const locale =
+                storeLanguage?.translationCode?.code ||
+                storeLanguage?.locale?.code ||
+                null;
 
-            const name = storeLanguage?.name
-                || storeLanguage?.translated?.name
-                || null;
+            const name =
+                storeLanguage?.name || storeLanguage?.translated?.name || null;
 
             return {
                 id: languageId,
@@ -109,10 +119,18 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
         languageHint() {
             const { locale, name } = this.contentLanguage;
             if (name && locale) {
-                return this.$tc('frosh-ai-manufacturer.modal.languageHintNamed', 0, { name, locale });
+                return this.$tc(
+                    'frosh-ai-manufacturer.modal.languageHintNamed',
+                    0,
+                    { name, locale }
+                );
             }
             if (locale) {
-                return this.$tc('frosh-ai-manufacturer.modal.languageHintLocale', 0, { locale });
+                return this.$tc(
+                    'frosh-ai-manufacturer.modal.languageHintLocale',
+                    0,
+                    { locale }
+                );
             }
 
             return this.$tc('frosh-ai-manufacturer.modal.languageHintFallback');
@@ -121,8 +139,12 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
         descriptionHasContent() {
             const manufacturer = this.manufacturer || {};
             const plain = String(
-                manufacturer.description || manufacturer.translated?.description || '',
-            ).replace(/<[^>]+>/g, '').trim();
+                manufacturer.description ||
+                    manufacturer.translated?.description ||
+                    ''
+            )
+                .replace(/<[^>]+>/g, '')
+                .trim();
 
             return plain !== '';
         },
@@ -137,7 +159,8 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
 
         hasSeedData() {
             const manufacturer = this.manufacturer || {};
-            const name = manufacturer.name || manufacturer.translated?.name || '';
+            const name =
+                manufacturer.name || manufacturer.translated?.name || '';
 
             return String(name).trim() !== '';
         },
@@ -199,12 +222,12 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
         async loadStatus() {
             this.isLoadingStatus = true;
             try {
-                const status = await this.froshAiApiService.manufacturerDescriptionStatus();
+                const status =
+                    await this.froshAiApiService.manufacturerDescriptionStatus();
                 this.descriptionEnabled = !!status.enabled;
                 this.tones = Array.isArray(status.tones) ? status.tones : [];
-                const defaultTone = status.defaultTone
-                    || this.tones[0]?.id
-                    || 'professional';
+                const defaultTone =
+                    status.defaultTone || this.tones[0]?.id || 'professional';
                 this.defaultTone = defaultTone;
                 this.tone = defaultTone;
             } catch (error) {
@@ -245,11 +268,14 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
 
         persistPreferences() {
             try {
-                window.localStorage.setItem(this.storageKey, JSON.stringify({
-                    fillEmptyOnly: this.fillEmptyOnly,
-                    tone: this.tone,
-                    maxWords: this.maxWords,
-                }));
+                window.localStorage.setItem(
+                    this.storageKey,
+                    JSON.stringify({
+                        fillEmptyOnly: this.fillEmptyOnly,
+                        tone: this.tone,
+                        maxWords: this.maxWords,
+                    })
+                );
             } catch (e) {
                 // ignore
             }
@@ -265,20 +291,22 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
 
         buildPayload() {
             const manufacturer = this.manufacturer || {};
-            const name = manufacturer.name
-                ?? manufacturer.translated?.name
-                ?? '';
+            const name =
+                manufacturer.name ?? manufacturer.translated?.name ?? '';
 
             const contentLanguage = this.contentLanguage;
-            const extraInstructions = String(this.extraInstructions || '').trim();
+            const extraInstructions = String(
+                this.extraInstructions || ''
+            ).trim();
 
             return {
                 manufacturerId: manufacturer.id || null,
                 name,
                 link: manufacturer.link || null,
-                existingDescription: manufacturer.description
-                    ?? manufacturer.translated?.description
-                    ?? null,
+                existingDescription:
+                    manufacturer.description ??
+                    manufacturer.translated?.description ??
+                    null,
                 tone: this.tone || this.defaultTone,
                 languageId: contentLanguage.id,
                 language: contentLanguage.locale,
@@ -289,11 +317,13 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
         },
 
         languageLabel(result) {
-            return result?.languageName
-                || result?.language
-                || this.contentLanguage.name
-                || this.contentLanguage.locale
-                || '—';
+            return (
+                result?.languageName ||
+                result?.language ||
+                this.contentLanguage.name ||
+                this.contentLanguage.locale ||
+                '—'
+            );
         },
 
         confirmOverwriteIfNeeded() {
@@ -303,7 +333,7 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
 
             // eslint-disable-next-line no-alert
             return window.confirm(
-                this.$tc('frosh-ai-manufacturer.modal.overwriteConfirm'),
+                this.$tc('frosh-ai-manufacturer.modal.overwriteConfirm')
             );
         },
 
@@ -321,20 +351,28 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
             this.fieldError = null;
 
             try {
-                const result = await this.froshAiApiService.generateManufacturerDescription(
-                    this.buildPayload(),
-                );
+                const result =
+                    await this.froshAiApiService.generateManufacturerDescription(
+                        this.buildPayload()
+                    );
                 if (!result.success || !result.description) {
-                    throw new Error(result.error || this.$tc('frosh-ai-manufacturer.modal.error'));
+                    throw new Error(
+                        result.error ||
+                            this.$tc('frosh-ai-manufacturer.modal.error')
+                    );
                 }
 
                 // Snapshot everything needed after close (parent v-if destroys this component).
                 const description = result.description;
                 const manufacturerRef = this.manufacturer;
-                const successMessage = this.$tc('frosh-ai-manufacturer.modal.success', 0, {
-                    model: result.model || '—',
-                    language: this.languageLabel(result),
-                });
+                const successMessage = this.$tc(
+                    'frosh-ai-manufacturer.modal.success',
+                    0,
+                    {
+                        model: result.model || '—',
+                        language: this.languageLabel(result),
+                    }
+                );
 
                 this.isGenerating = false;
                 this.persistPreferences();
@@ -347,8 +385,12 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
                 window.setTimeout(() => {
                     if (manufacturerRef && description) {
                         manufacturerRef.description = description;
-                        if (manufacturerRef.translated && typeof manufacturerRef.translated === 'object') {
-                            manufacturerRef.translated.description = description;
+                        if (
+                            manufacturerRef.translated &&
+                            typeof manufacturerRef.translated === 'object'
+                        ) {
+                            manufacturerRef.translated.description =
+                                description;
                         }
                     }
 
@@ -363,9 +405,10 @@ Shopware.Component.register('frosh-ai-manufacturer-generate-modal', {
                     }
                 }, 450);
             } catch (error) {
-                this.fieldError = error?.response?.data?.error
-                    || error?.message
-                    || this.$tc('frosh-ai-manufacturer.modal.error');
+                this.fieldError =
+                    error?.response?.data?.error ||
+                    error?.message ||
+                    this.$tc('frosh-ai-manufacturer.modal.error');
                 this.createNotificationError({
                     message: this.fieldError,
                 });

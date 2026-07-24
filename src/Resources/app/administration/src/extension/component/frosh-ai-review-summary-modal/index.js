@@ -14,9 +14,7 @@ import './frosh-ai-review-summary-modal.scss';
 Shopware.Component.register('frosh-ai-review-summary-modal', {
     template,
 
-    inject: [
-        'froshAiApiService',
-    ],
+    inject: ['froshAiApiService'],
 
     props: {
         productId: {
@@ -25,9 +23,7 @@ Shopware.Component.register('frosh-ai-review-summary-modal', {
         },
     },
 
-    emits: [
-        'close',
-    ],
+    emits: ['close'],
 
     data() {
         return {
@@ -72,24 +68,34 @@ Shopware.Component.register('frosh-ai-review-summary-modal', {
             this.fieldError = null;
 
             try {
-                const result = await this.froshAiApiService.productReviewSummary(this.productId);
+                const result =
+                    await this.froshAiApiService.productReviewSummary(
+                        this.productId
+                    );
 
                 if (!result.success) {
-                    throw new Error(result.error || this.$tc('frosh-ai-review.modal.error'));
+                    throw new Error(
+                        result.error || this.$tc('frosh-ai-review.modal.error')
+                    );
                 }
 
                 this.summary = result.summary || null;
                 this.pros = Array.isArray(result.pros) ? result.pros : [];
                 this.cons = Array.isArray(result.cons) ? result.cons : [];
                 this.themes = Array.isArray(result.themes) ? result.themes : [];
-                this.reviewCount = Number.isFinite(result.reviewCount) ? result.reviewCount : null;
-                this.averageRating = Number.isFinite(result.averageRating) ? result.averageRating : null;
+                this.reviewCount = Number.isFinite(result.reviewCount)
+                    ? result.reviewCount
+                    : null;
+                this.averageRating = Number.isFinite(result.averageRating)
+                    ? result.averageRating
+                    : null;
                 this.provider = result.provider || null;
                 this.model = result.model || null;
             } catch (error) {
-                this.fieldError = error?.response?.data?.error
-                    || error?.message
-                    || this.$tc('frosh-ai-review.modal.error');
+                this.fieldError =
+                    error?.response?.data?.error ||
+                    error?.message ||
+                    this.$tc('frosh-ai-review.modal.error');
             } finally {
                 this.isLoading = false;
             }
