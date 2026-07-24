@@ -231,17 +231,6 @@ final class AiClient
         return $this->hasImageCapableProvider($salesChannelId);
     }
 
-    private function hasImageCapableProvider(?string $salesChannelId = null): bool
-    {
-        foreach ($this->providers->configured($salesChannelId) as $provider) {
-            if (\in_array(Capability::ImageGeneration, $provider->getCapabilities(), true)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     public function featureFlags(): FeatureFlags
     {
         return $this->featureFlags;
@@ -271,5 +260,16 @@ final class AiClient
     public function getCatalog(): ModelCatalogInterface
     {
         return $this->catalog;
+    }
+
+    private function hasImageCapableProvider(?string $salesChannelId = null): bool
+    {
+        foreach ($this->providers->configured($salesChannelId) as $provider) {
+            if (\in_array(Capability::ImageGeneration, $provider->getCapabilities(), true)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

@@ -6,14 +6,9 @@ const { Mixin } = Shopware;
 Shopware.Component.register('frosh-ai-settings-product', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'acl',
-    ],
+    inject: ['froshAiApiService', 'acl'],
 
-    mixins: [
-        Mixin.getByName('notification'),
-    ],
+    mixins: [Mixin.getByName('notification')],
 
     metaInfo() {
         return {
@@ -55,7 +50,9 @@ Shopware.Component.register('frosh-ai-settings-product', {
                 await this.loadProductTones();
             } catch (error) {
                 this.createNotificationError({
-                    message: this.$tc('frosh-ai-settings.notifications.loadError'),
+                    message: this.$tc(
+                        'frosh-ai-settings.notifications.loadError'
+                    ),
                 });
             } finally {
                 this.isLoading = false;
@@ -64,11 +61,16 @@ Shopware.Component.register('frosh-ai-settings-product', {
 
         async loadProductTones() {
             try {
-                const response = await this.froshAiApiService.getProductDescriptionTones();
+                const response =
+                    await this.froshAiApiService.getProductDescriptionTones();
                 this.applyProductTones(response);
             } catch (error) {
                 this.productTones = [
-                    { id: 'professional', label: 'Professional', instruction: '' },
+                    {
+                        id: 'professional',
+                        label: 'Professional',
+                        instruction: '',
+                    },
                     { id: 'casual', label: 'Casual', instruction: '' },
                     { id: 'luxury', label: 'Luxury', instruction: '' },
                     { id: 'technical', label: 'Technical', instruction: '' },
@@ -85,9 +87,10 @@ Shopware.Component.register('frosh-ai-settings-product', {
                 label: tone.label || tone.id || '',
                 instruction: tone.instruction || '',
             }));
-            this.productDefaultTone = response?.defaultTone
-                || this.productTones[0]?.id
-                || 'professional';
+            this.productDefaultTone =
+                response?.defaultTone ||
+                this.productTones[0]?.id ||
+                'professional';
         },
 
         onAddProductTone() {
@@ -115,22 +118,24 @@ Shopware.Component.register('frosh-ai-settings-product', {
 
             this.isSavingTones = true;
             try {
-                const response = await this.froshAiApiService.saveProductDescriptionTones({
-                    tones: this.productTones.map((tone) => ({
-                        id: tone.id,
-                        label: tone.label,
-                        instruction: tone.instruction,
-                    })),
-                    defaultTone: this.productDefaultTone,
-                });
+                const response =
+                    await this.froshAiApiService.saveProductDescriptionTones({
+                        tones: this.productTones.map((tone) => ({
+                            id: tone.id,
+                            label: tone.label,
+                            instruction: tone.instruction,
+                        })),
+                        defaultTone: this.productDefaultTone,
+                    });
                 this.applyProductTones(response);
                 this.createNotificationSuccess({
                     message: this.$tc('frosh-ai-settings.tones.saveSuccess'),
                 });
             } catch (error) {
                 this.createNotificationError({
-                    message: error?.response?.data?.error
-                        || this.$tc('frosh-ai-settings.tones.saveError'),
+                    message:
+                        error?.response?.data?.error ||
+                        this.$tc('frosh-ai-settings.tones.saveError'),
                 });
             } finally {
                 this.isSavingTones = false;
@@ -144,15 +149,17 @@ Shopware.Component.register('frosh-ai-settings-product', {
 
             this.isResettingTones = true;
             try {
-                const response = await this.froshAiApiService.resetProductDescriptionTones();
+                const response =
+                    await this.froshAiApiService.resetProductDescriptionTones();
                 this.applyProductTones(response);
                 this.createNotificationSuccess({
                     message: this.$tc('frosh-ai-settings.tones.resetSuccess'),
                 });
             } catch (error) {
                 this.createNotificationError({
-                    message: error?.response?.data?.error
-                        || this.$tc('frosh-ai-settings.tones.resetError'),
+                    message:
+                        error?.response?.data?.error ||
+                        this.$tc('frosh-ai-settings.tones.resetError'),
                 });
             } finally {
                 this.isResettingTones = false;

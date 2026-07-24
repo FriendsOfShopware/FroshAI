@@ -6,14 +6,9 @@ const { Mixin } = Shopware;
 Shopware.Component.register('frosh-ai-settings-playground', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'acl',
-    ],
+    inject: ['froshAiApiService', 'acl'],
 
-    mixins: [
-        Mixin.getByName('notification'),
-    ],
+    mixins: [Mixin.getByName('notification')],
 
     metaInfo() {
         return {
@@ -32,7 +27,8 @@ Shopware.Component.register('frosh-ai-settings-playground', {
             mode: 'text', // text | image | image-edit
             providerId: null,
             modelId: null,
-            systemPrompt: 'You are a helpful assistant for a Shopware merchant.',
+            systemPrompt:
+                'You are a helpful assistant for a Shopware merchant.',
             userPrompt: '',
             temperature: 0.7,
             maxTokens: 512,
@@ -63,7 +59,10 @@ Shopware.Component.register('frosh-ai-settings-playground', {
 
         modeOptions() {
             const options = [
-                { value: 'text', label: this.$tc('frosh-ai-settings.playground.modeText') },
+                {
+                    value: 'text',
+                    label: this.$tc('frosh-ai-settings.playground.modeText'),
+                },
             ];
             if (this.imageFeatureEnabled) {
                 options.push({
@@ -74,7 +73,9 @@ Shopware.Component.register('frosh-ai-settings-playground', {
             if (this.imageEditFeatureEnabled) {
                 options.push({
                     value: 'image-edit',
-                    label: this.$tc('frosh-ai-settings.playground.modeImageEdit'),
+                    label: this.$tc(
+                        'frosh-ai-settings.playground.modeImageEdit'
+                    ),
                 });
             }
 
@@ -99,7 +100,10 @@ Shopware.Component.register('frosh-ai-settings-playground', {
                     return true;
                 }
 
-                return this.providerSupportsCapability(provider, 'image_generation');
+                return this.providerSupportsCapability(
+                    provider,
+                    'image_generation'
+                );
             });
         },
 
@@ -122,7 +126,10 @@ Shopware.Component.register('frosh-ai-settings-playground', {
                 };
             });
 
-            if (this.modelId && !options.some((o) => o.value === this.modelId)) {
+            if (
+                this.modelId &&
+                !options.some((o) => o.value === this.modelId)
+            ) {
                 options.unshift({ value: this.modelId, label: this.modelId });
             }
 
@@ -130,7 +137,11 @@ Shopware.Component.register('frosh-ai-settings-playground', {
         },
 
         canSend() {
-            if (!this.canEdit || this.isSending || this.userPrompt.trim() === '') {
+            if (
+                !this.canEdit ||
+                this.isSending ||
+                this.userPrompt.trim() === ''
+            ) {
                 return false;
             }
             if (this.isImageEditMode && !this.sourceImageDataUri) {
@@ -182,9 +193,12 @@ Shopware.Component.register('frosh-ai-settings-playground', {
 
     methods: {
         providerSupportsCapability(provider, capability) {
-            const labels = provider.capabilityLabels || provider.capabilities || [];
+            const labels =
+                provider.capabilityLabels || provider.capabilities || [];
             if (!labels.length) {
-                return capability === 'text_generation' || provider.id === 'openai';
+                return (
+                    capability === 'text_generation' || provider.id === 'openai'
+                );
             }
 
             return labels.includes(capability);
@@ -213,20 +227,27 @@ Shopware.Component.register('frosh-ai-settings-playground', {
                 const status = await this.froshAiApiService.status();
                 this.providers = status.providers || [];
                 this.defaults = status.defaults || {};
-                this.imageFeatureEnabled = this.resolveFeatureEnabled(status, 'image_generation')
-                    && status.imageGenerationAvailable !== false;
-                this.imageEditFeatureEnabled = this.resolveFeatureEnabled(status, 'image_edit')
-                    && status.imageEditAvailable !== false;
+                this.imageFeatureEnabled =
+                    this.resolveFeatureEnabled(status, 'image_generation') &&
+                    status.imageGenerationAvailable !== false;
+                this.imageEditFeatureEnabled =
+                    this.resolveFeatureEnabled(status, 'image_edit') &&
+                    status.imageEditAvailable !== false;
                 if (this.mode === 'image' && !this.imageFeatureEnabled) {
                     this.mode = 'text';
                 }
-                if (this.mode === 'image-edit' && !this.imageEditFeatureEnabled) {
+                if (
+                    this.mode === 'image-edit' &&
+                    !this.imageEditFeatureEnabled
+                ) {
                     this.mode = 'text';
                 }
                 this.applyDefaultSelection();
             } catch (error) {
                 this.createNotificationError({
-                    message: this.$tc('frosh-ai-settings.notifications.loadError'),
+                    message: this.$tc(
+                        'frosh-ai-settings.notifications.loadError'
+                    ),
                 });
             } finally {
                 this.isLoading = false;
@@ -234,11 +255,16 @@ Shopware.Component.register('frosh-ai-settings-playground', {
         },
 
         applyDefaultSelection() {
-            const capability = this.isImageMode ? 'image_generation' : 'text_generation';
+            const capability = this.isImageMode
+                ? 'image_generation'
+                : 'text_generation';
             const shopDefault = this.defaults[capability] || {};
 
-            if (shopDefault.provider
-                && this.configuredProviders.some((p) => p.id === shopDefault.provider)
+            if (
+                shopDefault.provider &&
+                this.configuredProviders.some(
+                    (p) => p.id === shopDefault.provider
+                )
             ) {
                 this.providerId = shopDefault.provider;
                 this.modelId = shopDefault.model || null;
@@ -266,7 +292,9 @@ Shopware.Component.register('frosh-ai-settings-playground', {
         },
 
         async loadModels(providerId) {
-            const capability = this.isImageMode ? 'image_generation' : 'text_generation';
+            const capability = this.isImageMode
+                ? 'image_generation'
+                : 'text_generation';
 
             try {
                 if (String(providerId).startsWith('compat.')) {
@@ -275,41 +303,57 @@ Shopware.Component.register('frosh-ai-settings-playground', {
                         this.modelId = null;
                         return;
                     }
-                    const endpointId = String(providerId).replace(/^compat\./, '');
-                    const response = await this.froshAiApiService.compatibleEndpointModels(endpointId);
+                    const endpointId = String(providerId).replace(
+                        /^compat\./,
+                        ''
+                    );
+                    const response =
+                        await this.froshAiApiService.compatibleEndpointModels(
+                            endpointId
+                        );
                     this.models = response.models || [];
                     this.modelsSource = 'compatible';
                 } else {
-                    const modelsDevId = this.providers.find((p) => p.id === providerId)?.modelsDevId
-                        || providerId;
+                    const modelsDevId =
+                        this.providers.find((p) => p.id === providerId)
+                            ?.modelsDevId || providerId;
                     const source = this.isImageMode
                         ? 'catalog'
-                        : (providerId === 'openai' ? 'auto' : 'catalog');
+                        : providerId === 'openai'
+                          ? 'auto'
+                          : 'catalog';
                     const response = await this.froshAiApiService.models(
                         modelsDevId,
                         capability,
-                        source,
+                        source
                     );
                     this.models = response.models || [];
                     this.modelsSource = response.source || 'catalog';
                 }
 
-                if (this.modelId && this.models.some((m) => m.id === this.modelId)) {
+                if (
+                    this.modelId &&
+                    this.models.some((m) => m.id === this.modelId)
+                ) {
                     return;
                 }
 
                 const shopDefault = this.defaults[capability] || {};
                 if (
-                    shopDefault.provider === providerId
-                    && shopDefault.model
-                    && this.models.some((m) => m.id === shopDefault.model)
+                    shopDefault.provider === providerId &&
+                    shopDefault.model &&
+                    this.models.some((m) => m.id === shopDefault.model)
                 ) {
                     this.modelId = shopDefault.model;
                     return;
                 }
 
-                const provider = this.providers.find((p) => p.id === providerId);
-                const preferred = !this.isImageMode ? provider?.status?.defaultModel : null;
+                const provider = this.providers.find(
+                    (p) => p.id === providerId
+                );
+                const preferred = !this.isImageMode
+                    ? provider?.status?.defaultModel
+                    : null;
                 if (preferred && this.models.some((m) => m.id === preferred)) {
                     this.modelId = preferred;
                     return;
@@ -322,7 +366,9 @@ Shopware.Component.register('frosh-ai-settings-playground', {
         },
 
         formatNumber(value) {
-            return new Intl.NumberFormat(undefined, { notation: 'compact' }).format(value);
+            return new Intl.NumberFormat(undefined, {
+                notation: 'compact',
+            }).format(value);
         },
 
         async onSend() {
@@ -341,9 +387,10 @@ Shopware.Component.register('frosh-ai-settings-playground', {
                     await this.sendText();
                 }
             } catch (error) {
-                this.error = error?.response?.data?.error
-                    || error?.message
-                    || this.$tc('frosh-ai-settings.playground.sendError');
+                this.error =
+                    error?.response?.data?.error ||
+                    error?.message ||
+                    this.$tc('frosh-ai-settings.playground.sendError');
             } finally {
                 this.isSending = false;
             }
@@ -360,7 +407,9 @@ Shopware.Component.register('frosh-ai-settings-playground', {
             });
 
             if (!response.success) {
-                this.error = response.error || this.$tc('frosh-ai-settings.playground.sendError');
+                this.error =
+                    response.error ||
+                    this.$tc('frosh-ai-settings.playground.sendError');
                 return;
             }
 
@@ -379,16 +428,21 @@ Shopware.Component.register('frosh-ai-settings-playground', {
 
             if (this.isImageEditMode) {
                 if (!this.sourceImageDataUri) {
-                    this.error = this.$tc('frosh-ai-settings.playground.needSourceImage');
+                    this.error = this.$tc(
+                        'frosh-ai-settings.playground.needSourceImage'
+                    );
                     return;
                 }
                 payload.sourceImages = [{ dataUri: this.sourceImageDataUri }];
             }
 
-            const response = await this.froshAiApiService.playgroundImage(payload);
+            const response =
+                await this.froshAiApiService.playgroundImage(payload);
 
             if (!response.success) {
-                this.error = response.error || this.$tc('frosh-ai-settings.playground.sendError');
+                this.error =
+                    response.error ||
+                    this.$tc('frosh-ai-settings.playground.sendError');
                 return;
             }
 
@@ -416,26 +470,33 @@ Shopware.Component.register('frosh-ai-settings-playground', {
             }
             if (!String(file.type || '').startsWith('image/')) {
                 this.createNotificationError({
-                    message: this.$tc('frosh-ai-settings.playground.invalidImageFile'),
+                    message: this.$tc(
+                        'frosh-ai-settings.playground.invalidImageFile'
+                    ),
                 });
                 return;
             }
             const maxBytes = 10 * 1024 * 1024;
             if (file.size > maxBytes) {
                 this.createNotificationError({
-                    message: this.$tc('frosh-ai-settings.playground.imageTooLarge'),
+                    message: this.$tc(
+                        'frosh-ai-settings.playground.imageTooLarge'
+                    ),
                 });
                 return;
             }
 
             const reader = new FileReader();
             reader.onload = () => {
-                this.sourceImageDataUri = typeof reader.result === 'string' ? reader.result : null;
+                this.sourceImageDataUri =
+                    typeof reader.result === 'string' ? reader.result : null;
                 this.sourceImageName = file.name || 'source';
             };
             reader.onerror = () => {
                 this.createNotificationError({
-                    message: this.$tc('frosh-ai-settings.playground.imageReadError'),
+                    message: this.$tc(
+                        'frosh-ai-settings.playground.imageReadError'
+                    ),
                 });
             };
             reader.readAsDataURL(file);
@@ -462,7 +523,9 @@ Shopware.Component.register('frosh-ai-settings-playground', {
             const first = this.resultImages[0];
             if (!first?.b64Json && !first?.dataUri) {
                 this.createNotificationError({
-                    message: this.$tc('frosh-ai-settings.playground.saveMediaError'),
+                    message: this.$tc(
+                        'frosh-ai-settings.playground.saveMediaError'
+                    ),
                 });
                 return;
             }
@@ -480,15 +543,20 @@ Shopware.Component.register('frosh-ai-settings-playground', {
                     throw new Error(response.error || 'save failed');
                 }
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-ai-settings.playground.saveMediaSuccess', 0, {
-                        fileName: response.fileName || response.mediaId,
-                    }),
+                    message: this.$tc(
+                        'frosh-ai-settings.playground.saveMediaSuccess',
+                        0,
+                        {
+                            fileName: response.fileName || response.mediaId,
+                        }
+                    ),
                 });
             } catch (error) {
                 this.createNotificationError({
-                    message: error?.response?.data?.error
-                        || error?.message
-                        || this.$tc('frosh-ai-settings.playground.saveMediaError'),
+                    message:
+                        error?.response?.data?.error ||
+                        error?.message ||
+                        this.$tc('frosh-ai-settings.playground.saveMediaError'),
                 });
             } finally {
                 this.isSavingMedia = false;
@@ -502,7 +570,8 @@ Shopware.Component.register('frosh-ai-settings-playground', {
 
         onResetPrompt() {
             this.userPrompt = '';
-            this.systemPrompt = 'You are a helpful assistant for a Shopware merchant.';
+            this.systemPrompt =
+                'You are a helpful assistant for a Shopware merchant.';
             this.temperature = 0.7;
             this.maxTokens = 512;
             this.imageSize = '1024x1024';

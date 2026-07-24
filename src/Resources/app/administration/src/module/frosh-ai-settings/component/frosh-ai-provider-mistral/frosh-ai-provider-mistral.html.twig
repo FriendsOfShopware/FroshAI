@@ -5,10 +5,11 @@
         :title="$tc('frosh-ai-settings.mistral.cardTitle')"
         :subtitle="$tc('frosh-ai-settings.mistral.cardSubtitle')"
     >
-        <p class="frosh-ai-provider-mistral__hint frosh-ai-provider-mistral__field">
+        <p
+            class="frosh-ai-provider-mistral__hint frosh-ai-provider-mistral__field"
+        >
             {{ $tc('frosh-ai-settings.mistral.help') }}
         </p>
-
         <mt-password-field
             class="frosh-ai-provider-mistral__field"
             v-model="mistralApiKey"
@@ -19,7 +20,6 @@
                 : $tc('frosh-ai-settings.mistral.apiKeyPlaceholder')"
             :disabled="!canEdit"
         />
-
         <mt-text-field
             class="frosh-ai-provider-mistral__field"
             v-model="mistralBaseUrl"
@@ -27,7 +27,6 @@
             :help-text="$tc('frosh-ai-settings.mistral.baseUrlHelp')"
             :disabled="!canEdit"
         />
-
         <sw-single-select
             class="frosh-ai-provider-mistral__field"
             v-model:value="mistralDefaultModel"
@@ -38,7 +37,6 @@
             :disabled="!canEdit"
             show-clearable-button
         />
-
         <div class="frosh-ai-provider-mistral__actions">
             <mt-button
                 variant="secondary"

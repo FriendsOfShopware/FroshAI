@@ -16,7 +16,7 @@
         margin: 0 0 16px;
         font-size: 12px;
         line-height: 1.4;
-        color: var(--color-text-secondary-default, #758CA3);
+        color: var(--color-text-secondary-default, #758ca3);
     }
 
     &__section {
@@ -28,7 +28,7 @@
         margin-bottom: 8px;
         font-size: 12px;
         font-weight: 600;
-        color: var(--color-text-secondary-default, #758CA3);
+        color: var(--color-text-secondary-default, #758ca3);
     }
 
     &__fields {
@@ -70,7 +70,7 @@
     }
 
     &__hint {
-        color: var(--color-text-secondary-default, #758CA3);
+        color: var(--color-text-secondary-default, #758ca3);
         font-size: 12px;
     }
 
@@ -79,6 +79,6 @@
     }
 
     &__empty {
-        color: var(--color-text-secondary-default, #758CA3);
+        color: var(--color-text-secondary-default, #758ca3);
     }
 }

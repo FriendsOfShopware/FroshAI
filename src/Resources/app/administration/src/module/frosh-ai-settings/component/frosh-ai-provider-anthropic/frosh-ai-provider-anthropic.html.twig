@@ -5,10 +5,11 @@
         :title="$tc('frosh-ai-settings.anthropic.cardTitle')"
         :subtitle="$tc('frosh-ai-settings.anthropic.cardSubtitle')"
     >
-        <p class="frosh-ai-provider-anthropic__hint frosh-ai-provider-anthropic__field">
+        <p
+            class="frosh-ai-provider-anthropic__hint frosh-ai-provider-anthropic__field"
+        >
             {{ $tc('frosh-ai-settings.anthropic.help') }}
         </p>
-
         <mt-password-field
             class="frosh-ai-provider-anthropic__field"
             v-model="anthropicApiKey"
@@ -19,7 +20,6 @@
                 : $tc('frosh-ai-settings.anthropic.apiKeyPlaceholder')"
             :disabled="!canEdit"
         />
-
         <mt-text-field
             class="frosh-ai-provider-anthropic__field"
             v-model="anthropicBaseUrl"
@@ -27,7 +27,6 @@
             :help-text="$tc('frosh-ai-settings.anthropic.baseUrlHelp')"
             :disabled="!canEdit"
         />
-
         <sw-single-select
             class="frosh-ai-provider-anthropic__field"
             v-model:value="anthropicDefaultModel"
@@ -38,7 +37,6 @@
             :disabled="!canEdit"
             show-clearable-button
         />
-
         <div class="frosh-ai-provider-anthropic__actions">
             <mt-button
                 variant="secondary"

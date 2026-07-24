@@ -11,7 +11,6 @@
     >
         {{ $tc('frosh-ai-product.modal.noneAvailable') }}
     </div>
-
     <div
         v-if="!isLoadingStatus && anyFeatureAvailable"
         class="frosh-ai-product-generate-modal__body"
@@ -22,12 +21,10 @@
         <p class="frosh-ai-product-generate-modal__language">
             {{ languageHint }}
         </p>
-
         <div class="frosh-ai-product-generate-modal__section">
             <span class="frosh-ai-product-generate-modal__section-title">
                 {{ $tc('frosh-ai-product.modal.fieldsTitle') }}
             </span>
-
             <div class="frosh-ai-product-generate-modal__fields">
                 <mt-checkbox
                     v-if="titleEnabled"
@@ -67,7 +64,6 @@
                 />
             </div>
         </div>
-
         <mt-switch
             class="frosh-ai-product-generate-modal__fill-empty"
             v-model="fillEmptyOnly"
@@ -75,7 +71,6 @@
             :help-text="$tc('frosh-ai-product.modal.fillEmptyOnlyHelp')"
             :disabled="isGenerating"
         />
-
         <p
             v-if="willSkipAllSelected"
             class="frosh-ai-product-generate-modal__warning"
@@ -88,7 +83,6 @@
         >
             {{ overwriteHintText }}
         </p>
-
         <mt-select
             class="frosh-ai-product-generate-modal__tone"
             v-model="tone"
@@ -97,7 +91,6 @@
             :disabled="isGenerating"
             hide-clearable-button
         />
-
         <mt-textarea
             class="frosh-ai-product-generate-modal__extra"
             v-model="extraInstructions"
@@ -107,21 +100,18 @@
             :disabled="isGenerating"
             :rows="3"
         />
-
         <p
             v-if="!hasSeedData"
             class="frosh-ai-product-generate-modal__warning"
         >
             {{ $tc('frosh-ai-product.modal.needSeed') }}
         </p>
-
         <p
             v-if="progressText"
             class="frosh-ai-product-generate-modal__progress-text"
         >
             {{ progressText }}
         </p>
-
         <p
             v-if="fieldError"
             class="frosh-ai-product-generate-modal__error"
@@ -129,7 +119,6 @@
             {{ fieldError }}
         </p>
     </div>
-
     <template #modal-footer>
         <mt-button
             variant="secondary"

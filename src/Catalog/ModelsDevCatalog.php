@@ -24,7 +24,9 @@ final class ModelsDevCatalog implements ModelCatalogInterface
 
     private const CACHE_TTL = 86400; // 24h
 
-    /** @var array<string, list<ModelInfo>>|null */
+    /**
+     * @var array<string, list<ModelInfo>>|null
+     */
     private ?array $byProvider = null;
 
     public function __construct(
@@ -81,6 +83,39 @@ final class ModelsDevCatalog implements ModelCatalogInterface
     }
 
     /**
+     * @param array<string, mixed> $payload
+     *
+     * @return array<string, list<ModelInfo>>
+     */
+    public function parsePayload(array $payload): array
+    {
+        $catalog = [];
+
+        foreach ($payload as $providerKey => $providerData) {
+            if (!\is_array($providerData) || !isset($providerData['models']) || !\is_array($providerData['models'])) {
+                continue;
+            }
+
+            $providerId = (string) ($providerData['id'] ?? $providerKey);
+            $models = [];
+
+            foreach ($providerData['models'] as $modelKey => $modelData) {
+                if (!\is_array($modelData)) {
+                    continue;
+                }
+
+                $models[] = $this->mapModel($providerId, (string) $modelKey, $modelData);
+            }
+
+            if ($models !== []) {
+                $catalog[$providerId] = $models;
+            }
+        }
+
+        return $catalog;
+    }
+
+    /**
      * @return array<string, list<ModelInfo>>
      */
     private function load(): array
@@ -130,39 +165,6 @@ final class ModelsDevCatalog implements ModelCatalogInterface
         $payload = $response->toArray(false);
 
         return $this->parsePayload($payload);
-    }
-
-    /**
-     * @param array<string, mixed> $payload
-     *
-     * @return array<string, list<ModelInfo>>
-     */
-    public function parsePayload(array $payload): array
-    {
-        $catalog = [];
-
-        foreach ($payload as $providerKey => $providerData) {
-            if (!\is_array($providerData) || !isset($providerData['models']) || !\is_array($providerData['models'])) {
-                continue;
-            }
-
-            $providerId = (string) ($providerData['id'] ?? $providerKey);
-            $models = [];
-
-            foreach ($providerData['models'] as $modelKey => $modelData) {
-                if (!\is_array($modelData)) {
-                    continue;
-                }
-
-                $models[] = $this->mapModel($providerId, (string) $modelKey, $modelData);
-            }
-
-            if ($models !== []) {
-                $catalog[$providerId] = $models;
-            }
-        }
-
-        return $catalog;
     }
 
     /**

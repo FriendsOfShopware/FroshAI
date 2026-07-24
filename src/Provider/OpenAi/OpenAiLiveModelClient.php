@@ -55,43 +55,6 @@ final class OpenAiLiveModelClient
     }
 
     /**
-     * @param list<array<string, mixed>> $models
-     *
-     * @return array{source: string, models: list<array<string, mixed>>, rawCount: int}
-     */
-    private function wrap(string $source, array $models): array
-    {
-        return [
-            'source' => $source,
-            'models' => $models,
-            'rawCount' => \count($models),
-        ];
-    }
-
-    /**
-     * @return array{source: string, models: list<array<string, mixed>>, rawCount?: int}
-     */
-    private function listAuto(): array
-    {
-        if ($this->chatGptAuth->isConnected()) {
-            try {
-                return $this->wrap('chatgpt', $this->listChatGptModels());
-            } catch (\Throwable $e) {
-                $this->logger->warning('FroshAI: ChatGPT models fetch failed: {message}', [
-                    'message' => $e->getMessage(),
-                    'exception' => $e,
-                ]);
-            }
-        }
-
-        if ($this->apiKey() !== null) {
-            return $this->wrap('api_key', $this->listApiKeyModels());
-        }
-
-        throw new AiException('No live model source available. Connect ChatGPT or configure an API key.');
-    }
-
-    /**
      * Models available on the ChatGPT / Codex subscription backend.
      *
      * @return list<array<string, mixed>>
@@ -333,6 +296,43 @@ final class OpenAiLiveModelClient
         usort($rows, static fn (array $a, array $b): int => strcasecmp((string) $a['id'], (string) $b['id']));
 
         return $rows;
+    }
+
+    /**
+     * @param list<array<string, mixed>> $models
+     *
+     * @return array{source: string, models: list<array<string, mixed>>, rawCount: int}
+     */
+    private function wrap(string $source, array $models): array
+    {
+        return [
+            'source' => $source,
+            'models' => $models,
+            'rawCount' => \count($models),
+        ];
+    }
+
+    /**
+     * @return array{source: string, models: list<array<string, mixed>>, rawCount?: int}
+     */
+    private function listAuto(): array
+    {
+        if ($this->chatGptAuth->isConnected()) {
+            try {
+                return $this->wrap('chatgpt', $this->listChatGptModels());
+            } catch (\Throwable $e) {
+                $this->logger->warning('FroshAI: ChatGPT models fetch failed: {message}', [
+                    'message' => $e->getMessage(),
+                    'exception' => $e,
+                ]);
+            }
+        }
+
+        if ($this->apiKey() !== null) {
+            return $this->wrap('api_key', $this->listApiKeyModels());
+        }
+
+        throw new AiException('No live model source available. Connect ChatGPT or configure an API key.');
     }
 
     private function apiKey(): ?string

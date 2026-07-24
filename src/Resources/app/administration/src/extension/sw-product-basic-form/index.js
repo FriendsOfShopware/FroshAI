@@ -7,10 +7,7 @@ import './sw-product-basic-form.scss';
 Shopware.Component.override('sw-product-basic-form', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'acl',
-    ],
+    inject: ['froshAiApiService', 'acl'],
 
     data() {
         return {
@@ -21,9 +18,11 @@ Shopware.Component.override('sw-product-basic-form', {
 
     computed: {
         canOpenFroshAiGenerate() {
-            return this.froshAiAnyAvailable
-                && this.acl.can('product.editor')
-                && this.allowEdit !== false;
+            return (
+                this.froshAiAnyAvailable &&
+                this.acl.can('product.editor') &&
+                this.allowEdit !== false
+            );
         },
     },
 
@@ -34,11 +33,12 @@ Shopware.Component.override('sw-product-basic-form', {
     methods: {
         async loadFroshAiAvailability() {
             try {
-                const status = await this.froshAiApiService.productDescriptionStatus();
+                const status =
+                    await this.froshAiApiService.productDescriptionStatus();
                 this.froshAiAnyAvailable = !!(
-                    status.enabled
-                    || status.titleEnabled
-                    || status.seoEnabled
+                    status.enabled ||
+                    status.titleEnabled ||
+                    status.seoEnabled
                 );
             } catch (error) {
                 this.froshAiAnyAvailable = false;

@@ -19,13 +19,13 @@ final class GeminiProvider implements AiProviderInterface
 {
     public const ID = 'gemini';
 
-    private const CONFIG_PREFIX = 'FroshAI.config.';
-
     public const DEFAULT_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
 
     public const DEFAULT_TEXT_MODEL = 'gemini-2.5-flash';
 
     public const DEFAULT_IMAGE_MODEL = 'gemini-2.5-flash-image';
+
+    private const CONFIG_PREFIX = 'FroshAI.config.';
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,

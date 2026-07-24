@@ -17,7 +17,6 @@
                     : $tc('frosh-ai-settings.chatgpt.statusDisconnected')
                 }}
             </sw-label>
-
             <span
                 v-if="isChatGptConnected"
                 class="frosh-ai-provider-openai__hint"
@@ -26,7 +25,6 @@
                 <template v-if="chatGpt.planType"> · {{ chatGpt.planType }}</template>
             </span>
         </div>
-
         <sw-alert
             variant="info"
             :closable="false"
@@ -34,7 +32,6 @@
         >
             {{ $tc('frosh-ai-settings.chatgpt.help') }}
         </sw-alert>
-
         <div
             v-if="deviceSession"
             class="frosh-ai-provider-openai__device-session"
@@ -47,13 +44,10 @@
                     rel="noopener noreferrer"
                 >
                     {{ deviceVerificationUrl }}
-                </a>
-            </p>
-
+                </a>            </p>
             <p class="frosh-ai-provider-openai__device-step">
                 {{ $tc('frosh-ai-settings.chatgpt.step2') }}
             </p>
-
             <div class="frosh-ai-provider-openai__device-code-row">
                 <code class="frosh-ai-provider-openai__device-code">{{ deviceCodeDisplay }}</code>
                 <mt-button
@@ -64,11 +58,9 @@
                     {{ $tc('frosh-ai-settings.chatgpt.copyCode') }}
                 </mt-button>
             </div>
-
             <p class="frosh-ai-provider-openai__device-waiting">
                 {{ $tc('frosh-ai-settings.chatgpt.waiting', 0, { seconds: deviceSecondsLeft }) }}
             </p>
-
             <mt-button
                 variant="secondary"
                 size="default"
@@ -77,7 +69,6 @@
                 {{ $tc('frosh-ai-settings.chatgpt.cancel') }}
             </mt-button>
         </div>
-
         <div
             v-else
             class="frosh-ai-provider-openai__device-actions"
@@ -92,7 +83,6 @@
             >
                 {{ $tc('frosh-ai-settings.chatgpt.signIn') }}
             </mt-button>
-
             <mt-button
                 v-else
                 variant="critical"
@@ -113,10 +103,11 @@
         :title="$tc('frosh-ai-settings.openai.cardTitle')"
         :subtitle="$tc('frosh-ai-settings.openai.cardSubtitle')"
     >
-        <p class="frosh-ai-provider-openai__hint frosh-ai-provider-openai__field">
+        <p
+            class="frosh-ai-provider-openai__hint frosh-ai-provider-openai__field"
+        >
             {{ effectiveAuthLabel }}
         </p>
-
         <sw-single-select
             class="frosh-ai-provider-openai__field"
             v-model:value="openAiAuthMode"
@@ -125,7 +116,6 @@
             :helpText="$tc('frosh-ai-settings.openai.authModeHelp')"
             :disabled="!canEdit"
         />
-
         <mt-password-field
             v-model="openAiApiKey"
             class="frosh-ai-provider-openai__field"
@@ -137,7 +127,6 @@
             :help-text="$tc('frosh-ai-settings.openai.apiKeyHelp')"
             :disabled="!canEdit"
         />
-
         <mt-text-field
             v-model="openAiBaseUrl"
             class="frosh-ai-provider-openai__field"
@@ -146,7 +135,6 @@
             :disabled="!canEdit"
             placeholder="https://api.openai.com/v1"
         />
-
         <mt-text-field
             v-model="openAiOrganization"
             class="frosh-ai-provider-openai__field"
@@ -154,7 +142,6 @@
             :help-text="$tc('frosh-ai-settings.openai.organizationHelp')"
             :disabled="!canEdit"
         />
-
         <sw-single-select
             class="frosh-ai-provider-openai__field frosh-ai-provider-openai__model-select"
             v-model:value="openAiDefaultModel"
@@ -165,7 +152,6 @@
             :disabled="!canEdit"
             show-clearable-button
         />
-
         <div class="frosh-ai-provider-openai__model-actions">
             <mt-button
                 class="frosh-ai-provider-openai__refresh-btn"
@@ -177,7 +163,6 @@
                 {{ $tc('frosh-ai-settings.actions.refreshModels') }}
             </mt-button>
         </div>
-
         <sw-alert
             variant="info"
             :closable="false"
@@ -185,9 +170,11 @@
             <template v-if="modelsSource === 'chatgpt'">
                 {{ $tc('frosh-ai-settings.openai.modelsLiveChatGpt') }}
             </template>
+
             <template v-else-if="modelsSource === 'api_key'">
                 {{ $tc('frosh-ai-settings.openai.modelsLiveApi') }}
             </template>
+
             <template v-else>
                 {{ $tc('frosh-ai-settings.openai.modelsDevInfo') }}
             </template>
@@ -210,10 +197,18 @@
             <table class="frosh-ai-provider-openai__models-table">
                 <thead>
                     <tr>
-                        <th>{{ $tc('frosh-ai-settings.models.columns.name') }}</th>
-                        <th>{{ $tc('frosh-ai-settings.models.columns.id') }}</th>
-                        <th>{{ $tc('frosh-ai-settings.models.columns.context') }}</th>
-                        <th>{{ $tc('frosh-ai-settings.models.columns.capabilities') }}</th>
+                        <th>
+                            {{ $tc('frosh-ai-settings.models.columns.name') }}
+                        </th>
+                        <th>
+                            {{ $tc('frosh-ai-settings.models.columns.id') }}
+                        </th>
+                        <th>
+                            {{ $tc('frosh-ai-settings.models.columns.context') }}
+                        </th>
+                        <th>
+                            {{ $tc('frosh-ai-settings.models.columns.capabilities') }}
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
@@ -232,8 +227,12 @@
                                 {{ model.description }}
                             </div>
                         </td>
-                        <td><code>{{ model.id }}</code></td>
-                        <td>{{ model.contextLimit ? formatNumber(model.contextLimit) : '—' }}</td>
+                        <td>
+                            <code>{{ model.id }}</code>
+                        </td>
+                        <td>
+                            {{ model.contextLimit ? formatNumber(model.contextLimit) : '—' }}
+                        </td>
                         <td>
                             <span
                                 v-for="cap in model.capabilities"

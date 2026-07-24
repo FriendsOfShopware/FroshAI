@@ -1,8 +1,6 @@
-{#
-  Overrides the description field block of Shopware's `sw-manufacturer-detail`
+{# Overrides the description field block of Shopware's `sw-manufacturer-detail`
   template so the "Generate description with AI" trigger sits directly above the
-  description editor.
-#}
+  description editor. #}
 {% block sw_manufacturer_detail_base_info_field_description %}
 <div
     v-if="froshAiAnyAvailable"
@@ -19,12 +17,11 @@
     </mt-button>
 </div>
 
-{% parent %}
+{% parent() %}
 
-{#
-  Mount modal only while open. Parent v-if destroys the whole component after close,
-  which is safer with sw-modal (it appends itself to document.body).
-#}
+{# Mount modal only while open. Parent v-if destroys the whole component after close,
+  which is safer with sw-modal (it appends itself to document.body). #}
+
 <frosh-ai-manufacturer-generate-modal
     v-if="froshAiShowGenerateModal && manufacturer"
     :manufacturer="manufacturer"

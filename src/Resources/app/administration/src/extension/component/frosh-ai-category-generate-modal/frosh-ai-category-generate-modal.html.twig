@@ -11,7 +11,6 @@
     >
         {{ $tc('frosh-ai-category.modal.noneAvailable') }}
     </div>
-
     <div
         v-if="!isLoadingStatus && descriptionEnabled"
         class="frosh-ai-category-generate-modal__body"
@@ -22,7 +21,6 @@
         <p class="frosh-ai-category-generate-modal__language">
             {{ languageHint }}
         </p>
-
         <mt-switch
             class="frosh-ai-category-generate-modal__fill-empty"
             v-model="fillEmptyOnly"
@@ -30,7 +28,6 @@
             :help-text="$tc('frosh-ai-category.modal.fillEmptyOnlyHelp')"
             :disabled="isGenerating"
         />
-
         <p
             v-if="willSkipDescription"
             class="frosh-ai-category-generate-modal__warning"
@@ -43,7 +40,6 @@
         >
             {{ $tc('frosh-ai-category.modal.overwriteHint') }}
         </p>
-
         <mt-select
             class="frosh-ai-category-generate-modal__tone"
             v-model="tone"
@@ -52,7 +48,6 @@
             :disabled="isGenerating"
             hide-clearable-button
         />
-
         <mt-number-field
             class="frosh-ai-category-generate-modal__max-words"
             v-model="maxWords"
@@ -63,7 +58,6 @@
             :help-text="$tc('frosh-ai-category.modal.maxWordsHelp')"
             :disabled="isGenerating"
         />
-
         <mt-textarea
             class="frosh-ai-category-generate-modal__extra"
             v-model="extraInstructions"
@@ -73,14 +67,12 @@
             :disabled="isGenerating"
             :rows="3"
         />
-
         <p
             v-if="!hasSeedData"
             class="frosh-ai-category-generate-modal__warning"
         >
             {{ $tc('frosh-ai-category.modal.needSeed') }}
         </p>
-
         <p
             v-if="fieldError"
             class="frosh-ai-category-generate-modal__error"
@@ -88,7 +80,6 @@
             {{ fieldError }}
         </p>
     </div>
-
     <template #modal-footer>
         <mt-button
             variant="secondary"

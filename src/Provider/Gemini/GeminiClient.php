@@ -6,7 +6,6 @@ use Frosh\AI\Contract\LlmClientInterface;
 use Frosh\AI\Enum\FinishReason;
 use Frosh\AI\Enum\MessageRole;
 use Frosh\AI\Exception\ProviderHttpException;
-use Frosh\AI\Message\ChatMessage;
 use Frosh\AI\Request\ChatRequest;
 use Frosh\AI\Request\ImageRequest;
 use Frosh\AI\Response\ChatResponse;

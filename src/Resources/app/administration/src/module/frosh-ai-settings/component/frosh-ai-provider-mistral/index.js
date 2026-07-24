@@ -11,14 +11,9 @@ const DOMAIN = 'FroshAI.config';
 Shopware.Component.register('frosh-ai-provider-mistral', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'systemConfigApiService',
-    ],
+    inject: ['froshAiApiService', 'systemConfigApiService'],
 
-    mixins: [
-        Mixin.getByName('notification'),
-    ],
+    mixins: [Mixin.getByName('notification')],
 
     props: {
         provider: {
@@ -50,7 +45,10 @@ Shopware.Component.register('frosh-ai-provider-mistral', {
 
     computed: {
         textModelOptions() {
-            return this.buildModelOptions(this.models, this.mistralDefaultModel);
+            return this.buildModelOptions(
+                this.models,
+                this.mistralDefaultModel
+            );
         },
     },
 
@@ -76,7 +74,10 @@ Shopware.Component.register('frosh-ai-provider-mistral', {
                 label: model.name ? `${model.name} (${model.id})` : model.id,
             }));
 
-            if (current && !options.some((option) => option.value === current)) {
+            if (
+                current &&
+                !options.some((option) => option.value === current)
+            ) {
                 options.unshift({ value: current, label: current });
             }
 
@@ -85,8 +86,7 @@ Shopware.Component.register('frosh-ai-provider-mistral', {
 
         applyStatus(status) {
             this.mistralApiKeySet = !!status.hasApiKey || !!status.configured;
-            this.mistralBaseUrl = status.baseUrl
-                || 'https://api.mistral.ai/v1';
+            this.mistralBaseUrl = status.baseUrl || 'https://api.mistral.ai/v1';
             if (status.defaultModel) {
                 this.mistralDefaultModel = status.defaultModel;
             }
@@ -94,17 +94,20 @@ Shopware.Component.register('frosh-ai-provider-mistral', {
 
         async loadConfig() {
             try {
-                const values = await this.systemConfigApiService.getValues(DOMAIN);
+                const values =
+                    await this.systemConfigApiService.getValues(DOMAIN);
                 if (values[`${DOMAIN}.mistralBaseUrl`]) {
                     this.mistralBaseUrl = values[`${DOMAIN}.mistralBaseUrl`];
                 }
                 if (values[`${DOMAIN}.mistralDefaultModel`]) {
-                    this.mistralDefaultModel = values[`${DOMAIN}.mistralDefaultModel`];
+                    this.mistralDefaultModel =
+                        values[`${DOMAIN}.mistralDefaultModel`];
                 }
                 // Password fields are not returned; status.hasApiKey indicates presence.
-                this.mistralApiKeySet = !!values[`${DOMAIN}.mistralApiKey`]
-                    || this.mistralApiKeySet
-                    || !!this.status?.hasApiKey;
+                this.mistralApiKeySet =
+                    !!values[`${DOMAIN}.mistralApiKey`] ||
+                    this.mistralApiKeySet ||
+                    !!this.status?.hasApiKey;
             } catch (error) {
                 // keep defaults
             }
@@ -116,7 +119,7 @@ Shopware.Component.register('frosh-ai-provider-mistral', {
                 const textResponse = await this.froshAiApiService.models(
                     'mistral',
                     'text_generation',
-                    'catalog',
+                    'catalog'
                 );
                 this.models = textResponse.models || textResponse.items || [];
             } catch (error) {
@@ -165,21 +168,27 @@ Shopware.Component.register('frosh-ai-provider-mistral', {
             try {
                 const result = await this.froshAiApiService.testConnection(
                     'mistral',
-                    this.mistralDefaultModel || null,
+                    this.mistralDefaultModel || null
                 );
                 if (result.success === false) {
                     throw new Error(result.error || 'Test failed');
                 }
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-ai-settings.mistral.testSuccess', 0, {
-                        model: result.model || this.mistralDefaultModel || '—',
-                    }),
+                    message: this.$tc(
+                        'frosh-ai-settings.mistral.testSuccess',
+                        0,
+                        {
+                            model:
+                                result.model || this.mistralDefaultModel || '—',
+                        }
+                    ),
                 });
             } catch (error) {
                 this.createNotificationError({
-                    message: error?.response?.data?.error
-                        || error?.message
-                        || this.$tc('frosh-ai-settings.mistral.testError'),
+                    message:
+                        error?.response?.data?.error ||
+                        error?.message ||
+                        this.$tc('frosh-ai-settings.mistral.testError'),
                 });
             } finally {
                 this.isTesting = false;

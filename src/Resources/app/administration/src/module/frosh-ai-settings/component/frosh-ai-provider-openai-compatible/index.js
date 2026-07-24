@@ -10,13 +10,9 @@ const { Mixin } = Shopware;
 Shopware.Component.register('frosh-ai-provider-openai-compatible', {
     template,
 
-    inject: [
-        'froshAiApiService',
-    ],
+    inject: ['froshAiApiService'],
 
-    mixins: [
-        Mixin.getByName('notification'),
-    ],
+    mixins: [Mixin.getByName('notification')],
 
     props: {
         provider: {
@@ -52,9 +48,11 @@ Shopware.Component.register('frosh-ai-provider-openai-compatible', {
 
     computed: {
         endpointId() {
-            return this.status?.endpoint?.id
-                || this.provider?.id?.replace(/^compat\./, '')
-                || '';
+            return (
+                this.status?.endpoint?.id ||
+                this.provider?.id?.replace(/^compat\./, '') ||
+                ''
+            );
         },
 
         modelOptions() {
@@ -63,8 +61,14 @@ Shopware.Component.register('frosh-ai-provider-openai-compatible', {
                 label: model.name || model.id,
             }));
 
-            if (this.defaultModel && !options.some((o) => o.value === this.defaultModel)) {
-                options.unshift({ value: this.defaultModel, label: this.defaultModel });
+            if (
+                this.defaultModel &&
+                !options.some((o) => o.value === this.defaultModel)
+            ) {
+                options.unshift({
+                    value: this.defaultModel,
+                    label: this.defaultModel,
+                });
             }
 
             return options;
@@ -92,8 +96,10 @@ Shopware.Component.register('frosh-ai-provider-openai-compatible', {
             this.baseUrl = endpoint.baseUrl || status.baseUrl || '';
             this.hasApiKey = !!(endpoint.hasApiKey || status.hasApiKey);
             this.apiKey = '';
-            this.organization = endpoint.organization || status.organization || '';
-            this.defaultModel = endpoint.defaultModel || status.defaultModel || '';
+            this.organization =
+                endpoint.organization || status.organization || '';
+            this.defaultModel =
+                endpoint.defaultModel || status.defaultModel || '';
             this.enabled = endpoint.enabled !== false;
         },
 
@@ -103,7 +109,10 @@ Shopware.Component.register('frosh-ai-provider-openai-compatible', {
             }
 
             try {
-                const response = await this.froshAiApiService.compatibleEndpointModels(this.endpointId);
+                const response =
+                    await this.froshAiApiService.compatibleEndpointModels(
+                        this.endpointId
+                    );
                 this.models = response.models || [];
             } catch (error) {
                 this.models = [];
@@ -130,16 +139,22 @@ Shopware.Component.register('frosh-ai-provider-openai-compatible', {
             this.isSaving = true;
 
             try {
-                await this.froshAiApiService.updateCompatibleEndpoint(this.endpointId, this.buildPayload());
+                await this.froshAiApiService.updateCompatibleEndpoint(
+                    this.endpointId,
+                    this.buildPayload()
+                );
                 this.apiKey = '';
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-ai-settings.notifications.saveSuccess'),
+                    message: this.$tc(
+                        'frosh-ai-settings.notifications.saveSuccess'
+                    ),
                 });
                 this.$emit('updated');
             } catch (error) {
                 this.createNotificationError({
-                    message: error?.response?.data?.error
-                        || this.$tc('frosh-ai-settings.notifications.saveError'),
+                    message:
+                        error?.response?.data?.error ||
+                        this.$tc('frosh-ai-settings.notifications.saveError'),
                 });
             } finally {
                 this.isSaving = false;
@@ -157,25 +172,34 @@ Shopware.Component.register('frosh-ai-provider-openai-compatible', {
                 await this.onSave();
                 const result = await this.froshAiApiService.testConnection(
                     this.provider.id,
-                    this.defaultModel || null,
+                    this.defaultModel || null
                 );
 
                 if (result.success) {
                     this.createNotificationSuccess({
-                        message: this.$tc('frosh-ai-settings.notifications.testSuccess', 0, {
-                            model: result.model,
-                        }),
+                        message: this.$tc(
+                            'frosh-ai-settings.notifications.testSuccess',
+                            0,
+                            {
+                                model: result.model,
+                            }
+                        ),
                     });
                 } else {
                     this.createNotificationError({
-                        message: result.error || this.$tc('frosh-ai-settings.notifications.testError'),
+                        message:
+                            result.error ||
+                            this.$tc(
+                                'frosh-ai-settings.notifications.testError'
+                            ),
                     });
                 }
             } catch (error) {
                 this.createNotificationError({
-                    message: error?.response?.data?.error
-                        || error?.message
-                        || this.$tc('frosh-ai-settings.notifications.testError'),
+                    message:
+                        error?.response?.data?.error ||
+                        error?.message ||
+                        this.$tc('frosh-ai-settings.notifications.testError'),
                 });
             } finally {
                 this.isTesting = false;
@@ -187,13 +211,19 @@ Shopware.Component.register('frosh-ai-provider-openai-compatible', {
             try {
                 await this.loadModels();
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-ai-settings.notifications.refreshSuccess', 0, {
-                        count: this.models.length,
-                    }),
+                    message: this.$tc(
+                        'frosh-ai-settings.notifications.refreshSuccess',
+                        0,
+                        {
+                            count: this.models.length,
+                        }
+                    ),
                 });
             } catch (error) {
                 this.createNotificationError({
-                    message: this.$tc('frosh-ai-settings.notifications.refreshError'),
+                    message: this.$tc(
+                        'frosh-ai-settings.notifications.refreshError'
+                    ),
                 });
             } finally {
                 this.isRefreshingModels = false;
@@ -207,15 +237,20 @@ Shopware.Component.register('frosh-ai-provider-openai-compatible', {
 
             this.isDeleting = true;
             try {
-                await this.froshAiApiService.deleteCompatibleEndpoint(this.endpointId);
+                await this.froshAiApiService.deleteCompatibleEndpoint(
+                    this.endpointId
+                );
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-ai-settings.compatible.deleteSuccess'),
+                    message: this.$tc(
+                        'frosh-ai-settings.compatible.deleteSuccess'
+                    ),
                 });
                 this.$router.push({ name: 'frosh.ai.settings.index' });
             } catch (error) {
                 this.createNotificationError({
-                    message: error?.response?.data?.error
-                        || this.$tc('frosh-ai-settings.compatible.deleteError'),
+                    message:
+                        error?.response?.data?.error ||
+                        this.$tc('frosh-ai-settings.compatible.deleteError'),
                 });
             } finally {
                 this.isDeleting = false;

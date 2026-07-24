@@ -15,10 +15,7 @@ import './sw-category-detail-menu.scss';
 Shopware.Component.override('sw-category-detail-menu', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'acl',
-    ],
+    inject: ['froshAiApiService', 'acl'],
 
     data() {
         return {
@@ -29,8 +26,7 @@ Shopware.Component.override('sw-category-detail-menu', {
 
     computed: {
         canOpenFroshAiGenerate() {
-            return this.froshAiAnyAvailable
-                && this.acl.can('category.editor');
+            return this.froshAiAnyAvailable && this.acl.can('category.editor');
         },
     },
 
@@ -41,7 +37,8 @@ Shopware.Component.override('sw-category-detail-menu', {
     methods: {
         async loadFroshAiAvailability() {
             try {
-                const status = await this.froshAiApiService.categoryDescriptionStatus();
+                const status =
+                    await this.froshAiApiService.categoryDescriptionStatus();
                 this.froshAiAnyAvailable = !!status.enabled;
             } catch (error) {
                 this.froshAiAnyAvailable = false;

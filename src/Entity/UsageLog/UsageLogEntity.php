@@ -37,7 +37,9 @@ class UsageLogEntity extends Entity
 
     protected ?string $errorMessage = null;
 
-    /** @var array<string, mixed>|null */
+    /**
+     * @var array<string, mixed>|null
+     */
     protected ?array $metadata = null;
 
     public function getType(): string

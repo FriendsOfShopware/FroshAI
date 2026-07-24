@@ -11,14 +11,9 @@ const DOMAIN = 'FroshAI.config';
 Shopware.Component.register('frosh-ai-provider-anthropic', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'systemConfigApiService',
-    ],
+    inject: ['froshAiApiService', 'systemConfigApiService'],
 
-    mixins: [
-        Mixin.getByName('notification'),
-    ],
+    mixins: [Mixin.getByName('notification')],
 
     props: {
         provider: {
@@ -50,7 +45,10 @@ Shopware.Component.register('frosh-ai-provider-anthropic', {
 
     computed: {
         textModelOptions() {
-            return this.buildModelOptions(this.models, this.anthropicDefaultModel);
+            return this.buildModelOptions(
+                this.models,
+                this.anthropicDefaultModel
+            );
         },
     },
 
@@ -76,7 +74,10 @@ Shopware.Component.register('frosh-ai-provider-anthropic', {
                 label: model.name ? `${model.name} (${model.id})` : model.id,
             }));
 
-            if (current && !options.some((option) => option.value === current)) {
+            if (
+                current &&
+                !options.some((option) => option.value === current)
+            ) {
                 options.unshift({ value: current, label: current });
             }
 
@@ -85,8 +86,8 @@ Shopware.Component.register('frosh-ai-provider-anthropic', {
 
         applyStatus(status) {
             this.anthropicApiKeySet = !!status.hasApiKey || !!status.configured;
-            this.anthropicBaseUrl = status.baseUrl
-                || 'https://api.anthropic.com';
+            this.anthropicBaseUrl =
+                status.baseUrl || 'https://api.anthropic.com';
             if (status.defaultModel) {
                 this.anthropicDefaultModel = status.defaultModel;
             }
@@ -94,17 +95,21 @@ Shopware.Component.register('frosh-ai-provider-anthropic', {
 
         async loadConfig() {
             try {
-                const values = await this.systemConfigApiService.getValues(DOMAIN);
+                const values =
+                    await this.systemConfigApiService.getValues(DOMAIN);
                 if (values[`${DOMAIN}.anthropicBaseUrl`]) {
-                    this.anthropicBaseUrl = values[`${DOMAIN}.anthropicBaseUrl`];
+                    this.anthropicBaseUrl =
+                        values[`${DOMAIN}.anthropicBaseUrl`];
                 }
                 if (values[`${DOMAIN}.anthropicDefaultModel`]) {
-                    this.anthropicDefaultModel = values[`${DOMAIN}.anthropicDefaultModel`];
+                    this.anthropicDefaultModel =
+                        values[`${DOMAIN}.anthropicDefaultModel`];
                 }
                 // Password fields are not returned; status.hasApiKey indicates presence.
-                this.anthropicApiKeySet = !!values[`${DOMAIN}.anthropicApiKey`]
-                    || this.anthropicApiKeySet
-                    || !!this.status?.hasApiKey;
+                this.anthropicApiKeySet =
+                    !!values[`${DOMAIN}.anthropicApiKey`] ||
+                    this.anthropicApiKeySet ||
+                    !!this.status?.hasApiKey;
             } catch (error) {
                 // keep defaults
             }
@@ -116,7 +121,7 @@ Shopware.Component.register('frosh-ai-provider-anthropic', {
                 const textResponse = await this.froshAiApiService.models(
                     'anthropic',
                     'text_generation',
-                    'catalog',
+                    'catalog'
                 );
                 this.models = textResponse.models || textResponse.items || [];
             } catch (error) {
@@ -135,7 +140,8 @@ Shopware.Component.register('frosh-ai-provider-anthropic', {
             try {
                 const payload = {
                     [`${DOMAIN}.anthropicBaseUrl`]: this.anthropicBaseUrl,
-                    [`${DOMAIN}.anthropicDefaultModel`]: this.anthropicDefaultModel,
+                    [`${DOMAIN}.anthropicDefaultModel`]:
+                        this.anthropicDefaultModel,
                 };
                 if (this.anthropicApiKey) {
                     payload[`${DOMAIN}.anthropicApiKey`] = this.anthropicApiKey;
@@ -148,7 +154,9 @@ Shopware.Component.register('frosh-ai-provider-anthropic', {
                 }
 
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-ai-settings.anthropic.saveSuccess'),
+                    message: this.$tc(
+                        'frosh-ai-settings.anthropic.saveSuccess'
+                    ),
                 });
                 this.$emit('saved');
             } catch (error) {
@@ -165,21 +173,29 @@ Shopware.Component.register('frosh-ai-provider-anthropic', {
             try {
                 const result = await this.froshAiApiService.testConnection(
                     'anthropic',
-                    this.anthropicDefaultModel || null,
+                    this.anthropicDefaultModel || null
                 );
                 if (result.success === false) {
                     throw new Error(result.error || 'Test failed');
                 }
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-ai-settings.anthropic.testSuccess', 0, {
-                        model: result.model || this.anthropicDefaultModel || '—',
-                    }),
+                    message: this.$tc(
+                        'frosh-ai-settings.anthropic.testSuccess',
+                        0,
+                        {
+                            model:
+                                result.model ||
+                                this.anthropicDefaultModel ||
+                                '—',
+                        }
+                    ),
                 });
             } catch (error) {
                 this.createNotificationError({
-                    message: error?.response?.data?.error
-                        || error?.message
-                        || this.$tc('frosh-ai-settings.anthropic.testError'),
+                    message:
+                        error?.response?.data?.error ||
+                        error?.message ||
+                        this.$tc('frosh-ai-settings.anthropic.testError'),
                 });
             } finally {
                 this.isTesting = false;

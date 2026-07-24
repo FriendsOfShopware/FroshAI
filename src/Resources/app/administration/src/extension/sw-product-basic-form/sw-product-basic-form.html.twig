@@ -1,5 +1,5 @@
 {% block sw_product_basic_form_title_field %}
-{% parent %}
+{% parent() %}
 
 <div
     v-if="froshAiAnyAvailable"
@@ -16,10 +16,9 @@
     </mt-button>
 </div>
 
-{#
-  Mount modal only while open. Parent v-if destroys the whole component after close,
-  which is safer with sw-modal (it appends itself to document.body).
-#}
+{# Mount modal only while open. Parent v-if destroys the whole component after close,
+  which is safer with sw-modal (it appends itself to document.body). #}
+
 <frosh-ai-product-generate-modal
     v-if="froshAiShowGenerateModal && product"
     :product="product"

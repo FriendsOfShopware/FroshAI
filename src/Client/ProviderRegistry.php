@@ -14,7 +14,9 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  */
 final class ProviderRegistry
 {
-    /** @var array<string, AiProviderInterface> */
+    /**
+     * @var array<string, AiProviderInterface>
+     */
     private array $providers = [];
 
     /**

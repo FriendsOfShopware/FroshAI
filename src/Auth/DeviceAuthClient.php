@@ -19,7 +19,9 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  */
 final class DeviceAuthClient
 {
-    /** Public Codex CLI OAuth client id (same as openai/codex). */
+    /**
+     * Public Codex CLI OAuth client id (same as openai/codex).
+     */
     public const CLIENT_ID = 'app_EMoamEEZ73f0CkXaXp7hrann';
 
     public const DEFAULT_ISSUER = 'https://auth.openai.com';

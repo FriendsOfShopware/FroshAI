@@ -6,14 +6,9 @@ const { Mixin } = Shopware;
 Shopware.Component.register('frosh-ai-settings-provider', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'acl',
-    ],
+    inject: ['froshAiApiService', 'acl'],
 
-    mixins: [
-        Mixin.getByName('notification'),
-    ],
+    mixins: [Mixin.getByName('notification')],
 
     props: {
         providerId: {
@@ -53,7 +48,10 @@ Shopware.Component.register('frosh-ai-settings-provider', {
             // Prefer registry lookup; fall back to known built-in provider panels.
             try {
                 const registry = Shopware.Component.getComponentRegistry?.();
-                if (registry?.has?.(this.componentName) || registry?.get?.(this.componentName)) {
+                if (
+                    registry?.has?.(this.componentName) ||
+                    registry?.get?.(this.componentName)
+                ) {
                     return true;
                 }
             } catch (e) {
@@ -70,7 +68,9 @@ Shopware.Component.register('frosh-ai-settings-provider', {
         },
 
         showProviderActions() {
-            return !this.isLoading && !!this.provider && this.hasProviderComponent;
+            return (
+                !this.isLoading && !!this.provider && this.hasProviderComponent
+            );
         },
 
         statusVariant() {
@@ -99,15 +99,20 @@ Shopware.Component.register('frosh-ai-settings-provider', {
             this.componentMissing = false;
 
             try {
-                const detail = await this.froshAiApiService.provider(this.providerId);
+                const detail = await this.froshAiApiService.provider(
+                    this.providerId
+                );
                 this.provider = detail.provider;
                 this.status = detail.status;
-                this.componentName = detail.component || `frosh-ai-provider-${this.providerId}`;
+                this.componentName =
+                    detail.component || `frosh-ai-provider-${this.providerId}`;
                 this.componentMissing = !this.hasProviderComponent;
             } catch (error) {
                 this.provider = null;
                 this.createNotificationError({
-                    message: this.$tc('frosh-ai-settings.notifications.providerLoadError'),
+                    message: this.$tc(
+                        'frosh-ai-settings.notifications.providerLoadError'
+                    ),
                 });
             } finally {
                 this.isLoading = false;

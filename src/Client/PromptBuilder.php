@@ -31,7 +31,9 @@ use Frosh\AI\Response\ImageResponse;
  */
 final class PromptBuilder
 {
-    /** @var list<ChatMessage> */
+    /**
+     * @var list<ChatMessage>
+     */
     private array $messages = [];
 
     private ?string $provider = null;
@@ -46,7 +48,9 @@ final class PromptBuilder
 
     private ?int $maxTokens = null;
 
-    /** @var array<string, mixed>|null */
+    /**
+     * @var array<string, mixed>|null
+     */
     private ?array $responseSchema = null;
 
     private int $candidateCount = 1;
@@ -57,12 +61,16 @@ final class PromptBuilder
 
     private string $imageResponseFormat = ImageRequest::FORMAT_B64;
 
-    /** @var list<ImageInput> */
+    /**
+     * @var list<ImageInput>
+     */
     private array $sourceImages = [];
 
     private ?ImageInput $mask = null;
 
-    /** @var array<string, mixed> */
+    /**
+     * @var array<string, mixed>
+     */
     private array $metadata = [];
 
     public function __construct(

@@ -11,10 +11,7 @@ import './sw-manufacturer-detail.scss';
 Shopware.Component.override('sw-manufacturer-detail', {
     template,
 
-    inject: [
-        'froshAiApiService',
-        'acl',
-    ],
+    inject: ['froshAiApiService', 'acl'],
 
     data() {
         return {
@@ -25,8 +22,10 @@ Shopware.Component.override('sw-manufacturer-detail', {
 
     computed: {
         canOpenFroshAiGenerate() {
-            return this.froshAiAnyAvailable
-                && this.acl.can('product_manufacturer.editor');
+            return (
+                this.froshAiAnyAvailable &&
+                this.acl.can('product_manufacturer.editor')
+            );
         },
     },
 
@@ -37,7 +36,8 @@ Shopware.Component.override('sw-manufacturer-detail', {
     methods: {
         async loadFroshAiAvailability() {
             try {
-                const status = await this.froshAiApiService.manufacturerDescriptionStatus();
+                const status =
+                    await this.froshAiApiService.manufacturerDescriptionStatus();
                 this.froshAiAnyAvailable = !!status.enabled;
             } catch (error) {
                 this.froshAiAnyAvailable = false;

@@ -51,8 +51,7 @@
 
     {% block frosh_ai_settings_usage_content %}
     <template #content>
-        <frosh-ai-settings-tabs />
-
+        <frosh-ai-settings-tabs/>
         <sw-card-view>
             <div class="frosh-ai-settings-usage__content">
                 <mt-card
@@ -93,7 +92,6 @@
                         </div>
                     </div>
                 </mt-card>
-
                 <mt-card
                     position-identifier="frosh-ai-settings-usage-retention"
                     :title="$tc('frosh-ai-settings.usage.retentionTitle')"
@@ -122,7 +120,6 @@
                         </mt-button>
                     </div>
                 </mt-card>
-
                 <mt-card
                     position-identifier="frosh-ai-settings-usage-list"
                     :title="$tc('frosh-ai-settings.usage.listTitle')"
@@ -167,14 +164,12 @@
                             @update:value="onFilterChange"
                         />
                     </div>
-
                     <sw-empty-state
                         v-if="!isLoading && !items.length"
                         :title="$tc('frosh-ai-settings.usage.emptyTitle')"
                         :subline="$tc('frosh-ai-settings.usage.emptySubline')"
                         icon="regular-chart-line"
                     />
-
                     <div
                         v-else
                         class="frosh-ai-settings-usage__table-wrap"
@@ -182,15 +177,33 @@
                         <table class="frosh-ai-settings-usage__table">
                             <thead>
                                 <tr>
-                                    <th class="frosh-ai-settings-usage__col-expand"></th>
-                                    <th>{{ $tc('frosh-ai-settings.usage.columns.when') }}</th>
-                                    <th>{{ $tc('frosh-ai-settings.usage.columns.type') }}</th>
-                                    <th>{{ $tc('frosh-ai-settings.usage.columns.status') }}</th>
-                                    <th>{{ $tc('frosh-ai-settings.usage.columns.provider') }}</th>
-                                    <th>{{ $tc('frosh-ai-settings.usage.columns.model') }}</th>
-                                    <th>{{ $tc('frosh-ai-settings.usage.columns.feature') }}</th>
-                                    <th>{{ $tc('frosh-ai-settings.usage.columns.tokens') }}</th>
-                                    <th>{{ $tc('frosh-ai-settings.usage.columns.duration') }}</th>
+                                    <th
+                                        class="frosh-ai-settings-usage__col-expand"
+                                    ></th>
+                                    <th>
+                                        {{ $tc('frosh-ai-settings.usage.columns.when') }}
+                                    </th>
+                                    <th>
+                                        {{ $tc('frosh-ai-settings.usage.columns.type') }}
+                                    </th>
+                                    <th>
+                                        {{ $tc('frosh-ai-settings.usage.columns.status') }}
+                                    </th>
+                                    <th>
+                                        {{ $tc('frosh-ai-settings.usage.columns.provider') }}
+                                    </th>
+                                    <th>
+                                        {{ $tc('frosh-ai-settings.usage.columns.model') }}
+                                    </th>
+                                    <th>
+                                        {{ $tc('frosh-ai-settings.usage.columns.feature') }}
+                                    </th>
+                                    <th>
+                                        {{ $tc('frosh-ai-settings.usage.columns.tokens') }}
+                                    </th>
+                                    <th>
+                                        {{ $tc('frosh-ai-settings.usage.columns.duration') }}
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -198,8 +211,12 @@
                                     v-for="item in items"
                                     :key="item.id"
                                 >
-                                    <tr :class="{ 'is--failed': item.status === 'failed' }">
-                                        <td class="frosh-ai-settings-usage__col-expand">
+                                    <tr
+                                        :class="{ 'is--failed': item.status === 'failed' }"
+                                    >
+                                        <td
+                                            class="frosh-ai-settings-usage__col-expand"
+                                        >
                                             <button
                                                 v-if="item.status === 'failed' && item.errorMessage"
                                                 type="button"
@@ -214,7 +231,9 @@
                                                 />
                                             </button>
                                         </td>
-                                        <td>{{ formatDate(item.createdAt) }}</td>
+                                        <td>
+                                            {{ formatDate(item.createdAt) }}
+                                        </td>
                                         <td>{{ item.type }}</td>
                                         <td>
                                             <sw-label
@@ -226,18 +245,26 @@
                                             </sw-label>
                                         </td>
                                         <td>{{ item.provider || '—' }}</td>
-                                        <td><code>{{ item.model || '—' }}</code></td>
+                                        <td>
+                                            <code>{{ item.model || '—' }}</code>
+                                        </td>
                                         <td>{{ item.feature || '—' }}</td>
                                         <td>{{ item.totalTokens || 0 }}</td>
-                                        <td>{{ item.durationMs != null ? item.durationMs + ' ms' : '—' }}</td>
+                                        <td>
+                                            {{ item.durationMs != null ? item.durationMs + ' ms' : '—' }}
+                                        </td>
                                     </tr>
                                     <tr
                                         v-if="isExpanded(item.id) && item.errorMessage"
                                         class="frosh-ai-settings-usage__error-row"
                                     >
                                         <td colspan="9">
-                                            <div class="frosh-ai-settings-usage__error">
-                                                <strong>{{ $tc('frosh-ai-settings.usage.errorLabel') }}</strong>
+                                            <div
+                                                class="frosh-ai-settings-usage__error"
+                                            >
+                                                <strong>
+                                                    {{ $tc('frosh-ai-settings.usage.errorLabel') }}
+                                                </strong>
                                                 <pre>{{ item.errorMessage }}</pre>
                                             </div>
                                         </td>
@@ -245,30 +272,29 @@
                                 </template>
                             </tbody>
                         </table>
-
                         <p
                             v-if="total > limit"
                             class="frosh-ai-settings-usage__pager"
                         >
                             <mt-button
-                                variant="secondary"
-                                size="small"
-                                :disabled="page <= 1"
-                                @click="prevPage"
-                            >
-                                {{ $tc('frosh-ai-settings.usage.prev') }}
-                            </mt-button>
+    variant="secondary"
+    size="small"
+    :disabled="page <= 1"
+    @click="prevPage"
+>
+    {{ $tc('frosh-ai-settings.usage.prev') }}
+</mt-button>
                             <span>
-                                {{ $tc('frosh-ai-settings.usage.page', 0, { page, pages }) }}
-                            </span>
+    {{ $tc('frosh-ai-settings.usage.page', 0, { page, pages }) }}
+</span>
                             <mt-button
-                                variant="secondary"
-                                size="small"
-                                :disabled="page >= pages"
-                                @click="nextPage"
-                            >
-                                {{ $tc('frosh-ai-settings.usage.next') }}
-                            </mt-button>
+    variant="secondary"
+    size="small"
+    :disabled="page >= pages"
+    @click="nextPage"
+>
+    {{ $tc('frosh-ai-settings.usage.next') }}
+</mt-button>
                         </p>
                     </div>
                 </mt-card>

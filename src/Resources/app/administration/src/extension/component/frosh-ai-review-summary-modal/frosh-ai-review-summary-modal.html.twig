@@ -8,19 +8,17 @@
         v-if="isLoading"
         class="frosh-ai-review-summary-modal__loading"
     >
-        <sw-loader />
+        <sw-loader/>
         <p class="frosh-ai-review-summary-modal__loading-text">
             {{ $tc('frosh-ai-review.modal.loading') }}
         </p>
     </div>
-
     <p
         v-if="!isLoading && fieldError"
         class="frosh-ai-review-summary-modal__error"
     >
         {{ fieldError }}
     </p>
-
     <div
         v-if="!isLoading && !fieldError && hasResult"
         class="frosh-ai-review-summary-modal__body"
@@ -28,7 +26,6 @@
         <p class="frosh-ai-review-summary-modal__summary">
             {{ summary }}
         </p>
-
         <div
             v-if="pros.length"
             class="frosh-ai-review-summary-modal__section"
@@ -45,7 +42,6 @@
                 </li>
             </ul>
         </div>
-
         <div
             v-if="cons.length"
             class="frosh-ai-review-summary-modal__section"
@@ -62,7 +58,6 @@
                 </li>
             </ul>
         </div>
-
         <div
             v-if="themes.length"
             class="frosh-ai-review-summary-modal__section"
@@ -80,18 +75,22 @@
                 </span>
             </div>
         </div>
-
         <dl class="frosh-ai-review-summary-modal__stats">
             <div class="frosh-ai-review-summary-modal__stat">
-                <dt>{{ $tc('frosh-ai-review.modal.reviewCount') }}</dt>
-                <dd>{{ reviewCount !== null ? reviewCount : '—' }}</dd>
+                <dt>
+                    {{ $tc('frosh-ai-review.modal.reviewCount') }}
+                </dt>
+                <dd>
+                    {{ reviewCount !== null ? reviewCount : '—' }}
+                </dd>
             </div>
             <div class="frosh-ai-review-summary-modal__stat">
-                <dt>{{ $tc('frosh-ai-review.modal.averageRating') }}</dt>
+                <dt>
+                    {{ $tc('frosh-ai-review.modal.averageRating') }}
+                </dt>
                 <dd>{{ formattedAverageRating }}</dd>
             </div>
         </dl>
-
         <p
             v-if="provider || model"
             class="frosh-ai-review-summary-modal__meta"
@@ -99,7 +98,6 @@
             {{ $tc('frosh-ai-review.modal.generatedWith', 0, { provider: provider || '—', model: model || '—' }) }}
         </p>
     </div>
-
     <template #modal-footer>
         <mt-button
             variant="primary"

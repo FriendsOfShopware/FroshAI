@@ -22,13 +22,9 @@ const STORAGE_PREFIX = 'frosh-ai.bulk-generate';
 Shopware.Component.register('frosh-ai-bulk-generate-modal', {
     template,
 
-    inject: [
-        'froshAiApiService',
-    ],
+    inject: ['froshAiApiService'],
 
-    mixins: [
-        Mixin.getByName('notification'),
-    ],
+    mixins: [Mixin.getByName('notification')],
 
     props: {
         productIds: {
@@ -37,9 +33,7 @@ Shopware.Component.register('frosh-ai-bulk-generate-modal', {
         },
     },
 
-    emits: [
-        'close',
-    ],
+    emits: ['close'],
 
     data() {
         return {
@@ -74,27 +68,43 @@ Shopware.Component.register('frosh-ai-bulk-generate-modal', {
             }
 
             return [
-                { value: 'professional', label: this.$tc('frosh-ai-product.modal.tones.professional') },
-                { value: 'casual', label: this.$tc('frosh-ai-product.modal.tones.casual') },
-                { value: 'luxury', label: this.$tc('frosh-ai-product.modal.tones.luxury') },
-                { value: 'technical', label: this.$tc('frosh-ai-product.modal.tones.technical') },
-                { value: 'playful', label: this.$tc('frosh-ai-product.modal.tones.playful') },
+                {
+                    value: 'professional',
+                    label: this.$tc(
+                        'frosh-ai-product.modal.tones.professional'
+                    ),
+                },
+                {
+                    value: 'casual',
+                    label: this.$tc('frosh-ai-product.modal.tones.casual'),
+                },
+                {
+                    value: 'luxury',
+                    label: this.$tc('frosh-ai-product.modal.tones.luxury'),
+                },
+                {
+                    value: 'technical',
+                    label: this.$tc('frosh-ai-product.modal.tones.technical'),
+                },
+                {
+                    value: 'playful',
+                    label: this.$tc('frosh-ai-product.modal.tones.playful'),
+                },
             ];
         },
 
         contentLanguage() {
             const storeLanguage = Shopware.Store.get('context')?.api?.language;
-            const languageId = Shopware.Context?.api?.languageId
-                || storeLanguage?.id
-                || null;
+            const languageId =
+                Shopware.Context?.api?.languageId || storeLanguage?.id || null;
 
-            const locale = storeLanguage?.translationCode?.code
-                || storeLanguage?.locale?.code
-                || null;
+            const locale =
+                storeLanguage?.translationCode?.code ||
+                storeLanguage?.locale?.code ||
+                null;
 
-            const name = storeLanguage?.name
-                || storeLanguage?.translated?.name
-                || null;
+            const name =
+                storeLanguage?.name || storeLanguage?.translated?.name || null;
 
             return {
                 id: languageId,
@@ -106,10 +116,15 @@ Shopware.Component.register('frosh-ai-bulk-generate-modal', {
         languageHint() {
             const { locale, name } = this.contentLanguage;
             if (name && locale) {
-                return this.$tc('frosh-ai-product.bulk.languageHintNamed', 0, { name, locale });
+                return this.$tc('frosh-ai-product.bulk.languageHintNamed', 0, {
+                    name,
+                    locale,
+                });
             }
             if (locale) {
-                return this.$tc('frosh-ai-product.bulk.languageHintLocale', 0, { locale });
+                return this.$tc('frosh-ai-product.bulk.languageHintLocale', 0, {
+                    locale,
+                });
             }
 
             return this.$tc('frosh-ai-product.bulk.languageHintFallback');
@@ -131,7 +146,9 @@ Shopware.Component.register('frosh-ai-bulk-generate-modal', {
         },
 
         isJobFinished() {
-            return this.jobStatus === 'completed' || this.jobStatus === 'failed';
+            return (
+                this.jobStatus === 'completed' || this.jobStatus === 'failed'
+            );
         },
 
         processed() {
@@ -162,7 +179,10 @@ Shopware.Component.register('frosh-ai-bulk-generate-modal', {
         hasMoreErrors() {
             const errors = this.job?.errors;
 
-            return Array.isArray(errors) && errors.length > this.errorEntries.length;
+            return (
+                Array.isArray(errors) &&
+                errors.length > this.errorEntries.length
+            );
         },
 
         footerCloseLabel() {
@@ -189,11 +209,11 @@ Shopware.Component.register('frosh-ai-bulk-generate-modal', {
 
         async loadTones() {
             try {
-                const status = await this.froshAiApiService.productDescriptionStatus();
+                const status =
+                    await this.froshAiApiService.productDescriptionStatus();
                 this.tones = Array.isArray(status.tones) ? status.tones : [];
-                const defaultTone = status.defaultTone
-                    || this.tones[0]?.id
-                    || 'professional';
+                const defaultTone =
+                    status.defaultTone || this.tones[0]?.id || 'professional';
                 this.defaultTone = defaultTone;
                 this.tone = defaultTone;
             } catch (error) {
@@ -232,10 +252,13 @@ Shopware.Component.register('frosh-ai-bulk-generate-modal', {
 
         persistPreferences() {
             try {
-                window.localStorage.setItem(this.storageKey, JSON.stringify({
-                    tone: this.tone,
-                    maxWords: this.maxWords,
-                }));
+                window.localStorage.setItem(
+                    this.storageKey,
+                    JSON.stringify({
+                        tone: this.tone,
+                        maxWords: this.maxWords,
+                    })
+                );
             } catch (e) {
                 // ignore
             }
@@ -265,11 +288,13 @@ Shopware.Component.register('frosh-ai-bulk-generate-modal', {
             try {
                 const result = await this.froshAiApiService.productBulkGenerate(
                     this.productIds,
-                    this.buildOptions(),
+                    this.buildOptions()
                 );
 
                 if (!result.success || !result.jobId) {
-                    throw new Error(result.error || this.$tc('frosh-ai-product.bulk.error'));
+                    throw new Error(
+                        result.error || this.$tc('frosh-ai-product.bulk.error')
+                    );
                 }
 
                 this.jobId = result.jobId;
@@ -284,9 +309,10 @@ Shopware.Component.register('frosh-ai-bulk-generate-modal', {
                 this.phase = 'progress';
                 this.startPolling();
             } catch (error) {
-                this.fieldError = error?.response?.data?.error
-                    || error?.message
-                    || this.$tc('frosh-ai-product.bulk.error');
+                this.fieldError =
+                    error?.response?.data?.error ||
+                    error?.message ||
+                    this.$tc('frosh-ai-product.bulk.error');
                 this.createNotificationError({
                     message: this.fieldError,
                 });
@@ -316,9 +342,13 @@ Shopware.Component.register('frosh-ai-bulk-generate-modal', {
             }
 
             try {
-                const status = await this.froshAiApiService.bulkJobStatus(this.jobId);
+                const status = await this.froshAiApiService.bulkJobStatus(
+                    this.jobId
+                );
                 if (!status.success) {
-                    throw new Error(status.error || this.$tc('frosh-ai-product.bulk.error'));
+                    throw new Error(
+                        status.error || this.$tc('frosh-ai-product.bulk.error')
+                    );
                 }
 
                 this.job = status;
@@ -328,9 +358,10 @@ Shopware.Component.register('frosh-ai-bulk-generate-modal', {
                 }
             } catch (error) {
                 this.stopPolling();
-                this.fieldError = error?.response?.data?.error
-                    || error?.message
-                    || this.$tc('frosh-ai-product.bulk.error');
+                this.fieldError =
+                    error?.response?.data?.error ||
+                    error?.message ||
+                    this.$tc('frosh-ai-product.bulk.error');
             }
         },
 
